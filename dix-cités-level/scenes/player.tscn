@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dluqwt2hxcxgn"]
+
+[ext_resource type="Script" uid="uid://iljsnp2oa11i" path="res://scenes/Character.gd" id="1_dqkch"]
+[ext_resource type="Texture2D" uid="uid://doe3hy7w01a2l" path="res://images/Bastien_D_1.png" id="2_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://db37j27worgmt" path="res://images/Bastien_D_2.png" id="3_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://cw5bdm5tpuc5c" path="res://images/Bastien_D_3.png" id="4_fjrip"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_kh5a1"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_qlg0r")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_tuyoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fjrip")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xmskj"]
+radius = 155.0
+height = 514.0
+
+[node name="Player" type="Area2D" unique_id=1178885273]
+position = Vector2(165, 337)
+scale = Vector2(0.3, 0.3)
+script = ExtResource("1_dqkch")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=108172641]
+sprite_frames = SubResource("SpriteFrames_kh5a1")
+animation = &"walk"
+frame = 1
+frame_progress = 0.34809503
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=527795548]
+shape = SubResource("CapsuleShape2D_xmskj")
