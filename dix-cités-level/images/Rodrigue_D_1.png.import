@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cw5bdm5tpuc5c"
-path="res://.godot/imported/Bastien_D_3.png-0115ecbdcc4ec982b3126c4e1a29b408.ctex"
+uid="uid://bpoi8enm7arnr"
+path="res://.godot/imported/Rodrigue_D_1.png-9863dd4b855ec9b5c148664bbccdd10b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/Bastien_D_3.png"
-dest_files=["res://.godot/imported/Bastien_D_3.png-0115ecbdcc4ec982b3126c4e1a29b408.ctex"]
+source_file="res://images/Rodrigue_D_1.png"
+dest_files=["res://.godot/imported/Rodrigue_D_1.png-9863dd4b855ec9b5c148664bbccdd10b.ctex"]
 
 [params]
 
