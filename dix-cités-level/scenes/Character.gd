@@ -1,33 +1,54 @@
 extends Area2D
 
-@export var speed = 250
+@export var speed: float = 400.0
 var screen_size
 
-func _ready():
-	screen_size = get_viewport_rect().size
-	var character = "Kim"
-	$AnimatedSprite2D.sprite_frames.set_frame("walk", 0, load("res://images/" + character + "_D_1.png"))
-	$AnimatedSprite2D.sprite_frames.set_frame("walk", 1, load("res://images/" + character + "_D_2.png"))
-	$AnimatedSprite2D.sprite_frames.set_frame("walk", 2, load("res://images/" + character + "_D_3.png"))
-	
-func _physics_process(delta):
-	var velocity = Vector2.ZERO
+
+func initialize_direction(animation: String, character: String, orientation: String) -> void:
+	for i in range(3):
+		$AnimatedSprite2D.sprite_frames.set_frame(animation, i, load("res://images/" + character + "_" + orientation + "_" + str(i+1) + ".png"))
+
+func adapt_velocity(velocity: Vector2) -> Vector2:
 	if Input.is_action_pressed("move_right"):
 		velocity.x += 1
 	
 	if Input.is_action_pressed("move_left"):
 		velocity.x -= 1
 		
+	return velocity
+		
+func manage_animation(velocity: Vector2) -> Vector2:
 	if velocity.length() > 0:
 		velocity = velocity.normalized() * speed;
 		$AnimatedSprite2D.play()
 	else:
 		$AnimatedSprite2D.stop()
-		
+	return velocity
+
+func manage_speed(velocity: Vector2, delta: float) -> void:
 	position += (velocity * delta).round()
 	position = position.clamp(Vector2.ZERO, screen_size)
-	
+
+func choice_animation(velocity: Vector2) -> void:
 	if velocity.x != 0:
-		$AnimatedSprite2D.animation = "walk"
+		$AnimatedSprite2D.animation = "walkR" if velocity.x > 0 else "walkL"
 		$AnimatedSprite2D.flip_h = velocity.x < 0
+	else: $AnimatedSprite2D.animation = "walkR"
+
+func _ready():
+	screen_size = get_viewport_rect().size
+	var character: String = "Kim"
+	
+	initialize_direction("walkR", character, "D")
+	initialize_direction("walkL", character, "G")
+	
+	
+func _physics_process(delta):
+	var velocity = Vector2.ZERO
+	
+	velocity=adapt_velocity(velocity)
+	velocity=manage_animation(velocity)
+	manage_speed(velocity, delta)
+	choice_animation(velocity)
+	
 	
