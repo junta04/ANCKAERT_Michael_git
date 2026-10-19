@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="Dix Cités Level"
-run/main_scene="uid://dluqwt2hxcxgn"
+run/main_scene="uid://c750ouw3g2mcx"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*uid://8cx5yfnrduo1"
 
 [display]
 

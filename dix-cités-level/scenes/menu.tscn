@@ -1,0 +1,552 @@
+[gd_scene format=3 uid="uid://c750ouw3g2mcx"]
+
+[ext_resource type="Script" uid="uid://drgnhnjkabfbg" path="res://scripts/control.gd" id="1_g3eks"]
+[ext_resource type="Texture2D" uid="uid://b3ny0ts12g1gn" path="res://images/Rodrigue.png" id="2_v86rl"]
+[ext_resource type="Texture2D" uid="uid://h7o7y212qc6f" path="res://images/Kim.png" id="3_13sgg"]
+[ext_resource type="Texture2D" uid="uid://c1ndtxsftc8d4" path="res://images/Sven.png" id="4_i6lef"]
+[ext_resource type="Texture2D" uid="uid://j7vou7gf0ov6" path="res://images/Maya.png" id="5_70i5f"]
+[ext_resource type="Texture2D" uid="uid://0twhp5d4av2t" path="res://images/Bastien.png" id="6_mj5lg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13sgg"]
+bg_color = Color(0.6509804, 0.30980393, 0, 0.5803922)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i42df"]
+bg_color = Color(0.49411765, 0.69803923, 0.45490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3eks"]
+bg_color = Color(0.99319357, 0.700365, 0.6953447, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v86rl"]
+bg_color = Color(0.63684374, 0.6395549, 0.9116649, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70i5f"]
+bg_color = Color(0.84313726, 0.5372549, 0, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mj5lg"]
+bg_color = Color(0.4117647, 0.8509804, 0.7058824, 0.81960785)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i6lef"]
+bg_color = Color(0.6509804, 0.30980393, 0, 0.5803922)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7jp70"]
+bg_color = Color(0.49411765, 0.69803923, 0.45490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_81l6r"]
+bg_color = Color(0.6509804, 0.30980393, 0, 0.5803922)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mxgkd"]
+bg_color = Color(0.49411765, 0.69803923, 0.45490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ufwb2"]
+bg_color = Color(0.6509804, 0.30980393, 0, 0.5803922)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g6gyw"]
+bg_color = Color(0.49411765, 0.69803923, 0.45490196, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cdou"]
+bg_color = Color(0.6509804, 0.30980393, 0, 0.5803922)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3dmrc"]
+bg_color = Color(0.49411765, 0.69803923, 0.45490196, 1)
+
+[node name="ControlGlobal" type="Control" unique_id=864312784]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g3eks")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1027765705]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 8.0
+offset_right = 1155.0
+offset_bottom = 634.0
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1222287129]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 9.0
+offset_right = 1102.0
+offset_bottom = 634.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=919807020]
+layout_mode = 2
+
+[node name="CharacterSlot1" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=1975004937]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=1409791723]
+layout_mode = 2
+texture = ExtResource("2_v86rl")
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=859023581]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 10
+columns = 4
+
+[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=838946726]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_13sgg")
+text = "FOR"
+justification_flags = 171
+
+[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=520687661]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=1214358516]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_i42df")
+text = "DEX"
+justification_flags = 171
+
+[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=364680341]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=596361683]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3eks")
+text = "CON"
+justification_flags = 171
+
+[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=1139357129]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=979357982]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_v86rl")
+text = "INT"
+justification_flags = 171
+
+[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=292192600]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=178857039]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_70i5f")
+text = "SAG"
+justification_flags = 171
+
+[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=881459835]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=1968705939]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mj5lg")
+text = "CHA"
+justification_flags = 171
+
+[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=1637442352]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=646050042]
+layout_mode = 2
+
+[node name="CharacterSlot2" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=594784790]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=1475291652]
+layout_mode = 2
+texture = ExtResource("3_13sgg")
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=1836723418]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 10
+columns = 4
+
+[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=2123181694]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_i6lef")
+text = "FOR"
+justification_flags = 171
+
+[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=1786226785]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=456801593]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_7jp70")
+text = "DEX"
+justification_flags = 171
+
+[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=1002098979]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=716971295]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3eks")
+text = "CON"
+justification_flags = 171
+
+[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=823138951]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=689588331]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_v86rl")
+text = "INT"
+justification_flags = 171
+
+[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=1715751919]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=325943134]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_70i5f")
+text = "SAG"
+justification_flags = 171
+
+[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=1748889403]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=1525229826]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mj5lg")
+text = "CHA"
+justification_flags = 171
+
+[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=124665832]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=2137795100]
+layout_mode = 2
+
+[node name="CharacterSlot3" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=1131532741]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=1778159826]
+layout_mode = 2
+texture = ExtResource("4_i6lef")
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=1507415180]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 10
+columns = 4
+
+[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1322104508]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_81l6r")
+text = "FOR"
+justification_flags = 171
+
+[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1879664286]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=128266727]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mxgkd")
+text = "DEX"
+justification_flags = 171
+
+[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1259347656]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1859322203]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3eks")
+text = "CON"
+justification_flags = 171
+
+[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1209687326]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1468248569]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_v86rl")
+text = "INT"
+justification_flags = 171
+
+[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1794534590]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=2058004208]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_70i5f")
+text = "SAG"
+justification_flags = 171
+
+[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1586348513]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1025826230]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mj5lg")
+text = "CHA"
+justification_flags = 171
+
+[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=635462211]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=1444978647]
+layout_mode = 2
+
+[node name="CharacterSlot4" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=1995935224]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=476623262]
+layout_mode = 2
+texture = ExtResource("5_70i5f")
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=1984668522]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 10
+columns = 4
+
+[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=527999143]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_ufwb2")
+text = "FOR"
+justification_flags = 171
+
+[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1032550248]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1180327032]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g6gyw")
+text = "DEX"
+justification_flags = 171
+
+[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1566961189]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=457008253]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3eks")
+text = "CON"
+justification_flags = 171
+
+[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1196659736]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=684657865]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_v86rl")
+text = "INT"
+justification_flags = 171
+
+[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1278338170]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=566168868]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_70i5f")
+text = "SAG"
+justification_flags = 171
+
+[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1759308910]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=76135454]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mj5lg")
+text = "CHA"
+justification_flags = 171
+
+[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=421869071]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=529295803]
+layout_mode = 2
+
+[node name="CharacterSlot5" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=2122234974]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=1686237212]
+layout_mode = 2
+texture = ExtResource("6_mj5lg")
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=1286071101]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 10
+columns = 4
+
+[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=342613438]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_6cdou")
+text = "FOR"
+justification_flags = 171
+
+[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=159280919]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=846261259]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_3dmrc")
+text = "DEX"
+justification_flags = 171
+
+[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=1481357421]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=315865683]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3eks")
+text = "CON"
+justification_flags = 171
+
+[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=1695657011]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=1978186468]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_v86rl")
+text = "INT"
+justification_flags = 171
+
+[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=80560920]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=213095801]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_70i5f")
+text = "SAG"
+justification_flags = 171
+
+[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=1913217517]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=120818188]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_mj5lg")
+text = "CHA"
+justification_flags = 171
+
+[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=2027746611]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+horizontal_alignment = 2
+justification_flags = 171
+
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=333173653]
+layout_mode = 2

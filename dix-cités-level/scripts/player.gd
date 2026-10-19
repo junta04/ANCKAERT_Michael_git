@@ -1,8 +1,8 @@
 extends Area2D
 
+@export var character_selected: Character = null
 @export var speed: float = 400.0
 var screen_size
-
 
 func initialize_direction(animation: String, character: String, orientation: String) -> void:
 	for i in range(3):
@@ -37,11 +37,10 @@ func choice_animation(velocity: Vector2) -> void:
 
 func _ready():
 	screen_size = get_viewport_rect().size
-	var character: String = "Kim"
+	var character_selected: String = GameManager.selected_character.character_name
 	
-	initialize_direction("walkR", character, "D")
-	initialize_direction("walkL", character, "G")
-	
+	initialize_direction("walkR", character_selected, "D")
+	initialize_direction("walkL", character_selected, "G")
 	
 func _physics_process(delta):
 	var velocity = Vector2.ZERO
@@ -50,5 +49,4 @@ func _physics_process(delta):
 	velocity=manage_animation(velocity)
 	manage_speed(velocity, delta)
 	choice_animation(velocity)
-	
 	

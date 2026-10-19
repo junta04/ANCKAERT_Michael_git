@@ -1,14 +1,15 @@
 [gd_scene format=3 uid="uid://dluqwt2hxcxgn"]
 
-[ext_resource type="Script" uid="uid://iljsnp2oa11i" path="res://scenes/Character.gd" id="1_dqkch"]
-[ext_resource type="Texture2D" uid="uid://bpoi8enm7arnr" path="res://images/Rodrigue_D_1.png" id="2_dqkch"]
+[ext_resource type="Script" uid="uid://iljsnp2oa11i" path="res://scripts/player.gd" id="1_dqkch"]
+[ext_resource type="Script" uid="uid://8cx5yfnrduo1" path="res://scripts/gameManager.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://dreagmgjjaoa8" path="res://images/Bastien_G_1.png" id="2_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://d0eg7dgsht6t7" path="res://images/Bastien_G_2.png" id="3_fjrip"]
-[ext_resource type="Texture2D" uid="uid://btiafvq77x7m8" path="res://images/Rodrigue_D_2.png" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://br75b8e7tvb2r" path="res://images/Bastien_D_1.png" id="3_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://cgglc4osprs1s" path="res://images/Bastien_G_3.png" id="4_smehm"]
-[ext_resource type="Texture2D" uid="uid://c12dk1524cpfo" path="res://images/Rodrigue_D_3.png" id="4_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://c1u21clmt8qxl" path="res://images/Bastien_D_2.png" id="4_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://bqp2cajwrswd1" path="res://images/Bastien_D_3.png" id="5_fjrip"]
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_kh5a1"]
+[sub_resource type="SpriteFrames" id="SpriteFrames_7f5hn"]
 animations = [{
 "frames": [{
 "duration": 1.0,
@@ -26,32 +27,36 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_dqkch")
-}, {
-"duration": 1.0,
 "texture": ExtResource("3_qlg0r")
 }, {
 "duration": 1.0,
 "texture": ExtResource("4_tuyoq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_fjrip")
 }],
 "loop": 1,
 "name": &"walkR",
 "speed": 5.0
 }]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xmskj"]
-radius = 155.0
-height = 514.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_smehm"]
+radius = 52.0
+height = 148.0
 
-[node name="Player" type="Area2D" unique_id=1178885273]
-position = Vector2(165, 337)
-scale = Vector2(0.3, 0.3)
+[node name="GameManager" type="Node2D" unique_id=906728976]
+script = ExtResource("1_g2els")
+
+[node name="Player" type="Area2D" parent="." unique_id=1006616805]
 script = ExtResource("1_dqkch")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=108172641]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=232806589]
 texture_filter = 1
-sprite_frames = SubResource("SpriteFrames_kh5a1")
-animation = &"walkL"
+position = Vector2(92.00001, 358)
+scale = Vector2(0.30638722, 0.30638722)
+sprite_frames = SubResource("SpriteFrames_7f5hn")
+animation = &"walkR"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=527795548]
-shape = SubResource("CapsuleShape2D_xmskj")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1355697128]
+position = Vector2(92, 364)
+shape = SubResource("CapsuleShape2D_smehm")
