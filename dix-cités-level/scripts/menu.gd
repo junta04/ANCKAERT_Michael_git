@@ -6,7 +6,7 @@ extends Control
 func _on_button_pressed(p_selected_character: Character) -> void:
 	print("Personnage sélectionné : ", p_selected_character.character_name)
 	GameManager.selected_character = p_selected_character
-	get_tree().change_scene_to_file("res://scenes/player.tscn")
+	get_tree().change_scene_to_file("res://scenes/game.tscn")
 
 func initialise_characters() -> void:
 	var characters_name: Array[String] = ["Rodrigue", "Kim", "Sven", "Maya", "Bastien"]

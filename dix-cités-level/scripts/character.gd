@@ -1,4 +1,5 @@
-class_name  Character
+class_name Character
+
 extends Resource
 
 # Nom affiché de l'objet

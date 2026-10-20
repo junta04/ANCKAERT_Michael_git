@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dluqwt2hxcxgn"]
 
 [ext_resource type="Script" uid="uid://iljsnp2oa11i" path="res://scripts/player.gd" id="1_dqkch"]
-[ext_resource type="Script" uid="uid://8cx5yfnrduo1" path="res://scripts/gameManager.gd" id="1_g2els"]
 [ext_resource type="Texture2D" uid="uid://dreagmgjjaoa8" path="res://images/Bastien_G_1.png" id="2_qlg0r"]
 [ext_resource type="Texture2D" uid="uid://d0eg7dgsht6t7" path="res://images/Bastien_G_2.png" id="3_fjrip"]
 [ext_resource type="Texture2D" uid="uid://br75b8e7tvb2r" path="res://images/Bastien_D_1.png" id="3_qlg0r"]
@@ -44,19 +43,18 @@ animations = [{
 radius = 52.0
 height = 148.0
 
-[node name="GameManager" type="Node2D" unique_id=906728976]
-script = ExtResource("1_g2els")
-
-[node name="Player" type="Area2D" parent="." unique_id=1006616805]
+[node name="Player" type="Area2D" unique_id=1721699304]
 script = ExtResource("1_dqkch")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=232806589]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=842116032]
 texture_filter = 1
-position = Vector2(92.00001, 358)
+position = Vector2(3.7499998, -9.385735)
 scale = Vector2(0.30638722, 0.30638722)
 sprite_frames = SubResource("SpriteFrames_7f5hn")
 animation = &"walkR"
+frame = 1
+frame_progress = 0.19128619
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1355697128]
-position = Vector2(92, 364)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=313645287]
+position = Vector2(-0.25, -2.3857346)
 shape = SubResource("CapsuleShape2D_smehm")

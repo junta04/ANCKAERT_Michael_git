@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://mt0vf6y2weau"]
+
+[ext_resource type="Script" uid="uid://8cx5yfnrduo1" path="res://scripts/gameManager.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dluqwt2hxcxgn" path="res://scenes/player.tscn" id="2_lbhrr"]
+[ext_resource type="PackedScene" uid="uid://rvaukqxc30xg" path="res://scenes/monsters.tscn" id="3_iywne"]
+
+[node name="GameManager" type="Node2D" unique_id=189264861]
+script = ExtResource("1_lnu2h")
+
+[node name="Player" parent="." unique_id=1721699304 groups=["player"] instance=ExtResource("2_lbhrr")]
+
+[node name="Monsters" parent="." unique_id=221455098 node_paths=PackedStringArray("target") instance=ExtResource("3_iywne")]
+position = Vector2(0, 17)
+target = NodePath("../Player")

@@ -1,32 +1,32 @@
 extends Area2D
 
-@export var character_selected: Character = null
 @export var speed: float = 400.0
+
 var screen_size
 
 func initialize_direction(animation: String, character: String, orientation: String) -> void:
 	for i in range(3):
 		$AnimatedSprite2D.sprite_frames.set_frame(animation, i, load("res://images/" + character + "_" + orientation + "_" + str(i+1) + ".png"))
 
-func adapt_velocity(velocity: Vector2) -> Vector2:
+func adapt_velocity(p_velocity: Vector2) -> Vector2:
 	if Input.is_action_pressed("move_right"):
-		velocity.x += 1
+		p_velocity.x += 1
 	
 	if Input.is_action_pressed("move_left"):
-		velocity.x -= 1
+		p_velocity.x -= 1
 		
-	return velocity
+	return p_velocity
 		
-func manage_animation(velocity: Vector2) -> Vector2:
-	if velocity.length() > 0:
-		velocity = velocity.normalized() * speed;
+func manage_animation(p_velocity: Vector2) -> Vector2:
+	if p_velocity.length() > 0:
+		p_velocity = p_velocity.normalized() * speed;
 		$AnimatedSprite2D.play()
 	else:
 		$AnimatedSprite2D.stop()
-	return velocity
+	return p_velocity
 
-func manage_speed(velocity: Vector2, delta: float) -> void:
-	position += (velocity * delta).round()
+func manage_speed(p_velocity: Vector2, p_delta: float) -> void:
+	position += (p_velocity * p_delta).round()
 	position = position.clamp(Vector2.ZERO, screen_size)
 
 func choice_animation(velocity: Vector2) -> void:
@@ -37,6 +37,7 @@ func choice_animation(velocity: Vector2) -> void:
 
 func _ready():
 	screen_size = get_viewport_rect().size
+	global_position = Vector2(50.0,200.0)
 	var character_selected: String = GameManager.selected_character.character_name
 	
 	initialize_direction("walkR", character_selected, "D")

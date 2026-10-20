@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ckn4brliyiuq"
-path="res://.godot/imported/GRodrigue_D_2.png-0dde3593eea461f02dcef4953c2e5869.ctex"
+uid="uid://cvf2u1ylclotb"
+path="res://.godot/imported/Gobelin_A_D_3.png-d4f495d2cd84a437815dbbefe82d51d9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://images/GRodrigue_D_2.png"
-dest_files=["res://.godot/imported/GRodrigue_D_2.png-0dde3593eea461f02dcef4953c2e5869.ctex"]
+source_file="res://images/Gobelin_A_D_3.png"
+dest_files=["res://.godot/imported/Gobelin_A_D_3.png-d4f495d2cd84a437815dbbefe82d51d9.ctex"]
 
 [params]
 
