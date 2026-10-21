@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://mt0vf6y2weau"]
+
+[ext_resource type="Script" uid="uid://dbm30f6yasqj4" path="res://scripts/game.gd" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://dluqwt2hxcxgn" path="res://scenes/player.tscn" id="2_lbhrr"]
+
+[node name="Game" type="Node2D" unique_id=189264861 groups=["Game"]]
+script = ExtResource("1_yqjtg")
+
+[node name="Player" parent="." unique_id=1721699304 groups=["player"] instance=ExtResource("2_lbhrr")]
+position = Vector2(13, 15)
+
+[node name="Control" type="Control" parent="." unique_id=668934246]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1155.0
+offset_bottom = 126.0
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=721099837]
+layout_mode = 0
+offset_right = 1155.0
+offset_bottom = 143.0
+color = Color(2.055, 2.055, 2.055, 0)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control" unique_id=430697237]
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 141.0
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=605875405]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control/HBoxContainer/VBoxContainer1" unique_id=1489687502]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/VBoxContainer1" unique_id=1649294791]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=1875865260]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Health" type="TextureProgressBar" parent="Control/HBoxContainer/VBoxContainer2" unique_id=1662338201]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/VBoxContainer2/Health" unique_id=1784790690]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+
+[node name="Mana" type="TextureProgressBar" parent="Control/HBoxContainer/VBoxContainer2" unique_id=1659073001]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/VBoxContainer2/Mana" unique_id=1576259442]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=1214435882]
+layout_mode = 2
+
+[node name="Niveau" type="Label" parent="Control/HBoxContainer/VBoxContainer3" unique_id=578831824]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="Control/HBoxContainer/VBoxContainer3" unique_id=772951827]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="Control/HBoxContainer" unique_id=1086674086]
+layout_mode = 2
+
+[node name="Mob1" type="VBoxContainer" parent="Control/HBoxContainer/VBoxContainer4" unique_id=1509298722]
+layout_mode = 2
+
+[node name="Portrait" type="TextureRect" parent="Control/HBoxContainer/VBoxContainer4/Mob1" unique_id=695041141]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/VBoxContainer4/Mob1" unique_id=1290768698]
+layout_mode = 2
+
+[node name="Health" type="TextureProgressBar" parent="Control/HBoxContainer/VBoxContainer4/Mob1" unique_id=1935035122]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/HBoxContainer/VBoxContainer4/Mob1/Health" unique_id=1964783128]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+horizontal_alignment = 1

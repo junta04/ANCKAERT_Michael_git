@@ -4,9 +4,12 @@ extends Control
 @export var characters: Array[Character] = []
 
 func _on_button_pressed(p_selected_character: Character) -> void:
-	print("Personnage sélectionné : ", p_selected_character.character_name)
 	GameManager.selected_character = p_selected_character
 	get_tree().change_scene_to_file("res://scenes/game.tscn")
+	
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		get_tree().quit()
 
 func initialise_characters() -> void:
 	var characters_name: Array[String] = ["Rodrigue", "Kim", "Sven", "Maya", "Bastien"]

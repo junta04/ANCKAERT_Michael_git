@@ -3,22 +3,22 @@ class_name Character
 extends Resource
 
 # Nom affiché de l'objet
-@export var character_name: String = ""
+var character_name: String = ""
 
 # Description visible dans l'inventaire
-@export_multiline var description: String = ""
+var description: String = ""
 
 # Icône représentant l'objet dans l'interface
-@export var portrait: Texture2D
+var portrait: Texture2D
 
 # Caractéristiques: Force, Desctérité, Sagesse, Intellignece, Charisme
-@export var stats: Array[int] = [10, 10, 10, 10, 10, 10]
+var stats: Array[int] = [10, 10, 10, 10, 10, 10]
 
 # Vie du personnage
-@export var health: int = 100
+var health: int = 100
 
 # Mana du personnage
-@export var mana: int = 100
+var mana: int = 100
 
 # Constructeur de la classe (optionnel)
 func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int] = [10, 10, 10, 10, 10, 10]) -> void:
@@ -40,7 +40,7 @@ func get_bio() -> String:
 func get_stats() -> Array[int]:
 	return stats
 	
-func get_Health() -> int:
+func get_health() -> int:
 	return health
 	
 func get_mana() -> int:

@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cuimivdvxyqws"]
+
+[ext_resource type="Script" uid="uid://bfcslw5pvdbrw" path="res://scripts/noPlayer.gd" id="1_ya1jk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3v2ag"]
+radius = 46.0
+height = 130.0
+
+[node name="NoPlayer" type="Area2D" unique_id=221455098]
+script = ExtResource("1_ya1jk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=806719010]
+position = Vector2(-0.125, -14.875)
+shape = SubResource("CapsuleShape2D_3v2ag")
