@@ -12,7 +12,7 @@ func _init(_character: Character = null) -> void:
 
 func initialize_direction(p_animation: String, p_character: String, p_orientation: String) -> void:
 	for i in range(3):
-		$AnimatedSprite2D.sprite_frames.set_frame(p_animation, i, load("res://images/" + p_character + "_" + p_orientation + "_" + str(i+1) + ".png"))
+		$AnimatedSprite2D.sprite_frames.set_frame(p_animation, i, load("res://assets/images/" + p_character + "_" + p_orientation + "_" + str(i+1) + ".png"))
 
 func adapt_velocity(p_velocity: Vector2) -> Vector2:
 	if Input.is_action_pressed("move_right"):
@@ -68,10 +68,9 @@ func _physics_process(delta):
 	# On gère la lecture (play/stop)
 	velocity = manage_animation(velocity)
 	
-	# Enfin on déplace le joueur
+	# On déplace le joueur
 	manage_speed(velocity, delta)
 	
+	# Fermeture sur ESC
 	if Input.is_action_pressed("quit"):
 		get_tree().quit(0)
-
-	

@@ -12,14 +12,12 @@ func _input(event: InputEvent) -> void:
 		get_tree().quit()
 
 func initialise_characters() -> void:
-	var characters_name: Array[String] = ["Rodrigue", "Kim", "Sven", "Maya", "Bastien"]
-	var character_classes = {"Barbarian": Barbarian, "Clerc": Clerc, "Wizard":Wizard, "Archer":Archer, "Knight": Knight}
-	var type_name: = character_classes.keys() # Récupère les clés du dictionnaire sous forme de tableau
+	var type_name: = GameManager.character_classes.keys() # Récupère les clés du dictionnaire sous forme de tableau
 	var type_stats: Array[String] = ["FOR", "DEX", "CON", "INT", "SAG", "CHA"]
 	
 	# Créer les profils des différents personnages
-	for i in characters_name.size():
-		characters.append(character_classes[type_name[i]].new(characters_name[i], load("res://images/" + characters_name[i] + ".png"), ""))
+	for i in GameManager.characters_name.size():
+		characters.append(GameManager.character_classes[type_name[i]].new(GameManager.characters_name[i], load("res://assets/images/" + GameManager.characters_name[i] + ".png"), type_name[i]))
 
 	# Affecter les valeurs des stats des personnages
 	for i in characters.size():

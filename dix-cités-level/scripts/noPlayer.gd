@@ -22,7 +22,7 @@ func initialize_direction(animation: String, character: String, orientation: Str
 		anim_sprite.sprite_frames.add_animation(animation)
 	
 	for i in range(3):
-		var path = "res://images/" + character + "_" + orientation + "_" + str(i+1) + ".png"
+		var path = "res://assets/images/" + character + "_" + orientation + "_" + str(i+1) + ".png"
 		var texture = load(path)
 		
 		if texture:
@@ -64,8 +64,8 @@ func _ready() -> void:
 	anim_sprite = AnimatedSprite2D.new()
 	anim_sprite.sprite_frames = SpriteFrames.new() # On lui donne un nouveau SpriteFrames vide et unique
 	
-	initialize_direction("walkR", monster.character_name + "_" + monster.description.substr(0, 1), "D")
-	initialize_direction("walkL", monster.character_name + "_" + monster.description.substr(0, 1), "G")
+	initialize_direction("walkR", monster.character_name.split(" ")[0] + "_" + monster.description.split(" ")[1].substr(0, 1), "D")
+	initialize_direction("walkL", monster.character_name.split(" ")[0]  + "_" + monster.description.split(" ")[1].substr(0, 1), "G")
 	
 	# On l'ajoute comme enfant du Mob dans l'arbre
 	add_child(anim_sprite)

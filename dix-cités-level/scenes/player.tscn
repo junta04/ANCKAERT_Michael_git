@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dluqwt2hxcxgn"]
 
 [ext_resource type="Script" uid="uid://iljsnp2oa11i" path="res://scripts/player.gd" id="1_dqkch"]
-[ext_resource type="Texture2D" uid="uid://dreagmgjjaoa8" path="res://images/Bastien_G_1.png" id="2_qlg0r"]
-[ext_resource type="Texture2D" uid="uid://d0eg7dgsht6t7" path="res://images/Bastien_G_2.png" id="3_fjrip"]
-[ext_resource type="Texture2D" uid="uid://br75b8e7tvb2r" path="res://images/Bastien_D_1.png" id="3_qlg0r"]
-[ext_resource type="Texture2D" uid="uid://cgglc4osprs1s" path="res://images/Bastien_G_3.png" id="4_smehm"]
-[ext_resource type="Texture2D" uid="uid://c1u21clmt8qxl" path="res://images/Bastien_D_2.png" id="4_tuyoq"]
-[ext_resource type="Texture2D" uid="uid://bqp2cajwrswd1" path="res://images/Bastien_D_3.png" id="5_fjrip"]
+[ext_resource type="Texture2D" uid="uid://dreagmgjjaoa8" path="res://assets/images/Bastien_G_1.png" id="2_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://d0eg7dgsht6t7" path="res://assets/images/Bastien_G_2.png" id="3_fjrip"]
+[ext_resource type="Texture2D" uid="uid://br75b8e7tvb2r" path="res://assets/images/Bastien_D_1.png" id="3_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://cgglc4osprs1s" path="res://assets/images/Bastien_G_3.png" id="4_smehm"]
+[ext_resource type="Texture2D" uid="uid://c1u21clmt8qxl" path="res://assets/images/Bastien_D_2.png" id="4_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://bqp2cajwrswd1" path="res://assets/images/Bastien_D_3.png" id="5_fjrip"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_7f5hn"]
 animations = [{
@@ -51,7 +51,7 @@ texture_filter = 1
 position = Vector2(3.7499998, -9.385735)
 scale = Vector2(0.30638722, 0.30638722)
 sprite_frames = SubResource("SpriteFrames_7f5hn")
-animation = &"walkR"
+animation = &"walkL"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=313645287]
 position = Vector2(-0.25, -2.3857346)
