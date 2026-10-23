@@ -8,6 +8,7 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	set_health(HEALTH_MAX)
 	set_mana(int(MANA_MAX*0.5))
 	set_damage(randi_range(5, get_stats()[features.INT]))
+	set_cac(false)
 
 func recover_mana() -> void:
 	set_mana(clamp(get_mana() + get_stats()[features.INT]/2.0, 0, MANA_MAX))

@@ -136,7 +136,7 @@ func managedPanel() -> void:
 	hbox.get_parent().size.x = get_window().size.x
 	
 func generated_Mobs() -> void:
-	for i in range(9):
+	for i in range(1):
 		var nb_random = randi_range(0, 3)
 		var mob_random = type_name[nb_random]
 		
@@ -172,6 +172,7 @@ func update_mana(p_bar: TextureProgressBar, p_value: int, p_valueMax: int) -> vo
 	p_bar.value = p_value/float(p_valueMax)*100
 	p_bar.get_node_or_null("Label").text = str(p_value) + "/" + str(p_valueMax)
 
+
 func _ready():
 	# Géénrer les mobs
 	generated_Mobs()
@@ -201,4 +202,3 @@ func _process(_delta):
 		update_health(health, GameManager.generated_mobs[i].monster.get_health(), GameManager.generated_mobs[i].monster.HEALTH_MAX)
 		
 	# Relancer une partie
-		

@@ -17,29 +17,6 @@ func setUp(_mob: Character, _pos: float) -> void:
 	monster=_mob
 	pos=_pos
 
-func initialize_animation(animation: String, character: String, orientation: String, p_nb: int) -> void:
-	anim_sprite.scale = Vector2(0.311, 0.325)
-	
-	# S'assurer que l'animation existe dans le SpriteFrames
-	if not anim_sprite.sprite_frames.has_animation(animation):
-		anim_sprite.sprite_frames.add_animation(animation)
-	
-	for i in range(p_nb):
-		var path = "res://assets/images/" + character + "_" + orientation + "_" + str(i+1) + ".png"
-		var texture = load(path)
-		
-		if texture:
-			# On récupère le nombre actuel de frames pour cette animation
-			var current_frame_count = anim_sprite.sprite_frames.get_frame_count(animation)
-			
-			# On vérifie si la frame existe déjà à cet index
-			if i >= current_frame_count:
-				# Si elle n'existe pas encore, on l'ajoute
-				anim_sprite.sprite_frames.add_frame(animation, texture)
-			else:
-				# Si elle existe déjà, on la met simplement à jour
-				anim_sprite.sprite_frames.set_frame(animation, i, texture)
-
 func manage_animation(p_velocity: Vector2) -> Vector2:
 	if p_velocity.length() > 0:
 		p_velocity = p_velocity.normalized() * speed
@@ -56,7 +33,7 @@ func choice_animation(p_velocity: Vector2) -> void:
 		anim_sprite.animation = "walkR" if monster.get_health() > 0 else "dead"
 
 func _on_timer_fight_timeout() -> void:
-	monster.fight(allies)
+		monster.fight(allies)
 	
 func _on_timer_mana_timeout() -> void:
 	monster.recover_mana()	
@@ -72,15 +49,16 @@ func _ready() -> void:
 	anim_sprite = AnimatedSprite2D.new()
 	anim_sprite.sprite_frames = SpriteFrames.new() # On lui donne un nouveau SpriteFrames vide et unique
 	
-	initialize_animation("walkR", monster.character_name.split(" ")[0] + "_" + monster.description.split(" ")[1].substr(0, 1), "D", 3)
-	initialize_animation("walkL", monster.character_name.split(" ")[0]  + "_" + monster.description.split(" ")[1].substr(0, 1), "G", 3)
-	initialize_animation("dead", monster.character_name.split(" ")[0]  + "_" + monster.description.split(" ")[1].substr(0, 1), "M", 1)
+	GameManager.initialize_animation_auto(anim_sprite, "walkR", monster.character_name.split(" ")[0] + "_" + monster.description.split(" ")[1].substr(0, 1), "D", 3)
+	GameManager.initialize_animation_auto(anim_sprite, "walkL", monster.character_name.split(" ")[0]  + "_" + monster.description.split(" ")[1].substr(0, 1), "G", 3)
+	GameManager.initialize_animation_auto(anim_sprite, "dead", monster.character_name.split(" ")[0]  + "_" + monster.description.split(" ")[1].substr(0, 1), "M", 1)
 	
 	# On l'ajoute comme enfant du Mob dans l'arbre
 	add_child(anim_sprite)
 	
 	allies.append(GameManager.selected_character)
 	
+	timer_fight = Timer.new()
 	timer_fight=GameManager.load_timer(timer_fight,1.0,false,_on_timer_fight_timeout)
 	timer_fight.name = monster.get_character_name()
 	
@@ -90,6 +68,8 @@ func _ready() -> void:
 	timer_fight.start()
 	
 	# On lance le timer pour la récupération de la mana
+	timer_mana = Timer.new()
+	timer_mana.name = "timer_mana"
 	timer_mana=GameManager.load_timer(timer_mana,1.0,false,_on_timer_mana_timeout)
 	
 	# On l'ajoute à la scène en tant qu'enfant pour qu'il s'exécute
@@ -106,8 +86,8 @@ func _physics_process(delta: float) -> void:
 		if not monster.is_alive():
 			timer_fight.stop()
 		
-		var distance = global_position.distance_to(target.global_position)
-		var stop_distance = 20.0 # Seuil en pixels pour s'arrêter près du joueur
+		var distance = global_position.distance_to(target.global_position) 
+		var stop_distance = 80.0 + 0.0 if monster.is_cac() else 50.0 * monster.get_stats()[monster.features.DEX] # Seuil en pixels pour s'arrêter près du joueur
 		
 		if distance > stop_distance and monster.is_alive():
 			# 1. On déplace le monstre en douceur avec speed * delta
@@ -122,7 +102,6 @@ func _physics_process(delta: float) -> void:
 			timer_fight.paused=false
 
 		
-			
 		# Gestion des animations en fonction de la vélocité réelle
 		choice_animation(velocity)
 		velocity = manage_animation(velocity)

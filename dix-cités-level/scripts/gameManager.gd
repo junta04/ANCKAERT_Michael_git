@@ -1,18 +1,18 @@
 extends Node2D
 
 # Cette variable globale survivra au changement de scène
-@export var selected_character: Character
-@export var all_monsters: Array[Character] = []
-@export var generated_mobs: Array[Mob] = []
-@export var mob_type = {"Gobelin Archer" : GobelinArcher, "Gobelin Guerrier" : GobelinGuerrier, "Gnoll Guerrier" : Gnoll, "Gobelours Guerrier" : Gobelours}
-@export	var characters_name: Array[String] = ["Rodrigue", "Kim", "Sven", "Maya", "Bastien"]
-@export	var character_classes = {"Barbarian": Barbarian, "Clerc": Clerc, "Wizard":Wizard, "Archer":Archer, "Knight": Knight}
+var selected_character: Character
+var all_monsters: Array[Character] = []
+var generated_mobs: Array[Mob] = []
+var mob_type = {"Gobelin Archer" : GobelinArcher, "Gobelin Guerrier" : GobelinGuerrier, "Gnoll Guerrier" : Gnoll, "Gobelours Guerrier" : Gobelours}
+var characters_name: Array[String] = ["Rodrigue", "Kim", "Sven", "Maya", "Bastien"]
+var character_classes = {"Barbarian": Barbarian, "Clerc": Clerc, "Wizard":Wizard, "Archer":Archer, "Knight": Knight}
+var current_target: Area2D
+var last_direction: String 
+var character_direction: String 
 
 
 func load_timer(p_timer: Timer, p_duration: float, p_one_shot: bool, p_function: Callable) -> Timer:
-	# On instancie le nœud Timer
-	p_timer = Timer.new()
-	
 	# On définit sa durée en secondes 
 	p_timer.wait_time = p_duration
 	
@@ -20,6 +20,35 @@ func load_timer(p_timer: Timer, p_duration: float, p_one_shot: bool, p_function:
 	p_timer.one_shot = p_one_shot
 	
 	# On connecte le signal "timeout" à une fonction de votre choix
-	p_timer.timeout.connect(p_function)
+	if not p_timer.timeout.is_connected(p_function):
+		p_timer.timeout.connect(p_function)
 	
 	return p_timer
+	
+func initialize_animation(p_animatedSprite2D: AnimatedSprite2D, p_animation: String, p_character: String, p_orientation: String, p_nb: int) -> void:
+	for i in range(p_nb):
+		p_animatedSprite2D.sprite_frames.set_frame(p_animation, i, load("res://assets/images/" + p_character + "_" + p_orientation + "_" + str(i+1) + ".png"))
+
+func initialize_animation_auto(p_animatedSprite2D: AnimatedSprite2D, animation: String, character: String, orientation: String, p_nb: int) -> void:
+	p_animatedSprite2D.scale = Vector2(0.311, 0.325)
+	
+	# S'assurer que l'animation existe dans le SpriteFrames
+	if not p_animatedSprite2D.sprite_frames.has_animation(animation):
+		p_animatedSprite2D.sprite_frames.add_animation(animation)
+	
+	for i in range(p_nb):
+		var path = "res://assets/images/" + character + "_" + orientation + "_" + str(i+1) + ".png"
+		var texture = load(path)
+		
+		if texture:
+			# On récupère le nombre actuel de frames pour cette animation
+			var current_frame_count = p_animatedSprite2D.sprite_frames.get_frame_count(animation)
+			
+			# On vérifie si la frame existe déjà à cet index
+			if i >= current_frame_count:
+				# Si elle n'existe pas encore, on l'ajoute
+				p_animatedSprite2D.sprite_frames.add_frame(animation, texture)
+			else:
+				# Si elle existe déjà, on la met simplement à jour
+				p_animatedSprite2D.sprite_frames.set_frame(animation, i, texture)
+				

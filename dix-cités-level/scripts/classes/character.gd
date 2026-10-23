@@ -25,8 +25,9 @@ var mana: int = 100
 # Dégât
 var damage: int = 10
 
-var HEALTH_MAX: int = 10
+var cac: bool 
 
+var HEALTH_MAX: int = 10
 var MANA_MAX: int = 10
 
 # Constructeur de la classe (optionnel)
@@ -40,6 +41,7 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	MANA_MAX = 10 * p_stats[features.INT]
 	set_mana(0)
 	set_damage(10)
+	set_cac(true)
 
 # --- Getters ---
 func get_character_name() -> String:
@@ -62,6 +64,9 @@ func get_mana() -> int:
 	
 func get_damage() -> int:
 	return damage
+	
+func is_cac() -> bool:
+	return cac
 	
 func is_alive() -> bool:
 	return true if get_health() > 0 else false
@@ -88,13 +93,14 @@ func set_mana(p_mana:  int) -> void:
 func set_damage(p_damage:  int) -> void:
 	damage = p_damage
 
+func set_cac(p_cac:  bool) -> void:
+	cac = p_cac
 
 func fight(targets: Array[Character]) -> void:
 	if get_mana() >= get_damage():
 		set_mana(get_mana()-get_damage())
 		for target in targets:
 			target.set_health(clamp(target.get_health()-randi_range(1, get_damage()), 0, target.HEALTH_MAX))
-
 
 
 func recover_mana() -> void:

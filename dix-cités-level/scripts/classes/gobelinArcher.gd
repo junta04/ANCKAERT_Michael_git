@@ -8,3 +8,4 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	set_health(HEALTH_MAX)
 	set_mana(MANA_MAX)
 	set_damage(randi_range(1, get_stats()[features.DEX]))
+	set_cac(false)
