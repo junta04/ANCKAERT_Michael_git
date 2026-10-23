@@ -23,7 +23,7 @@ func create_progressBar(p_bar: TextureProgressBar, p_color: Color, p_value: int,
 	# 3. On l'applique à la barre
 	p_bar.texture_progress = texture
 	p_bar.min_value = 0
-	p_bar.value = p_value/float(p_valueMax)*100
+	p_bar.value = 100
 	p_bar.max_value = 100  
 	p_bar.get_node_or_null("Label").text = str(p_value) + "/" + str(p_valueMax)
 	p_bar.get_node_or_null("Label").add_theme_font_size_override("font_size", 14 if p_character else 10)
@@ -54,16 +54,16 @@ func managedPanel() -> void:
 	portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	
 	var nameP: Label = get_node_or_null("Control/MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer2/Name")
-	nameP.text = GameManager.selected_character.get_character_name() + "\n" + GameManager.selected_character.get_bio() 
+	nameP.text = GameManager.selected_character.get_character_name() + "\n" + GameManager.selected_character.get_description() 
 	nameP.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	nameP.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	nameP.add_theme_font_size_override("font_size", 14)
 	
 	var health: TextureProgressBar = get_node_or_null("Control/MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer2/Health")
-	create_progressBar(health, Color.LIME_GREEN, GameManager.selected_character.get_health(), GameManager.selected_character.healthMax, true)
+	create_progressBar(health, Color.LIME_GREEN, GameManager.selected_character.get_health(), GameManager.selected_character.HEALTH_MAX, true)
 	
 	var mana: TextureProgressBar = get_node_or_null("Control/MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer2/Mana")
-	create_progressBar(mana, Color.ROYAL_BLUE, GameManager.selected_character.get_mana(), GameManager.selected_character.manaMax, true)
+	create_progressBar(mana, Color.ROYAL_BLUE, GameManager.selected_character.get_mana(), GameManager.selected_character.MANA_MAX, true)
 	
 	var level: Label = get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer3/Niveau")
 	level.text = "Level " + str(current_level)
@@ -80,6 +80,7 @@ func managedPanel() -> void:
 		vboxG.alignment = BoxContainer.ALIGNMENT_END
 		
 		var hboxM = HBoxContainer.new()
+		hboxM.name = "Identity"
 		portrait = TextureRect.new()
 		portrait.name = "Portrait"
 		portrait.custom_minimum_size = Vector2(50, 50)
@@ -93,11 +94,12 @@ func managedPanel() -> void:
 		# 1. Création d'une nouvelle instance de HBoxContainer
 		var vbox = VBoxContainer.new()
 		vbox.alignment = BoxContainer.ALIGNMENT_BEGIN
+		vbox.name = "Bar"
 		
 		# 2. (Optionnel) Configuration de ses propriétés si besoin
 		var label = Label.new()
 		label.name = "Label"
-		label.text = GameManager.generated_mobs[i].monster.get_bio() + " " + str(i+1)
+		label.text = GameManager.generated_mobs[i].monster.get_description() + " " + str(i+1)
 		label.add_theme_font_size_override("font_size", 12)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	
@@ -108,7 +110,7 @@ func managedPanel() -> void:
 		label = Label.new()
 		label.name = "Label"
 		health.add_child(label)
-		create_progressBar(health, Color.LIME_GREEN, GameManager.generated_mobs[i].monster.get_health(), GameManager.generated_mobs[i].monster.healthMax, false)
+		create_progressBar(health, Color.LIME_GREEN, GameManager.generated_mobs[i].monster.get_health(), GameManager.generated_mobs[i].monster.HEALTH_MAX, false)
 		health.size_flags_horizontal = Control.SIZE_SHRINK_END
 	
 		vbox.add_child(health)
@@ -134,16 +136,18 @@ func managedPanel() -> void:
 	hbox.get_parent().size.x = get_window().size.x
 	
 func generated_Mobs() -> void:
-	for i in range(5):
+	for i in range(9):
 		var nb_random = randi_range(0, 3)
 		var mob_random = type_name[nb_random]
 		
-		monster = GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(i), load("res://assets/images/" + mob_random + ".png"), mob_random)
+		monster = GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(i+1), load("res://assets/images/" + mob_random + ".png"), mob_random)
 
 		# 1. Instanciation de la scène
 		var new_mob = mob_scene.instantiate() as Mob
+		new_mob.name = "NoPlayer" + str(i+1)
 		
 		# 2. Configuration des données AVANT d'entrer dans l'arbre (évite les bugs dans _ready)
+		GameManager.all_monsters.append(monster)
 		new_mob.setUp(monster, 200.0 + ((i-1) * 100.0))
 		
 		# 3. Ajout du mob à la scène game pour qu'il s'affiche et s'active (_ready s'exécute ici)
@@ -156,15 +160,16 @@ func generated_Mobs() -> void:
 		GameManager.generated_mobs.append(new_mob)
 		
 func update_health(p_bar: TextureProgressBar, p_value: int, p_valueMax: int) -> void:
-	p_bar.value = p_value
+	p_bar.value = p_value/float(p_valueMax)*100
+	
 	# On crée une image de 1x1 pixel remplie de blanc
 	var img = Image.create(p_bar.get_node_or_null("Label").size.x, p_bar.get_node_or_null("Label").size.y, false, Image.FORMAT_RGBA8)
 	img.fill(Color.INDIAN_RED)
-	p_bar.texture_progress = p_bar.texture_progress if p_bar.value/p_valueMax >= 25/100 else ImageTexture.create_from_image(img)
+	p_bar.texture_progress = p_bar.texture_progress if p_bar.value >= 25 else ImageTexture.create_from_image(img)
 	p_bar.get_node_or_null("Label").text = str(p_value) + "/" + str(p_valueMax)
 		
 func update_mana(p_bar: TextureProgressBar, p_value: int, p_valueMax: int) -> void:
-	p_bar.value = p_value
+	p_bar.value = p_value/float(p_valueMax)*100
 	p_bar.get_node_or_null("Label").text = str(p_value) + "/" + str(p_valueMax)
 
 func _ready():
@@ -176,20 +181,24 @@ func _ready():
 	
 	#print_tree_pretty()
 	
-func on_process(_delta):
+	
+func _process(_delta):
 	# Mise à jour de la barre de vie du personnage
 	var game_node = get_tree().get_first_node_in_group("Game")
 	var health: TextureProgressBar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer2/Health")
 	
 	if health.value > 0:
-		update_health(health, GameManager.selected_character.get_health(), GameManager.selected_character.healthMax) # Remplacer 1 par les PV du personnage
+		update_health(health, GameManager.selected_character.get_health(), GameManager.selected_character.HEALTH_MAX) # Remplacer 1 par les PV du personnage
 	
 	var mana: TextureProgressBar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer2/Mana")
 		
-	if mana.value > 0:
-		update_mana(mana, GameManager.selected_character.get_mana(), GameManager.selected_character.manaMax)
+	if mana.value >= 0:
+		update_mana(mana, GameManager.selected_character.get_mana(), GameManager.selected_character.MANA_MAX)
 		
 	# Mise à jour des barres des Mobs
 	for i in range(GameManager.generated_mobs.size()):
-		health = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer4/Mob" + str(i+1) + "/HBoxContainer/VBoxContainer/Health")
-		update_health(health, GameManager.generated_mobs[i].monster.get_health(),  GameManager.generated_mobs[i].monster.healthMax)
+		health = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Mob" + str(i+1) + "/Identity/Bar/Health")
+		update_health(health, GameManager.generated_mobs[i].monster.get_health(), GameManager.generated_mobs[i].monster.HEALTH_MAX)
+		
+	# Relancer une partie
+		

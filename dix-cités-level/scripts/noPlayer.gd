@@ -9,19 +9,22 @@ extends Area2D
 
 var screen_size
 var anim_sprite
+var allies: Array[Character]
+var timer_fight: Timer
+var timer_mana: Timer
 
 func setUp(_mob: Character, _pos: float) -> void:
 	monster=_mob
 	pos=_pos
 
-func initialize_direction(animation: String, character: String, orientation: String) -> void:
+func initialize_animation(animation: String, character: String, orientation: String, p_nb: int) -> void:
 	anim_sprite.scale = Vector2(0.311, 0.325)
 	
 	# S'assurer que l'animation existe dans le SpriteFrames
 	if not anim_sprite.sprite_frames.has_animation(animation):
 		anim_sprite.sprite_frames.add_animation(animation)
 	
-	for i in range(3):
+	for i in range(p_nb):
 		var path = "res://assets/images/" + character + "_" + orientation + "_" + str(i+1) + ".png"
 		var texture = load(path)
 		
@@ -50,9 +53,14 @@ func choice_animation(p_velocity: Vector2) -> void:
 		anim_sprite.animation = "walkR" if p_velocity.x > 0 else "walkL"
 		anim_sprite.flip_h = p_velocity.x < 0
 	else:
-		anim_sprite.animation = "walkR"
+		anim_sprite.animation = "walkR" if monster.get_health() > 0 else "dead"
 
-# Called when the node enters the scene tree for the first time.
+func _on_timer_fight_timeout() -> void:
+	monster.fight(allies)
+	
+func _on_timer_mana_timeout() -> void:
+	monster.recover_mana()	
+
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	global_position = Vector2(800, pos)
@@ -64,32 +72,58 @@ func _ready() -> void:
 	anim_sprite = AnimatedSprite2D.new()
 	anim_sprite.sprite_frames = SpriteFrames.new() # On lui donne un nouveau SpriteFrames vide et unique
 	
-	initialize_direction("walkR", monster.character_name.split(" ")[0] + "_" + monster.description.split(" ")[1].substr(0, 1), "D")
-	initialize_direction("walkL", monster.character_name.split(" ")[0]  + "_" + monster.description.split(" ")[1].substr(0, 1), "G")
+	initialize_animation("walkR", monster.character_name.split(" ")[0] + "_" + monster.description.split(" ")[1].substr(0, 1), "D", 3)
+	initialize_animation("walkL", monster.character_name.split(" ")[0]  + "_" + monster.description.split(" ")[1].substr(0, 1), "G", 3)
+	initialize_animation("dead", monster.character_name.split(" ")[0]  + "_" + monster.description.split(" ")[1].substr(0, 1), "M", 1)
 	
 	# On l'ajoute comme enfant du Mob dans l'arbre
 	add_child(anim_sprite)
 	
+	allies.append(GameManager.selected_character)
+	
+	timer_fight=GameManager.load_timer(timer_fight,1.0,false,_on_timer_fight_timeout)
+	timer_fight.name = monster.get_character_name()
+	
+	# On l'ajoute à la scène en tant qu'enfant pour qu'il s'exécute
+	add_child(timer_fight)
+	
+	timer_fight.start()
+	
+	# On lance le timer pour la récupération de la mana
+	timer_mana=GameManager.load_timer(timer_mana,1.0,false,_on_timer_mana_timeout)
+	
+	# On l'ajoute à la scène en tant qu'enfant pour qu'il s'exécute
+	add_child(timer_mana)
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+	# Pour le lancer immédiatement
+	timer_mana.start()
+	
+	
 func _physics_process(delta: float) -> void:
 	var velocity = Vector2.ZERO
 	
 	if target:
-		var distance = global_position.distance_to(target.global_position)
-		var stop_distance = 10.0 # Seuil en pixels pour s'arrêter près du joueur
+		if not monster.is_alive():
+			timer_fight.stop()
 		
-		if distance > stop_distance:
+		var distance = global_position.distance_to(target.global_position)
+		var stop_distance = 20.0 # Seuil en pixels pour s'arrêter près du joueur
+		
+		if distance > stop_distance and monster.is_alive():
 			# 1. On déplace le monstre en douceur avec speed * delta
 			global_position = global_position.move_toward(target.global_position, speed * delta)
 			
 			# 2. On calcule la vélocité pour l'animation et l'orientation
 			velocity = global_position.direction_to(target.global_position) * speed
+			timer_fight.paused=true
 		else:
 			# 3. Arrivé à destination : on coupe la vélocité
 			velocity = Vector2.ZERO
-	
-	# Gestion des animations en fonction de la vélocité réelle
-	choice_animation(velocity)
-	velocity = manage_animation(velocity)
-	
+			timer_fight.paused=false
+
+		
+			
+		# Gestion des animations en fonction de la vélocité réelle
+		choice_animation(velocity)
+		velocity = manage_animation(velocity)
+		

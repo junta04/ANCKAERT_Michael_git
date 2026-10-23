@@ -78,6 +78,13 @@ layout_mode = 2
 [node name="CharacterSlot1" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=1975004937]
 layout_mode = 2
 
+[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=1265035454]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Barbarian"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=1409791723]
 layout_mode = 2
 texture = ExtResource("2_v86rl")
@@ -178,6 +185,13 @@ layout_mode = 2
 [node name="CharacterSlot2" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=594784790]
 layout_mode = 2
 
+[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=1677319554]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Clerc"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=1475291652]
 layout_mode = 2
 texture = ExtResource("3_13sgg")
@@ -271,6 +285,13 @@ layout_mode = 2
 
 [node name="CharacterSlot3" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=1131532741]
 layout_mode = 2
+
+[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=2081396237]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Wizard"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=1778159826]
 layout_mode = 2
@@ -366,6 +387,13 @@ layout_mode = 2
 [node name="CharacterSlot4" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=1995935224]
 layout_mode = 2
 
+[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=1621060699]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Archer"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=476623262]
 layout_mode = 2
 texture = ExtResource("5_70i5f")
@@ -459,6 +487,13 @@ layout_mode = 2
 
 [node name="CharacterSlot5" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=2122234974]
 layout_mode = 2
+
+[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=764812758]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Knight"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=1686237212]
 layout_mode = 2
