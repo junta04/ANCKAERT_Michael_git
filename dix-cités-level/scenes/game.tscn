@@ -4,12 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://dluqwt2hxcxgn" path="res://scenes/player.tscn" id="2_lbhrr"]
 
 [node name="Game" type="Node2D" unique_id=189264861 groups=["Game"]]
+z_as_relative = false
 script = ExtResource("1_yqjtg")
 
 [node name="Player" parent="." unique_id=1721699304 groups=["player"] instance=ExtResource("2_lbhrr")]
+z_index = 2
+z_as_relative = false
 position = Vector2(13, 15)
 
 [node name="Control" type="Control" parent="." unique_id=668934246]
+z_index = 3
+z_as_relative = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1155.0

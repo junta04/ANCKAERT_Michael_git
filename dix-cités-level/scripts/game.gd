@@ -137,26 +137,38 @@ func managedPanel() -> void:
 	
 func generated_Mobs() -> void:
 	for i in range(1):
-		var nb_random = randi_range(0, 3)
+		var nb_random = randi_range(0, 0)
 		var mob_random = type_name[nb_random]
 		
 		monster = GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(i+1), load("res://assets/images/" + mob_random + ".png"), mob_random)
 
-		# 1. Instanciation de la scène
+		# Instanciation de la scène
 		var new_mob = mob_scene.instantiate() as Mob
 		new_mob.name = "NoPlayer" + str(i+1)
 		
-		# 2. Configuration des données AVANT d'entrer dans l'arbre (évite les bugs dans _ready)
+		# Configuration des données AVANT d'entrer dans l'arbre (évite les bugs dans _ready)
 		GameManager.all_monsters.append(monster)
 		new_mob.setUp(monster, 200.0 + ((i-1) * 100.0))
 		
-		# 3. Ajout du mob à la scène game pour qu'il s'affiche et s'active (_ready s'exécute ici)
+		# Créer le nœud CollisionShape2D
+		var collision_node = new_mob.find_child("CollisionShape2D")
+		collision_node.name =  "NoPlayer" + str(i+1) + "Collision"
+		
+		# Créer la ressource de forme (ex: un rectangle)
+		var collision_shape = CapsuleShape2D.new()
+		collision_shape.radius = 60.0 
+		collision_shape.height = 150.0 
+		
+		# Assigner la forme au nœud de collision
+		collision_node.shape = collision_shape
+			
+		# Ajout du mob à la scène game pour qu'il s'affiche et s'active (_ready s'exécute ici)
 		# On cherche le conteneur de la scène de jeu via son groupe
 		var game_node = get_tree().get_first_node_in_group("Game")
 		if game_node:
 			game_node.add_child(new_mob)
 		
-		# 4. Ajout au tableau
+		# Ajout au tableau
 		GameManager.generated_mobs.append(new_mob)
 		
 func update_health(p_bar: TextureProgressBar, p_value: int, p_valueMax: int) -> void:
@@ -180,7 +192,7 @@ func _ready():
 	# Gestion du panneau des métadonnés
 	managedPanel()
 	
-	#print_tree_pretty()
+	print_tree_pretty()
 	
 	
 func _process(_delta):

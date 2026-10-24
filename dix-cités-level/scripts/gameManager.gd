@@ -7,7 +7,6 @@ var generated_mobs: Array[Mob] = []
 var mob_type = {"Gobelin Archer" : GobelinArcher, "Gobelin Guerrier" : GobelinGuerrier, "Gnoll Guerrier" : Gnoll, "Gobelours Guerrier" : Gobelours}
 var characters_name: Array[String] = ["Rodrigue", "Kim", "Sven", "Maya", "Bastien"]
 var character_classes = {"Barbarian": Barbarian, "Clerc": Clerc, "Wizard":Wizard, "Archer":Archer, "Knight": Knight}
-var current_target: Area2D
 var last_direction: String 
 var character_direction: String 
 
@@ -38,6 +37,7 @@ func initialize_animation_auto(p_animatedSprite2D: AnimatedSprite2D, animation: 
 	
 	for i in range(p_nb):
 		var path = "res://assets/images/" + character + "_" + orientation + "_" + str(i+1) + ".png"
+
 		var texture = load(path)
 		
 		if texture:

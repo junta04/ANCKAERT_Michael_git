@@ -98,7 +98,8 @@ func set_cac(p_cac:  bool) -> void:
 
 func fight(targets: Array[Character]) -> void:
 	if get_mana() >= get_damage():
-		set_mana(get_mana()-get_damage())
+		if targets.size() > 0:
+			set_mana(get_mana()-get_damage())
 		for target in targets:
 			target.set_health(clamp(target.get_health()-randi_range(1, get_damage()), 0, target.HEALTH_MAX))
 
