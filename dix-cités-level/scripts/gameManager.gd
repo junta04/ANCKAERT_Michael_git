@@ -1,15 +1,14 @@
 extends Node2D
 
 # Cette variable globale survivra au changement de scène
-var selected_character: Character
+var selected_character: Character = null
+var player: Player = null
 var all_monsters: Array[Character] = []
 var generated_mobs: Array[Mob] = []
 var mob_type = {"Gobelin Archer" : GobelinArcher, "Gobelin Guerrier" : GobelinGuerrier, "Gnoll Guerrier" : Gnoll, "Gobelours Guerrier" : Gobelours}
 var characters_name: Array[String] = ["Rodrigue", "Kim", "Sven", "Maya", "Bastien"]
 var character_classes = {"Barbarian": Barbarian, "Clerc": Clerc, "Wizard":Wizard, "Archer":Archer, "Knight": Knight}
-var last_direction: String 
-var character_direction: String 
-
+var i: int
 
 func load_timer(p_timer: Timer, p_duration: float, p_one_shot: bool, p_function: Callable) -> Timer:
 	# On définit sa durée en secondes 
@@ -25,8 +24,8 @@ func load_timer(p_timer: Timer, p_duration: float, p_one_shot: bool, p_function:
 	return p_timer
 	
 func initialize_animation(p_animatedSprite2D: AnimatedSprite2D, p_animation: String, p_character: String, p_orientation: String, p_nb: int) -> void:
-	for i in range(p_nb):
-		p_animatedSprite2D.sprite_frames.set_frame(p_animation, i, load("res://assets/images/" + p_character + "_" + p_orientation + "_" + str(i+1) + ".png"))
+	for j in range(p_nb):
+		p_animatedSprite2D.sprite_frames.set_frame(p_animation, j, load("res://assets/images/" + p_character + "_" + p_orientation + "_" + str(j+1) + ".png"))
 
 func initialize_animation_auto(p_animatedSprite2D: AnimatedSprite2D, animation: String, character: String, orientation: String, p_nb: int) -> void:
 	p_animatedSprite2D.scale = Vector2(0.311, 0.325)
@@ -35,8 +34,8 @@ func initialize_animation_auto(p_animatedSprite2D: AnimatedSprite2D, animation: 
 	if not p_animatedSprite2D.sprite_frames.has_animation(animation):
 		p_animatedSprite2D.sprite_frames.add_animation(animation)
 	
-	for i in range(p_nb):
-		var path = "res://assets/images/" + character + "_" + orientation + "_" + str(i+1) + ".png"
+	for k in range(p_nb):
+		var path = "res://assets/images/" + character + "_" + orientation + "_" + str(k+1) + ".png"
 
 		var texture = load(path)
 		
@@ -45,7 +44,7 @@ func initialize_animation_auto(p_animatedSprite2D: AnimatedSprite2D, animation: 
 			var current_frame_count = p_animatedSprite2D.sprite_frames.get_frame_count(animation)
 			
 			# On vérifie si la frame existe déjà à cet index
-			if i >= current_frame_count:
+			if k >= current_frame_count:
 				# Si elle n'existe pas encore, on l'ajoute
 				p_animatedSprite2D.sprite_frames.add_frame(animation, texture)
 			else:

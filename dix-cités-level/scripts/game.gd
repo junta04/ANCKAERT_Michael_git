@@ -3,9 +3,7 @@ extends Node2D
 # Préchargez votre scène de mob 
 var mob_scene = preload("res://scenes/noPlayer.tscn") 
 
-var type_name: = GameManager.mob_type.keys() # Récupère les clés du dictionnaire sous forme de tableau
-
-var monster
+var monster: Monster
 var current_score: int = 0
 var current_level: int = 1
 
@@ -46,7 +44,7 @@ func managedPanel() -> void:
 	var portrait: TextureRect = get_node_or_null("Control/MarginContainer/HBoxContainer/HBoxContainer/VBoxContainer1/TextureRect")
 	portrait.texture=GameManager.selected_character.get_portrait()
 
-	# On change la taille (en pixels, ex: 128 par 128)
+	# On change la taille en pixels
 	portrait.custom_minimum_size = Vector2(92, 92)
 	
 	# Pour forcer l'image à bien s'adapter à cette taille sans se déformer :
@@ -91,12 +89,12 @@ func managedPanel() -> void:
 		hboxM.alignment = BoxContainer.ALIGNMENT_END
 		hboxM.add_child(portrait)
 		
-		# 1. Création d'une nouvelle instance de HBoxContainer
+		# Création d'une nouvelle instance de HBoxContainer
 		var vbox = VBoxContainer.new()
 		vbox.alignment = BoxContainer.ALIGNMENT_BEGIN
 		vbox.name = "Bar"
 		
-		# 2. (Optionnel) Configuration de ses propriétés si besoin
+		# Configuration de ses propriétés si besoin
 		var label = Label.new()
 		label.name = "Label"
 		label.text = GameManager.generated_mobs[i].monster.get_description() + " " + str(i+1)
@@ -104,7 +102,7 @@ func managedPanel() -> void:
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	
 		vbox.add_child(label)
-		
+					
 		health = TextureProgressBar.new()
 		health.name = "Health"
 		label = Label.new()
@@ -116,7 +114,17 @@ func managedPanel() -> void:
 		vbox.add_child(health)
 		vbox.alignment = BoxContainer.ALIGNMENT_END
 		
-		# 3. Ajout du VBoxContainer en tant qu'enfant du VBoxContainer
+		mana = TextureProgressBar.new()
+		mana.name = "Mana"
+		label = Label.new()
+		label.name = "Label"
+		mana.add_child(label)
+		create_progressBar(mana, Color.ROYAL_BLUE, GameManager.generated_mobs[i].monster.get_mana(), GameManager.generated_mobs[i].monster.MANA_MAX, false)
+		mana.size_flags_horizontal = Control.SIZE_SHRINK_END
+	
+		vbox.add_child(mana)
+		
+		# Ajout du VBoxContainer en tant qu'enfant du VBoxContainer
 		hboxM.add_child(vbox)
 		vboxG.add_child(hboxM)
 		mobs.add_child(vboxG)
@@ -136,40 +144,15 @@ func managedPanel() -> void:
 	hbox.get_parent().size.x = get_window().size.x
 	
 func generated_Mobs() -> void:
-	for i in range(1):
-		var nb_random = randi_range(0, 0)
-		var mob_random = type_name[nb_random]
+	for i in range(7):
+		GameManager.i = i
 		
-		monster = GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(i+1), load("res://assets/images/" + mob_random + ".png"), mob_random)
-
 		# Instanciation de la scène
-		var new_mob = mob_scene.instantiate() as Mob
-		new_mob.name = "NoPlayer" + str(i+1)
-		
-		# Configuration des données AVANT d'entrer dans l'arbre (évite les bugs dans _ready)
-		GameManager.all_monsters.append(monster)
-		new_mob.setUp(monster, 200.0 + ((i-1) * 100.0))
-		
-		# Créer le nœud CollisionShape2D
-		var collision_node = new_mob.find_child("CollisionShape2D")
-		collision_node.name =  "NoPlayer" + str(i+1) + "Collision"
-		
-		# Créer la ressource de forme (ex: un rectangle)
-		var collision_shape = CapsuleShape2D.new()
-		collision_shape.radius = 60.0 
-		collision_shape.height = 150.0 
-		
-		# Assigner la forme au nœud de collision
-		collision_node.shape = collision_shape
+		var new_mob = Mob.new()
 			
-		# Ajout du mob à la scène game pour qu'il s'affiche et s'active (_ready s'exécute ici)
-		# On cherche le conteneur de la scène de jeu via son groupe
-		var game_node = get_tree().get_first_node_in_group("Game")
-		if game_node:
-			game_node.add_child(new_mob)
-		
 		# Ajout au tableau
 		GameManager.generated_mobs.append(new_mob)
+		add_child(new_mob)
 		
 func update_health(p_bar: TextureProgressBar, p_value: int, p_valueMax: int) -> void:
 	p_bar.value = p_value/float(p_valueMax)*100
@@ -192,7 +175,7 @@ func _ready():
 	# Gestion du panneau des métadonnés
 	managedPanel()
 	
-	print_tree_pretty()
+	#print_tree_pretty()
 	
 	
 func _process(_delta):
@@ -212,5 +195,7 @@ func _process(_delta):
 	for i in range(GameManager.generated_mobs.size()):
 		health = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Mob" + str(i+1) + "/Identity/Bar/Health")
 		update_health(health, GameManager.generated_mobs[i].monster.get_health(), GameManager.generated_mobs[i].monster.HEALTH_MAX)
+		mana = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Mob" + str(i+1) + "/Identity/Bar/Mana")
+		update_mana(mana, GameManager.generated_mobs[i].monster.get_mana(), GameManager.generated_mobs[i].monster.HEALTH_MAX)
 		
 	# Relancer une partie

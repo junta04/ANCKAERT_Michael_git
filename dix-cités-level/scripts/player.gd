@@ -15,6 +15,8 @@ var timer_mana: Timer
 var nb_projectiles: int
 var nb_hits:  int
 var velocity: Vector2
+var target: Mob
+var projectile: Area2D
 
 func _init(_character: Character = null) -> void:
 	character=_character
@@ -24,14 +26,12 @@ func adapt_velocity(p_velocity: Vector2) -> Vector2:
 
 	if Input.is_action_pressed("move_right"):
 		p_velocity.x += 1
-		GameManager.last_direction="walkR"
 		is_fighting = false
 		is_waiting = false
 		is_walking = true
 
 	if Input.is_action_pressed("move_left"):
 		p_velocity.x -= 1
-		GameManager.last_direction="walkL"
 		is_fighting = false
 		is_waiting = false
 		is_walking = true
@@ -83,15 +83,14 @@ func manage_speed(p_velocity: Vector2, p_delta: float) -> void:
 
 func choice_animation(p_velocity: Vector2) -> void:
 	if p_velocity.x != 0:
-		anim_sprite.animation = GameManager.last_direction
-		GameManager.character_direction = GameManager.last_direction
+		anim_sprite.animation = "walkR" if p_velocity.x>0 else "walkL"
 		anim_sprite.flip_h = p_velocity.x < 0
 	else:
-		if is_fighting:
-			anim_sprite.animation = "fightR" if GameManager.last_direction == "walkR" else "fightL"
-		else:
-			anim_sprite.animation = "wait" if p_velocity.y == 0 else GameManager.character_direction
-			
+		anim_sprite.animation = "wait"
+	if is_fighting:
+		anim_sprite.animation = "fightR" if not target or target.global_position.x <= global_position.x else "fightL"
+		anim_sprite.flip_h = target.global_position.x <= global_position.x if target else false
+		
 func _on_timer_fight_timeout() -> void:
 	is_fighting = false
 	
@@ -99,12 +98,12 @@ func _on_timer_mana_timeout() -> void:
 	GameManager.selected_character.recover_mana()
  
 func launch_projectile(p_target: Mob) -> void:
+	target=p_target
 	choice_animation(velocity)
-	var game_node = get_tree().get_first_node_in_group("Game")
-	var projectile: Area2D = Projectile.new()
+	projectile = Projectile.new()
 	projectile.name = "Projectile " + str(nb_projectiles) + " " + str(p_target.monster.character_name)
-	projectile.setUp(self, p_target.find_child(p_target.name + "Collision"), self.character, anim_sprite)
-	game_node.add_child(projectile)
+	projectile.setUp(self, p_target.find_child(p_target.name + "Collision", true, false), self.character, anim_sprite)
+	get_parent().add_child(projectile)
 
 func search_targets() -> Array[Character]:
 	var targets: Array[Character]
@@ -140,10 +139,9 @@ func search_targets() -> Array[Character]:
 func _ready():
 	screen_size = get_viewport_rect().size
 	global_position = Vector2(50.0,350.0)
-	anim_sprite = $AnimatedSprite2D
+	
+	anim_sprite = $PlayerAnimated
 	character = GameManager.selected_character
-	GameManager.last_direction = "walkR"
-	GameManager.character_direction = "walkR"
 	
 	# On initialise toutes les animations du personnage
 	GameManager.initialize_animation(anim_sprite,"walkR", character.character_name, "D", 3)
@@ -169,9 +167,9 @@ func _ready():
 	
 	nb_projectiles = 1
 	nb_hits = 1
-	
-	
 		
+	GameManager.player = self
+	
 func _physics_process(delta):
 	velocity = Vector2.ZERO
 	
@@ -187,7 +185,7 @@ func _physics_process(delta):
 		
 		# On déplace le joueur
 		manage_speed(velocity, delta)
-				
+		
 	else:
 		get_tree().quit(0)
 

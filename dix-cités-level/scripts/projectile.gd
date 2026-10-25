@@ -5,12 +5,12 @@ extends Area2D
 @export var speed: float = 1000.0
 var velocity = Vector2.ZERO
 var screen_size
-var anim_sprite
-var target
+var anim_sprite: AnimatedSprite2D
+var target: CollisionShape2D
 var character: Character
-var source
-var sprite_source
-var distance
+var sprite_source: AnimatedSprite2D
+var direction: Vector2
+var distance: float
 
 func manage_speed(p_velocity: Vector2, p_delta: float) -> void:
 	position += (p_velocity * p_delta).round()
@@ -32,11 +32,11 @@ func setUp(p_source: Area2D, p_target: CollisionShape2D, p_character: Character,
 	global_position = p_source.global_position
 	target = p_target
 	character= p_character
-
+	
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var posX = -70 if character is Monster else 70 # adapter en fonction de la direction
-	var posY = -20 if character is Monster else 40 # adapter en fonction de la taille du personnage
+	var posX = -50 if character is Monster else -70 # adapter en fonction de la direction
+	var posY = -10 if character is Monster else 40 # adapter en fonction de la taille du personnage
 	screen_size = get_viewport_rect().size
 	global_position.x += posX if sprite_source.animation == "fightR" or sprite_source.animation == "wait" else - posX
 	global_position.y -= posY
@@ -56,30 +56,27 @@ func _ready() -> void:
 	# On l'ajoute comme enfant du Mob dans l'arbre
 	add_child(anim_sprite)
 
-	# Gestion de la rotation des projectiles
-	distance = global_position.direction_to(target.global_position)
-	rotation = distance.angle()
-
 func _physics_process(delta: float) -> void:
-	velocity = Vector2.ZERO
-	
-	distance = global_position.distance_to(target.global_position) 
-
-	var stop_distance = 0.0
-	
-	if distance > stop_distance:
-		
-		# 1. On déplace le projectile en douceur avec speed * delta
-		global_position = global_position.move_toward(target.global_position, speed * delta)
-			
-		# 2. On calcule la vélocité pour l'animation et l'orientation
-		velocity = global_position.direction_to(target.global_position) * speed
-		
-		velocity=manage_animation(velocity)
-	
-		distance = global_position.direction_to(target.global_position)
-		rotation = distance.angle()
-	else:
-		# 3. Arrivé à destination : on coupe la vélocité
+	if target:
 		velocity = Vector2.ZERO
-		queue_free()
+		
+		distance = global_position.distance_to(target.global_position) 
+
+		var stop_distance = 0.0
+		
+		if distance > stop_distance:
+			
+			# 1. On déplace le projectile en douceur avec speed * delta
+			global_position = global_position.move_toward(target.global_position, speed * delta)
+				
+			# 2. On calcule la vélocité pour l'animation et l'orientation
+			velocity = global_position.direction_to(target.global_position) * speed
+			
+			velocity=manage_animation(velocity)
+		
+			direction = global_position.direction_to(target.global_position)
+			rotation = direction.angle()
+		else:
+			# 3. Arrivé à destination : on coupe la vélocité
+			velocity = Vector2.ZERO
+			queue_free()

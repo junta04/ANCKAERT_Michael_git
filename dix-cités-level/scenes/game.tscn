@@ -1,16 +1,79 @@
 [gd_scene format=3 uid="uid://mt0vf6y2weau"]
 
 [ext_resource type="Script" uid="uid://dbm30f6yasqj4" path="res://scripts/game.gd" id="1_yqjtg"]
-[ext_resource type="PackedScene" uid="uid://dluqwt2hxcxgn" path="res://scenes/player.tscn" id="2_lbhrr"]
+[ext_resource type="Script" uid="uid://iljsnp2oa11i" path="res://scripts/player.gd" id="2_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://bphb6ktxykk6y" path="res://assets/images/Rodrigue_FG_1.png" id="3_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://c2hmvnx6ua3bm" path="res://assets/images/Rodrigue_FD_1.png" id="4_dinhu"]
+[ext_resource type="Texture2D" uid="uid://d2plx0b3lfbg1" path="res://assets/images/Rodrigue_W_1.png" id="5_kvuet"]
+[ext_resource type="Texture2D" uid="uid://dreagmgjjaoa8" path="res://assets/images/Bastien_G_1.png" id="6_trtic"]
+[ext_resource type="Texture2D" uid="uid://d0eg7dgsht6t7" path="res://assets/images/Bastien_G_2.png" id="7_ir15t"]
+[ext_resource type="Texture2D" uid="uid://cgglc4osprs1s" path="res://assets/images/Bastien_G_3.png" id="8_ca42v"]
+[ext_resource type="Texture2D" uid="uid://br75b8e7tvb2r" path="res://assets/images/Bastien_D_1.png" id="9_rysoc"]
+[ext_resource type="Texture2D" uid="uid://c1u21clmt8qxl" path="res://assets/images/Bastien_D_2.png" id="10_ssvqc"]
+[ext_resource type="Texture2D" uid="uid://bqp2cajwrswd1" path="res://assets/images/Bastien_D_3.png" id="11_264po"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1kice"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kvpfn")
+}],
+"loop": 1,
+"name": &"fightL",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_dinhu")
+}],
+"loop": 1,
+"name": &"fightR",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_kvuet")
+}],
+"loop": 1,
+"name": &"wait",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_trtic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ir15t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ca42v")
+}],
+"loop": 1,
+"name": &"walkL",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_rysoc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ssvqc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_264po")
+}],
+"loop": 1,
+"name": &"walkR",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5newe"]
+radius = 52.0
+height = 148.0
 
 [node name="Game" type="Node2D" unique_id=189264861 groups=["Game"]]
 z_as_relative = false
 script = ExtResource("1_yqjtg")
-
-[node name="Player" parent="." unique_id=1721699304 groups=["player"] instance=ExtResource("2_lbhrr")]
-z_index = 2
-z_as_relative = false
-position = Vector2(13, 15)
 
 [node name="Control" type="Control" parent="." unique_id=668934246]
 z_index = 3
@@ -84,3 +147,17 @@ horizontal_alignment = 1
 
 [node name="VBoxContainer4" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=1086674086]
 layout_mode = 2
+
+[node name="Player" type="Area2D" parent="." unique_id=657062186]
+z_index = 2
+script = ExtResource("2_kvpfn")
+
+[node name="PlayerAnimated" type="AnimatedSprite2D" parent="Player" unique_id=127256865]
+texture_filter = 1
+position = Vector2(3.7499998, -9.385735)
+scale = Vector2(0.30638722, 0.30638722)
+sprite_frames = SubResource("SpriteFrames_1kice")
+animation = &"walkR"
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="Player" unique_id=1456506103]
+shape = SubResource("CapsuleShape2D_5newe")

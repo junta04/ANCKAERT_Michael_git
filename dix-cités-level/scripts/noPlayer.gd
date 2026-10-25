@@ -2,11 +2,11 @@ class_name Mob
 
 extends Area2D
 
-@export var speed: float = 100.0
-@export var monster: Monster
-@export var target: Area2D
-@export var pos: float
-
+var speed: float = 100.0
+var monster: Monster
+var target: Player
+var pos: float
+var type_name: = GameManager.mob_type.keys() # Récupère les clés du dictionnaire sous forme de tableau
 var screen_size
 var anim_sprite
 var allies: Array[Character]
@@ -20,9 +20,14 @@ var projectile: Area2D
 var game_node
 var velocity
 
-func setUp(_mob: Character, _pos: float) -> void:
-	monster=_mob
-	pos=_pos
+func _init() -> void:
+	var nb_random = randi_range(0, 3)
+	var mob_random = type_name[nb_random]
+	monster=GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(GameManager.i+1), load("res://assets/images/" + mob_random + ".png"), mob_random)
+	pos=200.0 + ((GameManager.i-1) * 100.0)
+	GameManager.all_monsters.append(monster)
+	name = "NoPlayer" + str(GameManager.i+1)
+	target=GameManager.player
 
 func manage_animation(p_velocity: Vector2) -> Vector2:
 	if p_velocity.length() > 0:
@@ -34,24 +39,24 @@ func manage_animation(p_velocity: Vector2) -> Vector2:
 
 func choice_animation(p_velocity: Vector2) -> void:
 	if p_velocity.x != 0:
-		anim_sprite.animation = GameManager.last_direction
-		GameManager.character_direction = GameManager.last_direction
+		anim_sprite.animation = "walkR" if p_velocity.x>0 else "walkL"
 		anim_sprite.flip_h = p_velocity.x < 0
-	else:
-		if is_fighting:
-			anim_sprite.animation = "fightR" if GameManager.last_direction == "walkR" else "fightL"
-		else:
-			anim_sprite.animation = GameManager.character_direction
-			
+	#else:
+	#	anim_sprite.animation = "wait"
+	if is_fighting:
+		anim_sprite.animation = "fightR" if target.global_position.x <= global_position.x else "fightL"
+		anim_sprite.flip_h = target.global_position.x <= global_position.x	 
+		
 	if not monster.is_alive():
-		anim_sprite.animation = "dead"		
+		anim_sprite.animation = "dead"
+		anim_sprite.flip_h = true if target.global_position.x <= global_position.x else false
 	
 func launch_projectile(p_target: Player) -> void:
 	choice_animation(velocity)
 	projectile = Projectile.new()
 	projectile.name = "Projectile " + str(nb_projectiles) + " " + str(GameManager.selected_character.character_name)
-	projectile.setUp(self, p_target.find_child("CollisonShape2D"), self.monster, anim_sprite)
-	game_node.add_child(projectile)
+	projectile.setUp(self, p_target.find_child("PlayerCollision"), self.monster, anim_sprite)
+	get_parent().add_child(projectile)
 	
 func _on_timer_projectile_timeout() -> void:
 	launch_projectile(target)
@@ -60,14 +65,16 @@ func _on_timer_projectile_timeout() -> void:
 func _on_timer_fight_timeout() -> void:
 	if monster.get_mana() >= monster.get_damage():
 		monster.fight(allies)
+		GameManager.player.target=self
 	
 		if not monster.is_cac():
 			timer_projectile = Timer.new()
-			timer_projectile.name = "timer_projectile"
+			timer_projectile.name = monster.get_character_name() + " timer_projectile"
 			timer_projectile = GameManager.load_timer(timer_projectile,0.5,true, _on_timer_projectile_timeout)
 			add_child(timer_projectile)
 			timer_projectile.start()
 			nb_projectiles = nb_projectiles + 1
+			
 	
 func _on_timer_mana_timeout() -> void:
 	monster.recover_mana()	
@@ -75,11 +82,20 @@ func _on_timer_mana_timeout() -> void:
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	global_position = Vector2(800, pos)
-	GameManager.last_direction = "walkL"
-	GameManager.character_direction = "walkL"
 	
-	# Récupération automatique du joueur via son groupe
-	target = get_tree().get_first_node_in_group("player")
+	# Créer le nœud CollisionShape2D
+	var collision_node = CollisionShape2D.new()
+	collision_node.name =  "NoPlayer" + str(GameManager.i+1) + "Collision"
+		
+	# Créer la ressource de forme (ex: un rectangle)
+	var collision_shape = CapsuleShape2D.new()
+	collision_shape.radius = 60.0 
+	collision_shape.height = 150.0 
+		
+	# Assigner la forme au nœud de collision
+	collision_node.shape = collision_shape
+	
+	add_child(collision_node)
 	
 	# Création dynamique de l'animateSprite
 	anim_sprite = AnimatedSprite2D.new()
@@ -99,7 +115,7 @@ func _ready() -> void:
 	
 	timer_fight = Timer.new()
 	timer_fight=GameManager.load_timer(timer_fight, 1.0, false, _on_timer_fight_timeout)
-	timer_fight.name = monster.get_character_name()
+	timer_fight.name = monster.get_character_name() + " timer_fight"
 	
 	# On l'ajoute à la scène en tant qu'enfant pour qu'il s'exécute
 	add_child(timer_fight)
@@ -109,7 +125,7 @@ func _ready() -> void:
 	
 	# On lance le timer pour la récupération de la mana
 	timer_mana = Timer.new()
-	timer_mana.name = "timer_mana"
+	timer_mana.name = monster.get_character_name() + " timer_mana"
 	timer_mana=GameManager.load_timer(timer_mana,1.0,false,_on_timer_mana_timeout)
 	
 	# On l'ajoute à la scène en tant qu'enfant pour qu'il s'exécute
@@ -118,20 +134,26 @@ func _ready() -> void:
 	# Pour le lancer immédiatement
 	timer_mana.start()
 	
-	game_node = get_tree().get_first_node_in_group("Game")
 	nb_projectiles = 1
 	flag=false
+	
+	z_index=1
 	
 func _physics_process(delta: float) -> void:
 	velocity = Vector2.ZERO
 	
-	if target:
-		if not monster.is_alive():
-			timer_fight.stop()
-			if not flag:
-				find_child(name+"Collision").position.y += 75
-				flag=true
-		
+	if(target.global_position.y < global_position.y):
+		z_index=3
+	else:
+		z_index=1
+	
+	if not monster.is_alive():
+		timer_fight.stop()
+		if not flag:
+			find_child(name+"Collision", true, false).position.y += 75
+			choice_animation(velocity)
+			flag=true
+	else:
 		var distance = global_position.distance_to(target.global_position) 
 		var stop_distance = 80.0 + 0.0 if monster.is_cac() else 50.0 * monster.get_stats()[monster.features.DEX] # Seuil en pixels pour s'arrêter près du joueur
 		
@@ -148,8 +170,7 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector2.ZERO
 			is_fighting = true
 			timer_fight.paused=false
-		
-			
+
 		# Gestion des animations en fonction de la vélocité réelle
 		choice_animation(velocity)
 		velocity = manage_animation(velocity)
