@@ -6,6 +6,6 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	super._init(p_name, p_portrait, p_description, p_stats)
 	set_stats(p_stats)
 	set_health(HEALTH_MAX)
-	set_mana(MANA_MAX)
+	set_mana(0)
 	set_damage(randi_range(1, get_stats()[features.DEX]))
 	set_cac(false)

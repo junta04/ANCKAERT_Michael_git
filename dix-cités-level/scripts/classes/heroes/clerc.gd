@@ -1,6 +1,6 @@
 class_name  Clerc
 
-extends Character
+extends Hero
 
 func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int]= [12, 10, 10, 12, 20, 13]) -> void:
 	super._init(p_name, p_portrait, p_description, p_stats)
@@ -9,6 +9,7 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	set_mana(int(MANA_MAX*0.5))
 	set_damage(randi_range(5, get_stats()[features.FOR]))
 	set_cac(false)
+	set_ally(Paladin.new())
 
 func fight(mobs: Array[Character]) -> void:
 	super.fight(mobs)

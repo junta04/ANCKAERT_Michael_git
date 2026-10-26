@@ -4,7 +4,7 @@ extends Area2D
 
 @export var speed: float = 400.0
 @export var character: Character
-
+	
 var screen_size
 var anim_sprite
 var is_walking: bool
@@ -21,7 +21,7 @@ var projectile: Area2D
 func _init(_character: Character = null) -> void:
 	character=_character
 
-func adapt_velocity(p_velocity: Vector2) -> Vector2:
+func adapt_action(p_velocity: Vector2) -> Vector2:
 	is_waiting = true
 
 	if Input.is_action_pressed("move_right"):
@@ -66,6 +66,8 @@ func adapt_velocity(p_velocity: Vector2) -> Vector2:
 		is_waiting = false
 		is_walking = false
 		GameManager.selected_character.trigger_power(GameManager.all_monsters)
+		GameManager.selected_character.invocate_ally()
+			
 		
 	return p_velocity.normalized()
 			
@@ -96,6 +98,8 @@ func _on_timer_fight_timeout() -> void:
 	
 func _on_timer_mana_timeout() -> void:
 	GameManager.selected_character.recover_mana()
+	if GameManager.selected_character.is_ally_invocated():
+		GameManager.selected_character.get_ally().recover_mana()
  
 func launch_projectile(p_target: Mob) -> void:
 	target=p_target
@@ -143,6 +147,22 @@ func _ready():
 	anim_sprite = $PlayerAnimated
 	character = GameManager.selected_character
 	
+	# On initialise l'allié
+	var ally = GameManager.selected_character.get_ally() as Ally
+	match GameManager.selected_character.get_ally():
+		_ when ally is Invoker:
+			ally.set_portrait(load("res://assets/images/Eusebus.png"))
+			ally.set_character_name("Eusebus")
+			ally.set_description("Invocateur")
+		_ when ally is Paladin:
+			ally.set_portrait(load("res://assets/images/Phaen.png"))
+			ally.set_character_name("Phaen")
+			ally.set_description("Paladin")
+		_ when ally is Warrior:
+			ally.set_portrait(load("res://assets/images/Oswald.png"))
+			ally.set_character_name("Oswald")
+			ally.set_description("Warrior")
+
 	# On initialise toutes les animations du personnage
 	GameManager.initialize_animation(anim_sprite,"walkR", character.character_name, "D", 3)
 	GameManager.initialize_animation(anim_sprite,"walkL", character.character_name, "G", 3)
@@ -153,7 +173,7 @@ func _ready():
 	# On lance le timer pour la récupération de la mana
 	timer_mana = Timer.new()
 	timer_mana.name = "timer_mana"
-	timer_mana=GameManager.load_timer(timer_mana,1.0,false,_on_timer_mana_timeout)
+	timer_mana=GameManager.load_timer(timer_mana,2.0,false,_on_timer_mana_timeout)
 	
 	# On l'ajoute à la scène en tant qu'enfant pour qu'il s'exécute
 	add_child(timer_mana)
@@ -173,9 +193,11 @@ func _ready():
 func _physics_process(delta):
 	velocity = Vector2.ZERO
 	
+	z_index=int(global_position.y)
+	
 	if GameManager.selected_character.is_alive():
 		# On calcule d'abord la direction avec les touches du clavier
-		velocity = adapt_velocity(velocity)
+		velocity = adapt_action(velocity)
 		
 		# Ensuite on choisit l'animation et le flip avec la vélocité calculée
 		choice_animation(velocity)
@@ -188,6 +210,7 @@ func _physics_process(delta):
 		
 	else:
 		get_tree().quit(0)
+
 
 	# Fermeture sur ESC
 	if Input.is_action_just_pressed("quit"):

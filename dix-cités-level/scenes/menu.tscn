@@ -3,9 +3,12 @@
 [ext_resource type="Script" uid="uid://drgnhnjkabfbg" path="res://scripts/menu.gd" id="1_g3eks"]
 [ext_resource type="Texture2D" uid="uid://b3ny0ts12g1gn" path="res://assets/images/Rodrigue.png" id="2_v86rl"]
 [ext_resource type="Texture2D" uid="uid://h7o7y212qc6f" path="res://assets/images/Kim.png" id="3_13sgg"]
+[ext_resource type="Texture2D" uid="uid://cpjx3jwvucjg6" path="res://assets/images/Eusebus.png" id="3_v86rl"]
 [ext_resource type="Texture2D" uid="uid://c1ndtxsftc8d4" path="res://assets/images/Sven.png" id="4_i6lef"]
 [ext_resource type="Texture2D" uid="uid://j7vou7gf0ov6" path="res://assets/images/Maya.png" id="5_70i5f"]
+[ext_resource type="Texture2D" uid="uid://deit1ursnhsvo" path="res://assets/images/Phaen.png" id="5_i6lef"]
 [ext_resource type="Texture2D" uid="uid://0twhp5d4av2t" path="res://assets/images/Bastien.png" id="6_mj5lg"]
+[ext_resource type="Texture2D" uid="uid://qwyaobjgohsc" path="res://assets/images/Oswald.png" id="8_70i5f"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13sgg"]
 bg_color = Color(0.6509804, 0.30980393, 0, 0.5803922)
@@ -70,7 +73,7 @@ layout_mode = 0
 offset_left = 52.0
 offset_top = 9.0
 offset_right = 1102.0
-offset_bottom = 634.0
+offset_bottom = 631.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=919807020]
 layout_mode = 2
@@ -81,7 +84,7 @@ layout_mode = 2
 [node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=1265035454]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Barbarian"
+text = "Barbare"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -179,6 +182,24 @@ theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=954887533]
+layout_mode = 2
+alignment = 1
+
+[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot1/HBoxContainer" unique_id=947924737]
+custom_maximum_size = Vector2(55, 55)
+layout_mode = 2
+texture = ExtResource("3_v86rl")
+
+[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/HBoxContainer" unique_id=1021820835]
+custom_minimum_size = Vector2(85, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Invocateur
+Eusebus"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=646050042]
 layout_mode = 2
 
@@ -188,7 +209,7 @@ layout_mode = 2
 [node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=1677319554]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Clerc"
+text = "Prêtre"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -280,6 +301,24 @@ theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=304062053]
+layout_mode = 2
+alignment = 1
+
+[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot2/HBoxContainer" unique_id=448697082]
+custom_maximum_size = Vector2(55, 55)
+layout_mode = 2
+texture = ExtResource("5_i6lef")
+
+[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/HBoxContainer" unique_id=786300189]
+custom_minimum_size = Vector2(85, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Paladin
+Phaen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=2137795100]
 layout_mode = 2
 
@@ -289,7 +328,7 @@ layout_mode = 2
 [node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=2081396237]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Wizard"
+text = "Magicien"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -380,6 +419,24 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=2124187233]
+layout_mode = 2
+alignment = 1
+
+[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot3/HBoxContainer" unique_id=1190337188]
+custom_maximum_size = Vector2(55, 55)
+layout_mode = 2
+texture = ExtResource("5_i6lef")
+
+[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/HBoxContainer" unique_id=942741765]
+custom_minimum_size = Vector2(85, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Paladin
+Phaen"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=1444978647]
 layout_mode = 2
@@ -482,6 +539,24 @@ theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=2014277720]
+layout_mode = 2
+alignment = 1
+
+[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot4/HBoxContainer" unique_id=600317565]
+custom_maximum_size = Vector2(55, 55)
+layout_mode = 2
+texture = ExtResource("8_70i5f")
+
+[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/HBoxContainer" unique_id=1525315324]
+custom_minimum_size = Vector2(85, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Guerrier
+Oswald"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=529295803]
 layout_mode = 2
 
@@ -491,7 +566,7 @@ layout_mode = 2
 [node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=764812758]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Knight"
+text = "Chevalier"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -582,6 +657,24 @@ layout_mode = 2
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=2075236761]
+layout_mode = 2
+alignment = 1
+
+[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot5/HBoxContainer" unique_id=948354785]
+custom_maximum_size = Vector2(55, 55)
+layout_mode = 2
+texture = ExtResource("3_v86rl")
+
+[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/HBoxContainer" unique_id=460865279]
+custom_maximum_size = Vector2(85, 55)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Invocateur
+Eusebus"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=333173653]
 layout_mode = 2

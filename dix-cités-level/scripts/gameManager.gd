@@ -6,6 +6,7 @@ var player: Player = null
 var all_monsters: Array[Character] = []
 var generated_mobs: Array[Mob] = []
 var mob_type = {"Gobelin Archer" : GobelinArcher, "Gobelin Guerrier" : GobelinGuerrier, "Gnoll Guerrier" : Gnoll, "Gobelours Guerrier" : Gobelours}
+var ally_type = {"Invoker" : Invoker, "Paladin" : Paladin, "Warrior" : Warrior}
 var characters_name: Array[String] = ["Rodrigue", "Kim", "Sven", "Maya", "Bastien"]
 var character_classes = {"Barbarian": Barbarian, "Clerc": Clerc, "Wizard":Wizard, "Archer":Archer, "Knight": Knight}
 var i: int

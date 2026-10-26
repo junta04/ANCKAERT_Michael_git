@@ -23,12 +23,12 @@ var health: int = 100
 var mana: int = 100
 
 # Dégât
-var damage: int = 10
+var damage: int
 
 var cac: bool 
 
-var HEALTH_MAX: int = 10
-var MANA_MAX: int = 10
+var HEALTH_MAX: int
+var MANA_MAX: int
 
 # Constructeur de la classe (optionnel)
 func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int] = [10, 10, 10, 10, 10, 10]) -> void:
@@ -99,18 +99,13 @@ func set_cac(p_cac:  bool) -> void:
 func fight(targets: Array[Character]) -> void:
 	if get_mana() >= get_damage():
 		if targets.size() > 0:
-			set_mana(get_mana()-get_damage())
-		for target in targets:
-			target.set_health(clamp(target.get_health()-randi_range(1, get_damage()), 0, target.HEALTH_MAX))
+			for target in targets:
+				if target.is_alive():
+					set_mana(clamp(get_mana()-get_damage(), 0, MANA_MAX))
+					target.set_health(clamp(target.get_health()-randi_range(1, get_damage()), 0, target.HEALTH_MAX))
+				else:
+					targets.erase(target)
 
 
 func recover_mana() -> void:
-	set_mana(clamp(get_mana() + get_stats()[features.INT], 0, 100))
-
-func trigger_power(mobs: Array[Character]) -> void:
-	if get_health() == HEALTH_MAX:
-		invocate_ally(null)
-	
-func invocate_ally(ally: Character) -> void:
-	pass
-	
+	set_mana(clamp(get_mana() + get_stats()[features.INT]/2.0, 0, MANA_MAX))
