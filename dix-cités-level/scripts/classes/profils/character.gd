@@ -114,7 +114,7 @@ func fight_all(targets: Array[Character]) -> bool:
 	return true if current_mana  >= get_damage() and targets.size() > 0 else false
 	
 func recover_mana() -> void:
-	set_mana(clamp(get_mana() + get_stats()[features.INT]/2.0, 0, MANA_MAX))
+	set_mana(clamp(get_mana() + get_stats()[features.INT]/1.5, 0, MANA_MAX))
 
 func reborn() -> void:
 	pass

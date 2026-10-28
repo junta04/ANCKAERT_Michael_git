@@ -91,17 +91,16 @@ func _on_timer_projectile_timeout(p_character) -> void:
 	nb_projectiles = nb_projectiles + 1
 
 func _on_timer_fight_timeout(p_character) -> void:
-	if p_character.get_mana() >= p_character.get_damage():
-		var is_done
-		if p_character is Monster:
-			is_done = p_character.fight(GameManager.all_allies, 0 if not GameManager.selected_character.is_ally_invocated() or not GameManager.selected_character.get_ally().is_cac() else 1)
-		else:
-			if GameManager.selected_character.is_ally_invocated():
-				is_done = p_character.fight(GameManager.all_monsters, GameManager.generated_mobs.find(search_near_target()))
-			
-		if is_done and not p_character.is_cac():
-			timer_projectile = GameManager.create_timer(self, p_character.get_character_name() + " timer_projectile")
-			GameManager.load_timer(timer_projectile,0.2,true, _on_timer_projectile_timeout.bind(p_character))
+	var is_done
+	if p_character is Monster:
+		is_done = p_character.fight(GameManager.all_allies, 0 if not GameManager.selected_character.is_ally_invocated() or not GameManager.selected_character.get_ally().is_cac() else 1)
+	else:
+		if GameManager.selected_character.is_ally_invocated():
+			is_done = p_character.fight(GameManager.all_monsters, GameManager.generated_mobs.find(search_near_target()))
+		
+	if is_done and not p_character.is_cac():
+		timer_projectile = GameManager.create_timer(self, p_character.get_character_name() + " timer_projectile")
+		GameManager.load_timer(timer_projectile,0.2,true, _on_timer_projectile_timeout.bind(p_character))
 						
 func _on_timer_mana_timeout(p_character) -> void:
 	if p_character.is_alive():

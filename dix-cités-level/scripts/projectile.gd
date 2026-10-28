@@ -46,12 +46,14 @@ func _ready() -> void:
 	anim_sprite.sprite_frames = SpriteFrames.new() # On lui donne un nouveau SpriteFrames vide et unique
 	
 	match character:
-		_ when character is Wizard or character is Invoker:
+		_ when character is Wizard:
 				GameManager.initialize_animation_auto(anim_sprite, "shot", "Boule" , "S", 1)
 		_ when character is Clerc:
 				GameManager.initialize_animation_auto(anim_sprite, "shot", "Feu" , "S", 1)
 		_ when character is Archer or character is GobelinArcher:
 				GameManager.initialize_animation_auto(anim_sprite, "shot", "Flèche" , "S", 1)
+		_ when character is Invoker:
+				GameManager.initialize_animation_auto(anim_sprite, "shot", "Invocation" , "S", 1)
 
 	# On l'ajoute comme enfant du Mob dans l'arbre
 	add_child(anim_sprite)

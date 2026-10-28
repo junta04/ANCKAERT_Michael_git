@@ -76,7 +76,7 @@ func manage_speed(p_velocity: Vector2, p_delta: float) -> void:
 	position += (p_velocity * p_delta).round()
 	position = position.clamp(Vector2.ZERO, screen_size)
 
-func choice_animation(p_character: Character=null) -> void:
+func choice_animation(_p_character: Character=null) -> void:
 	match current_action:
 		actions.walk:
 			anim_sprite.animation = "walkR" if velocity.x > 0 else "walkL" if velocity.x < 0 else "wait"

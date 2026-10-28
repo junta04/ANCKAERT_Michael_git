@@ -32,7 +32,7 @@ func _ready() -> void:
 		
 	# On ajoute le timer pour la récupération de la mana
 	timer_mana = GameManager.create_timer(self, monster.get_character_name() + " timer_mana")
-	GameManager.load_timer(timer_fight, 1.0, false, _on_timer_mana_timeout.bind(monster))
+	GameManager.load_timer(timer_mana, 1.0, false, _on_timer_mana_timeout.bind(monster))
 	
 	nb_projectiles = 1
 	is_fighting = false
@@ -54,13 +54,13 @@ func _physics_process(delta: float) -> void:
 		target =  GameManager.friend
 	
 	if not monster.is_alive():
+		monster.set_mana(0)
 		timer_fight.stop()
 		timer_mana.stop()
 		if not flag:
 			find_child(name+"Collision", true, false).position.y += 75
 			choice_animation(monster)
 			flag=true
-		GameManager.all_monsters.erase(monster)
 	else:
 		var distance = global_position.distance_to(target.global_position) 
 		var stop_distance = 80.0 + 0.0 if monster.is_cac() else 50.0 * monster.get_stats()[monster.features.DEX] # Seuil en pixels pour s'arrêter près du joueur

@@ -10,7 +10,7 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 func fight(mobs: Array[Character], current_target: int) -> bool:
 	var is_done = super.fight(mobs, current_target)
 	if is_done:
-		set_health(clamp(get_health() + get_stats()[features.CHA]/4.0, 0, HEALTH_MAX))
+		set_health(clamp(get_health() + get_stats()[features.CHA]/5.0, 0, HEALTH_MAX))
 	return is_done
 
 func recover_mana() -> void:
@@ -19,6 +19,6 @@ func recover_mana() -> void:
 func reborn() -> void:
 	set_health(HEALTH_MAX)
 	set_mana(int(MANA_MAX*0.3))
-	set_damage(randi_range(5, get_stats()[features.FOR]))
+	set_damage(randi_range(2, get_stats()[features.FOR]/2.0))
 	set_cac(true)
 	set_ally(Invoker.new())
