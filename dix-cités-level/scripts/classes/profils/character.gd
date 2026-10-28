@@ -36,13 +36,13 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	set_portrait(p_portrait)
 	set_description(p_description)
 	set_stats(p_stats)
-	HEALTH_MAX= 10 * p_stats[features.CON]
+	HEALTH_MAX= 10 * get_stats()[features.CON]
 	set_health(HEALTH_MAX)
-	MANA_MAX = 10 * p_stats[features.INT]
+	MANA_MAX = 10 * get_stats()[features.INT]
 	set_mana(0)
 	set_damage(10)
 	set_cac(true)
-
+	
 # --- Getters ---
 func get_character_name() -> String:
 	return character_name
@@ -96,16 +96,25 @@ func set_damage(p_damage:  int) -> void:
 func set_cac(p_cac:  bool) -> void:
 	cac = p_cac
 
-func fight(targets: Array[Character]) -> void:
-	if get_mana() >= get_damage():
-		if targets.size() > 0:
-			for target in targets:
-				if target.is_alive():
-					set_mana(clamp(get_mana()-get_damage(), 0, MANA_MAX))
-					target.set_health(clamp(target.get_health()-randi_range(1, get_damage()), 0, target.HEALTH_MAX))
-				else:
-					targets.erase(target)
-
-
+func fight(targets: Array[Character], current_target: int) -> bool:
+	var current_mana = get_mana()
+	if get_mana() >= get_damage() and targets.size() > 0:
+		if targets[current_target].is_alive():
+			set_mana(clamp(get_mana()-get_damage(), 0, MANA_MAX))
+			targets[current_target].set_health(clamp(targets[current_target].get_health()-randi_range(5, get_damage()), 0, targets[current_target].HEALTH_MAX))
+	return true if current_mana  >= get_damage() and targets.size() > 0 else false
+	
+func fight_all(targets: Array[Character]) -> bool:
+	var current_mana = get_mana()
+	if get_mana() >= get_damage() and targets.size() > 0:
+		for target in targets:
+			if target.is_alive():
+				set_mana(clamp(get_mana()-get_damage(), 0, MANA_MAX))
+				target.set_health(clamp(target.get_health()-randi_range(1, get_damage()), 0, target.HEALTH_MAX))
+	return true if current_mana  >= get_damage() and targets.size() > 0 else false
+	
 func recover_mana() -> void:
 	set_mana(clamp(get_mana() + get_stats()[features.INT]/2.0, 0, MANA_MAX))
+
+func reborn() -> void:
+	pass

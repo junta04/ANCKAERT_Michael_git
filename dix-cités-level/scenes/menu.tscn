@@ -63,17 +63,17 @@ script = ExtResource("1_g3eks")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1027765705]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 8.0
-offset_right = 1155.0
-offset_bottom = 634.0
+offset_left = 8.0
+offset_top = 9.0
+offset_right = 1919.0
+offset_bottom = 1074.0
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1222287129]
 layout_mode = 0
-offset_left = 52.0
-offset_top = 9.0
-offset_right = 1102.0
-offset_bottom = 631.0
+offset_left = 438.0
+offset_top = 241.0
+offset_right = 1488.0
+offset_bottom = 863.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=919807020]
 layout_mode = 2

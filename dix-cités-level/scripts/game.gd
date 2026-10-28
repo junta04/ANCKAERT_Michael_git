@@ -1,16 +1,18 @@
 extends Node2D
 
 # Préchargez votre scène de mob 
-var mob_scene = preload("res://scenes/noPlayer.tscn")
 @onready var game_node = get_tree().get_first_node_in_group("Game")
 @onready var infos_ally = %MarginContainer2
 
-var monster: Monster
 var current_score: int = 0
 var current_level: int = 1
 
+const WIDTHMAX: int = 1920
+const HEIGHTMAX: int = 1080
+
 var width: int = 200
-var height: int = 10
+var height: int = 20
+var size_font: int = 12
 var red: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 var green: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 var black: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
@@ -18,17 +20,24 @@ var blue: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 var yellow: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 var white: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 
-func create_progressBar(p_bar: TextureProgressBar, p_color: Image, p_value: int, p_valueMax: int, p_character: bool) -> void:
+func create_progressBar(p_bar: TextureProgressBar, p_color: Image, p_value: int, p_valueMax: int) -> void:
 	p_bar.min_value = 0
 	p_bar.value = p_value/float(p_valueMax)
-	p_bar.max_value = 100  
+	p_bar.max_value = 100 
+	
+	p_bar.custom_minimum_size = Vector2(width,height)
+	p_bar.custom_maximum_size = Vector2(width,height)
+	p_bar.size_flags_horizontal = Control.SIZE_FILL
+	p_bar.size_flags_vertical = Control.SIZE_FILL
 	
 	p_bar.get_node_or_null("Label").text = str(p_value) + "/" + str(p_valueMax)
+	p_bar.get_node_or_null("Label").horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	p_bar.get_node_or_null("Label").set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	p_bar.get_node_or_null("Label").add_theme_font_size_override("font_size", size_font)
 
 	# On la transforme en texture et on l'assigne à texture_under
 	p_bar.texture_under = ImageTexture.create_from_image(black)
 	p_bar.texture_progress = ImageTexture.create_from_image(p_color)
-
 
 func add_Infos(p_character: Character, p_path_portrait: TextureRect, p_path_nameP, p_path_health, p_path_mana) -> void:
 	var portrait: TextureRect = p_path_portrait
@@ -38,15 +47,15 @@ func add_Infos(p_character: Character, p_path_portrait: TextureRect, p_path_name
 	nameP.text = p_character.get_character_name() + " - " + p_character.get_description() 
 	
 	var health: TextureProgressBar = p_path_health
-	create_progressBar(health, green, p_character.get_health(), p_character.HEALTH_MAX, true)
+	create_progressBar(health, green, p_character.get_health(), p_character.HEALTH_MAX)
 	
 	var mana: TextureProgressBar = p_path_mana
-	create_progressBar(mana, blue, p_character.get_mana(), p_character.MANA_MAX, true)
+	create_progressBar(mana, blue, p_character.get_mana(), p_character.MANA_MAX)
 	
 
 func managedPanel() -> void:
-	add_Infos(GameManager.selected_character, %HeroHBoxContainer/TextureRect, %HeroHBoxContainer/VBoxContainer2/Name, %HeroHBoxContainer/VBoxContainer2/Health, %HeroHBoxContainer/VBoxContainer2/Mana) 
-	add_Infos(GameManager.selected_character.get_ally(), %AllyHBoxContainer/TextureRect, %AllyHBoxContainer/VBoxContainer2/Name, %AllyHBoxContainer/VBoxContainer2/Health, %AllyHBoxContainer/VBoxContainer2/Mana)
+	add_Infos(GameManager.selected_character, %HeroHBoxContainer/Portrait, %HeroHBoxContainer/VBoxContainer2/Name, %HeroHBoxContainer/VBoxContainer2/Health, %HeroHBoxContainer/VBoxContainer2/Mana) 
+	add_Infos(GameManager.selected_character.get_ally(), %AllyHBoxContainer/Portrait, %AllyHBoxContainer/VBoxContainer2/Name, %AllyHBoxContainer/VBoxContainer2/Health, %AllyHBoxContainer/VBoxContainer2/Mana)
 	
 	var level: Label = %Niveau
 	level.text = "Level " + str(current_level)
@@ -57,35 +66,50 @@ func managedPanel() -> void:
 	var mobs: VBoxContainer = %VBoxContainer4
 	
 	for i in range(GameManager.generated_mobs.size()):
+		var container: MarginContainer = MarginContainer.new()
+		container.name = "Container Mob" + str(i+1)
+		container.custom_minimum_size = Vector2(WIDTHMAX/3.0, 70)
+		container.add_theme_constant_override("margin_left", 10)
+		container.add_theme_constant_override("margin_top", 10)
+		container.add_theme_constant_override("margin_right", 10)
+		container.add_theme_constant_override("margin_bottom", 5)
+		
 		var vboxG = VBoxContainer.new()
 		vboxG.name = "Mob" + str(i+1)
-		vboxG.custom_minimum_size = Vector2(100, 50)
-		vboxG.alignment = BoxContainer.ALIGNMENT_END
+		vboxG.custom_minimum_size = Vector2(WIDTHMAX/3.0, 70)
+		vboxG.size_flags_horizontal=Control.SIZE_FILL
+		vboxG.size_flags_vertical=Control.SIZE_SHRINK_BEGIN
+		vboxG.alignment = BoxContainer.ALIGNMENT_BEGIN
 		
-		var portrait
+		var portrait = TextureRect.new()
 		var hboxM = HBoxContainer.new()
 		hboxM.name = "Identity"
-		portrait = TextureRect.new()
 		portrait.name = "Portrait"
-		portrait.custom_minimum_size = Vector2(50, 50)
+		portrait.custom_minimum_size = Vector2(70, 0)
+		portrait.custom_minimum_size = Vector2(70, -1)
 		portrait.texture=GameManager.generated_mobs[i].monster.get_portrait()
-		portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		hboxM.custom_minimum_size = Vector2(100, 50)
+		portrait.size_flags_horizontal=Control.SIZE_SHRINK_CENTER
+		portrait.expand_mode = TextureRect.SIZE_EXPAND_FILL
+		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+		hboxM.custom_minimum_size = Vector2(WIDTHMAX/3.0, 70)
 		hboxM.alignment = BoxContainer.ALIGNMENT_END
 		hboxM.add_child(portrait)
+		var spacer = Control.new()
+		spacer.name = "Espace"
+		hboxM.add_theme_constant_override("separation", 5)
+		hboxM.add_child(spacer)
 		
-		# Création d'une nouvelle instance de HBoxContainer
+	
 		var vbox = VBoxContainer.new()
 		vbox.alignment = BoxContainer.ALIGNMENT_BEGIN
 		vbox.name = "Bar"
 		
-		# Configuration de ses propriétés si besoin
+
 		var label = Label.new()
 		label.name = "Label"
 		label.text = GameManager.generated_mobs[i].monster.get_description() + " " + str(i+1)
-		label.add_theme_font_size_override("font_size", 12)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		label.add_theme_font_size_override("font_size", size_font)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	
 		vbox.add_child(label)
 		
@@ -94,53 +118,42 @@ func managedPanel() -> void:
 		label = Label.new()
 		label.name = "Label"
 		health.add_child(label)
-		create_progressBar(health, green, GameManager.generated_mobs[i].monster.get_health(), GameManager.generated_mobs[i].monster.HEALTH_MAX, false)
-		health.size_flags_horizontal = Control.SIZE_SHRINK_END
+		create_progressBar(health, green, GameManager.generated_mobs[i].monster.get_health(), GameManager.generated_mobs[i].monster.HEALTH_MAX)
 	
 		vbox.add_child(health)
-		vbox.alignment = BoxContainer.ALIGNMENT_END
 		
 		var mana = TextureProgressBar.new()
 		mana.name = "Mana"
 		label = Label.new()
 		label.name = "Label"
 		mana.add_child(label)
-		create_progressBar(mana, blue, GameManager.generated_mobs[i].monster.get_mana(), GameManager.generated_mobs[i].monster.MANA_MAX, false)
-		mana.size_flags_horizontal = Control.SIZE_SHRINK_END
+		create_progressBar(mana, blue, GameManager.generated_mobs[i].monster.get_mana(), GameManager.generated_mobs[i].monster.MANA_MAX)
 	
 		vbox.add_child(mana)
 		
 		# Ajout du VBoxContainer en tant qu'enfant du VBoxContainer
 		hboxM.add_child(vbox)
 		vboxG.add_child(hboxM)
-		mobs.add_child(vboxG)
-		mobs.add_theme_constant_override("separation", 10)
-	
-	# Pour harmoniser l'espacement des composants
-	var hbox: HBoxContainer = get_node_or_null("Control/MarginContainer/HBoxContainer")
-	for child in hbox.get_children():
-		if child.get_index() == 0:
-			child.alignment = BoxContainer.ALIGNMENT_BEGIN
-		if child.get_index() == 2:
-			child.alignment = BoxContainer.ALIGNMENT_END
-			
-		child.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		child.size.x = get_window().size.x / float(hbox.get_child_count())
-	
-	hbox.get_parent().size.x = get_window().size.x
-	
-func generated_Mobs() -> void:
-	for i in range(1):
-		GameManager.i = i
+		container.add_child(vboxG)
+		mobs.add_child(container)
 		
+func generated_mobs() -> void:
+	GameManager.i = 1
+	for i in range(3):
 		# Instanciation de la scène
 		var new_mob = Mob.new()
-			
+		new_mob.name = "NoPlayer" + str(GameManager.i)	
 		# Ajout au tableau
 		GameManager.generated_mobs.append(new_mob)
 		add_child(new_mob)
+		GameManager.i += 1
+	GameManager.player.target = GameManager.generated_mobs[0]
 		
-
+func generated_friend() -> void:
+	GameManager.friend = Friend.new()
+	GameManager.friend.name = "NoPlayer" + str(GameManager.i)
+	add_child(GameManager.friend)
+		
 func update_bar(p_bar: TextureProgressBar, p_value: int, p_valueMAX: int, p_limite: bool) -> void:
 	if p_bar.value >= 0:
 		p_bar.value = p_value/float(p_valueMAX)*100
@@ -168,13 +181,14 @@ func _ready():
 	# On crée une image de 1x1 pixel remplie de blanc
 	create_color()
 	
-	# Géénrer les mobs
-	generated_Mobs()
+	# Générer les mobs
+	generated_mobs()
+	
+	# Générer l'allié
+	generated_friend()
 	
 	# Gestion du panneau des métadonnés
 	managedPanel()
-	
-	infos_ally.hide()
 	
 	#print_tree_pretty()
 	
@@ -196,16 +210,24 @@ func _process(_delta):
 	# Mise à jour des barres des Mobs
 	var bar: TextureProgressBar
 	for i in range(GameManager.generated_mobs.size()):
-		bar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Mob" + str(i+1) + "/Identity/Bar/Health")
+		bar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Health")
 		update_bar(bar, GameManager.generated_mobs[i].monster.get_health(), GameManager.generated_mobs[i].monster.HEALTH_MAX, true)
-		bar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Mob" + str(i+1) + "/Identity/Bar/Mana")
+		bar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Mana")
 		update_bar(bar, GameManager.generated_mobs[i].monster.get_mana(), GameManager.generated_mobs[i].monster.MANA_MAX, false)
 	
 	# Vérifier l'affichage de l'allié
 	if GameManager.selected_character.is_ally_invocated():
 		infos_ally.show()
+		GameManager.friend.show()
 	else:
 		infos_ally.hide()
-	
+		GameManager.friend.hide()
+		GameManager.friend.reset()
+
+	# Fermeture sur ESC
+	if Input.is_action_just_pressed("quit"):
+		GameManager.player.timer_mana.stop()
+		get_tree().quit(0)
+		
 	# Relancer une partie
 	

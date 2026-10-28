@@ -46,7 +46,7 @@ func _ready() -> void:
 	anim_sprite.sprite_frames = SpriteFrames.new() # On lui donne un nouveau SpriteFrames vide et unique
 	
 	match character:
-		_ when character is Wizard:
+		_ when character is Wizard or character is Invoker:
 				GameManager.initialize_animation_auto(anim_sprite, "shot", "Boule" , "S", 1)
 		_ when character is Clerc:
 				GameManager.initialize_animation_auto(anim_sprite, "shot", "Feu" , "S", 1)

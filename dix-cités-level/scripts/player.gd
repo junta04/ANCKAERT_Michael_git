@@ -1,116 +1,111 @@
 class_name Player
 
-extends Area2D
+extends Competitor
 
 @export var speed: float = 400.0
 @export var character: Character
-	
+
+enum actions {walk, fight, wait, up, power, dead}
+
+const MonScriptLibre = preload("res://scripts/projectile.gd")
 var screen_size
 var anim_sprite
-var is_walking: bool
-var is_waiting: bool
-var is_fighting: bool
-var timer_action: Timer
+var timer_animation: Timer
 var timer_mana: Timer
-var nb_projectiles: int
+var timer_projectile: Timer
 var nb_hits:  int
 var velocity: Vector2
 var target: Mob
 var projectile: Area2D
+var current_action: int
 
-func _init(_character: Character = null) -> void:
-	character=_character
+func _init() -> void:
+	character=GameManager.selected_character
 
 func adapt_action(p_velocity: Vector2) -> Vector2:
-	is_waiting = true
-
 	if Input.is_action_pressed("move_right"):
 		p_velocity.x += 1
-		is_fighting = false
-		is_waiting = false
-		is_walking = true
+		current_action = actions.walk
 
 	if Input.is_action_pressed("move_left"):
 		p_velocity.x -= 1
-		is_fighting = false
-		is_waiting = false
-		is_walking = true
+		current_action = actions.walk
 		
 	if Input.is_action_pressed("move_down"):
 		p_velocity.y += 1
-		is_fighting = false
-		is_waiting = false		
-		is_walking = true
+		current_action = actions.wait
 
 	if Input.is_action_pressed("move_up"):
 		p_velocity.y -= 1
-		is_waiting = false
-		is_fighting = false
-		is_walking = true
-
+		current_action = actions.up
+		
 	# Action Fight
 	if Input.is_action_just_pressed("fight"):
-		is_fighting = true
-		is_waiting = false
-		is_walking = false
-		GameManager.selected_character.fight(search_targets())
-		timer_action=GameManager.load_timer(timer_action,0.5,true,_on_timer_fight_timeout)
-		nb_hits = nb_hits + 1
-		
-		# Pour le lancer immédiatement
-		timer_action.start()
-	
+		current_action = actions.fight
+		var targets = analyze_targets()
+		var monsters: Array[Character]
+		for the_target in targets:
+			monsters.append(the_target.monster)
+		var is_done = character.fight(monsters, GameManager.all_monsters.find(target.monster))
+		if is_done:
+			if not character.is_cac():
+				launch_projectile(self, target, anim_sprite, target.monster.character_name, GameManager.selected_character)
+			nb_hits = nb_hits + 1
+
 	# Action Pouvoir déclenché
 	if Input.is_action_just_pressed("trigger_power"):
-		is_fighting = true
-		is_waiting = false
-		is_walking = false
-		GameManager.selected_character.trigger_power(GameManager.all_monsters)
-		GameManager.selected_character.invocate_ally()
-			
-		
+		if character.get_mana() >= int(character.MANA_MAX/2.0):
+			current_action = actions.power
+			var targets = analyze_targets()
+			var current_mana = character.get_mana()
+			var is_done = character.trigger_power(GameManager.all_monsters)
+			if is_done and not character.is_cac() and current_mana != character.MANA_MAX:
+				for mob in targets:
+					for i in range(5):
+						launch_projectile(self, mob, anim_sprite, mob.monster.character_name, GameManager.selected_character)
+						await get_tree().create_timer(0.2).timeout
+
 	return p_velocity.normalized()
 			
-func manage_animation(p_velocity: Vector2) -> Vector2:
+func move(p_velocity: Vector2) -> Vector2:
 	if p_velocity.length() > 0:
 		p_velocity = p_velocity.normalized() * speed;
-		anim_sprite.play()
-	else:
-		anim_sprite.stop()
 	return p_velocity
 
 func manage_speed(p_velocity: Vector2, p_delta: float) -> void:
 	position += (p_velocity * p_delta).round()
 	position = position.clamp(Vector2.ZERO, screen_size)
 
-func choice_animation(p_velocity: Vector2) -> void:
-	if p_velocity.x != 0:
-		anim_sprite.animation = "walkR" if p_velocity.x>0 else "walkL"
-		anim_sprite.flip_h = p_velocity.x < 0
-	else:
-		anim_sprite.animation = "wait"
-	if is_fighting:
-		anim_sprite.animation = "fightR" if not target or target.global_position.x <= global_position.x else "fightL"
-		anim_sprite.flip_h = target.global_position.x <= global_position.x if target else false
-		
-func _on_timer_fight_timeout() -> void:
-	is_fighting = false
+func choice_animation(p_character: Character=null) -> void:
+	match current_action:
+		actions.walk:
+			anim_sprite.animation = "walkR" if velocity.x > 0 else "walkL" if velocity.x < 0 else "wait"
+			anim_sprite.flip_h = velocity.x < 0
+		actions.up:
+			anim_sprite.animation = "up"
+		actions.wait:
+			anim_sprite.animation = "wait"
+		actions.fight:
+			anim_sprite.animation = "fightR" if not target or target.global_position.x <= global_position.x else "fightL"
+			anim_sprite.flip_h = target.global_position.x <= global_position.x if target else false
+		actions.power:
+			anim_sprite.animation = "power"
 	
+	if not anim_sprite.is_playing():					
+		# On lance le timer pour l'animation'
+		timer_animation = GameManager.create_timer(self, character.character_name + " timer_animation")
+		GameManager.load_timer(timer_animation, 1.0, true, _on_timer_animation_timeout)
+		anim_sprite.play()
+	
+func _on_timer_animation_timeout() -> void:
+	anim_sprite.stop()
+	current_action = actions.wait
+		
 func _on_timer_mana_timeout() -> void:
 	GameManager.selected_character.recover_mana()
-	if GameManager.selected_character.is_ally_invocated():
-		GameManager.selected_character.get_ally().recover_mana()
- 
-func launch_projectile(p_target: Mob) -> void:
-	target=p_target
-	choice_animation(velocity)
-	projectile = Projectile.new()
-	projectile.name = "Projectile " + str(nb_projectiles) + " " + str(p_target.monster.character_name)
-	projectile.setUp(self, p_target.find_child(p_target.name + "Collision", true, false), self.character, anim_sprite)
-	get_parent().add_child(projectile)
-
-func search_targets() -> Array[Character]:
-	var targets: Array[Character]
+ 		
+func analyze_targets() -> Array[Mob]:
+	var targets: Array[Mob]=[]
 	var the_character= GameManager.selected_character
 	var distance
 	var add_monster:bool
@@ -130,15 +125,21 @@ func search_targets() -> Array[Character]:
 			_ when the_character is Wizard and distance <= 100.0 * the_character.get_stats()[the_character.features.INT]:
 				add_monster=true
 		
-		if is_walking or is_waiting:
-			add_monster=false
+		if current_action == actions.fight or current_action == actions.power and mob.monster.is_alive():
+			add_monster=true
 		
 		if add_monster:
-			targets.append(mob.monster)
-			if not the_character.is_cac() and the_character.get_mana() >= the_character.get_damage():
-					launch_projectile(mob)
-					nb_projectiles = nb_projectiles + 1
+			targets.append(mob)
 	return targets
+
+func search_near_target() -> PNJ:
+	var near_target=GameManager.player.target
+	var distance = global_position.distance_to(Vector2(0, 0))
+	
+	for mob in GameManager.generated_mobs:
+		if mob.monster.is_alive() and global_position.distance_to(mob.global_position)<distance:
+			near_target=mob
+	return near_target
 
 func _ready():
 	screen_size = get_viewport_rect().size
@@ -161,7 +162,7 @@ func _ready():
 		_ when ally is Warrior:
 			ally.set_portrait(load("res://assets/images/Oswald.png"))
 			ally.set_character_name("Oswald")
-			ally.set_description("Warrior")
+			ally.set_description("Guerrier")
 
 	# On initialise toutes les animations du personnage
 	GameManager.initialize_animation(anim_sprite,"walkR", character.character_name, "D", 3)
@@ -169,27 +170,20 @@ func _ready():
 	GameManager.initialize_animation(anim_sprite,"fightR", character.character_name, "FD", 1)
 	GameManager.initialize_animation(anim_sprite,"fightL", character.character_name, "FG", 1)
 	GameManager.initialize_animation(anim_sprite,"wait", character.character_name, "W", 1)
+	GameManager.initialize_animation(anim_sprite,"power", character.character_name, "P", 1)
+	GameManager.initialize_animation(anim_sprite,"up", character.character_name, "H", 1)
 	
 	# On lance le timer pour la récupération de la mana
-	timer_mana = Timer.new()
-	timer_mana.name = "timer_mana"
-	timer_mana=GameManager.load_timer(timer_mana,2.0,false,_on_timer_mana_timeout)
-	
-	# On l'ajoute à la scène en tant qu'enfant pour qu'il s'exécute
-	add_child(timer_mana)
-
-	# Pour le lancer immédiatement
-	timer_mana.start()
-	
-	timer_action = Timer.new()
-	timer_action.name = "timer_action"
-	add_child(timer_action)
-	
+	timer_mana = GameManager.create_timer(self, character.character_name + " timer_mana")
+	GameManager.load_timer(timer_mana,2.0,false,_on_timer_mana_timeout)
+			
 	nb_projectiles = 1
 	nb_hits = 1
 		
+	current_action = actions.wait
 	GameManager.player = self
-	
+	GameManager.all_allies.append(character)
+		
 func _physics_process(delta):
 	velocity = Vector2.ZERO
 	
@@ -197,21 +191,19 @@ func _physics_process(delta):
 	
 	if GameManager.selected_character.is_alive():
 		# On calcule d'abord la direction avec les touches du clavier
-		velocity = adapt_action(velocity)
+		velocity = await adapt_action(velocity)
 		
 		# Ensuite on choisit l'animation et le flip avec la vélocité calculée
-		choice_animation(velocity)
+		choice_animation(GameManager.selected_character)
 		
-		# On gère la lecture (play/stop)
-		velocity = manage_animation(velocity)
+		# On réoriente
+		velocity = move(velocity)
 		
 		# On déplace le joueur
 		manage_speed(velocity, delta)
 		
+		target = search_near_target()
+
 	else:
-		get_tree().quit(0)
-
-
-	# Fermeture sur ESC
-	if Input.is_action_just_pressed("quit"):
+		timer_mana.stop()
 		get_tree().quit(0)
