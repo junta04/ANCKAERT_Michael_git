@@ -13,6 +13,7 @@ func recover_mana() -> void:
 func reborn() -> void:
 	set_health(HEALTH_MAX)
 	set_mana(int(MANA_MAX*0.1))
+	#set_mana(MANA_MAX)
 	set_damage(randi_range(12, get_stats()[features.FOR]))
 	set_cac(true)
 	super.set_ally(Invoker.new())

@@ -87,19 +87,19 @@ func managedPanel() -> void:
 		portrait.name = "Portrait"
 		portrait.custom_minimum_size = Vector2(70, 0)
 		portrait.custom_minimum_size = Vector2(70, -1)
-		portrait.texture=GameManager.generated_mobs[i].monster.get_portrait()
+		portrait.texture=GameManager.generated_mobs[i].type.get_portrait()
 		portrait.size_flags_horizontal=Control.SIZE_SHRINK_CENTER
 		portrait.expand_mode = TextureRect.SIZE_EXPAND_FILL
 		portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
 		hboxM.custom_minimum_size = Vector2(WIDTHMAX/3.0, 70)
 		hboxM.alignment = BoxContainer.ALIGNMENT_END
 		hboxM.add_child(portrait)
+		
 		var spacer = Control.new()
 		spacer.name = "Espace"
 		hboxM.add_theme_constant_override("separation", 5)
 		hboxM.add_child(spacer)
 		
-	
 		var vbox = VBoxContainer.new()
 		vbox.alignment = BoxContainer.ALIGNMENT_BEGIN
 		vbox.name = "Bar"
@@ -107,7 +107,7 @@ func managedPanel() -> void:
 
 		var label = Label.new()
 		label.name = "Label"
-		label.text = GameManager.generated_mobs[i].monster.get_description() + " " + str(i+1)
+		label.text = GameManager.generated_mobs[i].type.get_description() + " " + str(i+1)
 		label.add_theme_font_size_override("font_size", size_font)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	
@@ -118,7 +118,7 @@ func managedPanel() -> void:
 		label = Label.new()
 		label.name = "Label"
 		health.add_child(label)
-		create_progressBar(health, green, GameManager.generated_mobs[i].monster.get_health(), GameManager.generated_mobs[i].monster.HEALTH_MAX)
+		create_progressBar(health, green, GameManager.generated_mobs[i].type.get_health(), GameManager.generated_mobs[i].type.HEALTH_MAX)
 	
 		vbox.add_child(health)
 		
@@ -127,7 +127,7 @@ func managedPanel() -> void:
 		label = Label.new()
 		label.name = "Label"
 		mana.add_child(label)
-		create_progressBar(mana, blue, GameManager.generated_mobs[i].monster.get_mana(), GameManager.generated_mobs[i].monster.MANA_MAX)
+		create_progressBar(mana, blue, GameManager.generated_mobs[i].type.get_mana(), GameManager.generated_mobs[i].type.MANA_MAX)
 	
 		vbox.add_child(mana)
 		
@@ -211,9 +211,9 @@ func _process(_delta):
 	var bar: TextureProgressBar
 	for i in range(GameManager.generated_mobs.size()):
 		bar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Health")
-		update_bar(bar, GameManager.generated_mobs[i].monster.get_health(), GameManager.generated_mobs[i].monster.HEALTH_MAX, true)
+		update_bar(bar, GameManager.generated_mobs[i].type.get_health(), GameManager.generated_mobs[i].type.HEALTH_MAX, true)
 		bar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Mana")
-		update_bar(bar, GameManager.generated_mobs[i].monster.get_mana(), GameManager.generated_mobs[i].monster.MANA_MAX, false)
+		update_bar(bar, GameManager.generated_mobs[i].type.get_mana(), GameManager.generated_mobs[i].type.MANA_MAX, false)
 	
 	# Vérifier l'affichage de l'allié
 	if GameManager.selected_character.is_ally_invocated():
@@ -229,5 +229,6 @@ func _process(_delta):
 		GameManager.player.timer_mana.stop()
 		get_tree().quit(0)
 		
+	#print_tree_pretty()
 	# Relancer une partie
 	

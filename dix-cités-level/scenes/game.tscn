@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://cgglc4osprs1s" path="res://assets/images/Bastien_G_3.png" id="8_ca42v"]
 [ext_resource type="Texture2D" uid="uid://br75b8e7tvb2r" path="res://assets/images/Bastien_D_1.png" id="9_rysoc"]
 [ext_resource type="Texture2D" uid="uid://c1u21clmt8qxl" path="res://assets/images/Bastien_D_2.png" id="10_ssvqc"]
-[ext_resource type="Texture2D" uid="uid://bqp2cajwrswd1" path="res://assets/images/Bastien_D_3.png" id="11_264po"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1kice"]
 animations = [{
@@ -76,9 +75,6 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("10_ssvqc")
-}, {
-"duration": 1.0,
-"texture": ExtResource("11_264po")
 }],
 "loop": 2,
 "name": &"walkR",
@@ -304,6 +300,8 @@ position = Vector2(3.7499998, -9.385735)
 scale = Vector2(0.30638722, 0.30638722)
 sprite_frames = SubResource("SpriteFrames_1kice")
 animation = &"walkR"
+frame = 1
+frame_progress = 0.53999645
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="Player" unique_id=1456506103]
 shape = SubResource("CapsuleShape2D_5newe")

@@ -1,84 +1,78 @@
 class_name Projectile
 
-extends Area2D
+extends PNJ
 
-@export var speed: float = 1000.0
-var velocity = Vector2.ZERO
-var screen_size
 var anim_sprite: AnimatedSprite2D
-var target: CollisionShape2D
+var target_collision: CollisionShape2D
 var character: Character
+var timer_animation: Timer
 var sprite_source: AnimatedSprite2D
 var direction: Vector2
 var distance: float
+var current_action: int
+var name_target: String
+
 
 func manage_speed(p_velocity: Vector2, p_delta: float) -> void:
 	position += (p_velocity * p_delta).round()
 	position = position.clamp(Vector2.ZERO, screen_size)
 
-func manage_animation(p_velocity: Vector2) -> Vector2:
-	if p_velocity.length() > 0:
-		anim_sprite.animation = "shot"
-		p_velocity = p_velocity.normalized() * speed
-		anim_sprite.play()
-	else:
-		anim_sprite.stop()
-		queue_free()
 
-	return p_velocity
-
-func setUp(p_source: Area2D, p_target: CollisionShape2D, p_character: Character, p_animation: AnimatedSprite2D) -> void:
+func setUp(p_source: Competitor, p_target: Competitor, p_animation: AnimatedSprite2D) -> void:
+	source = p_source
 	sprite_source = p_animation
 	global_position = p_source.global_position
-	target = p_target
-	character= p_character
-	
+	name_target = p_target.type.character_name
+	target_collision = p_target.find_child(p_target.type.character_name + " Collision", true, false)
+	character = p_source.type
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	screen_size = get_viewport_rect().size
+	speed = 3000.0
+
 	var posX = -50 if character is Monster else -70 # adapter en fonction de la direction
 	var posY = -10 if character is Monster else 40 # adapter en fonction de la taille du personnage
-	screen_size = get_viewport_rect().size
+
 	global_position.x += posX if sprite_source.animation == "fightR" or sprite_source.animation == "wait" else - posX
 	global_position.y -= posY
 	
 	# Création dynamique de l'animateSprite
-	anim_sprite = AnimatedSprite2D.new()
-	anim_sprite.sprite_frames = SpriteFrames.new() # On lui donne un nouveau SpriteFrames vide et unique
+	anim_sprite = create_animated_sprite(self, self.name + " Animated")
+
+	# Chargement des animations
+	preload_animation(character,anim_sprite, true)
 	
-	match character:
-		_ when character is Wizard:
-				GameManager.initialize_animation_auto(anim_sprite, "shot", "Boule" , "S", 1)
-		_ when character is Clerc:
-				GameManager.initialize_animation_auto(anim_sprite, "shot", "Feu" , "S", 1)
-		_ when character is Archer or character is GobelinArcher:
-				GameManager.initialize_animation_auto(anim_sprite, "shot", "Flèche" , "S", 1)
-		_ when character is Invoker:
-				GameManager.initialize_animation_auto(anim_sprite, "shot", "Invocation" , "S", 1)
-
-	# On l'ajoute comme enfant du Mob dans l'arbre
-	add_child(anim_sprite)
-
+	# Ajout d'une boite de collision
+	create_collision(self, self.name  + " Collision")
+	
 func _physics_process(delta: float) -> void:
-	if target:
+	if target_collision:
+		
+		current_action = actions.shot
 		velocity = Vector2.ZERO
 		
-		distance = global_position.distance_to(target.global_position) 
+		distance = global_position.distance_to(target_collision.global_position) 
 
 		var stop_distance = 0.0
 		
 		if distance > stop_distance:
 			
 			# 1. On déplace le projectile en douceur avec speed * delta
-			global_position = global_position.move_toward(target.global_position, speed * delta)
+			global_position = global_position.move_toward(target_collision.global_position, speed * delta)
 				
 			# 2. On calcule la vélocité pour l'animation et l'orientation
-			velocity = global_position.direction_to(target.global_position) * speed
+			velocity = global_position.direction_to(target_collision.global_position) * speed
 			
-			velocity=manage_animation(velocity)
+			move(velocity)
 		
-			direction = global_position.direction_to(target.global_position)
+			direction = global_position.direction_to(target_collision.global_position)
 			rotation = direction.angle()
+
+			choice_animation(anim_sprite, current_action, target_collision.get_parent())
 		else:
 			# 3. Arrivé à destination : on coupe la vélocité
 			velocity = Vector2.ZERO
 			queue_free()
+	else:
+		printt(source.type.character_name)

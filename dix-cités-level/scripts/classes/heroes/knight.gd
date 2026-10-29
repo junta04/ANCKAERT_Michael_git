@@ -14,11 +14,11 @@ func fight(mobs: Array[Character], current_target: int) -> bool:
 	return is_done
 
 func recover_mana() -> void:
-	set_mana(clamp(get_mana() + get_stats()[features.CHA]/2.0, 0, MANA_MAX))
+	set_mana(clamp(int(get_mana() + get_stats()[features.CHA]/2.0), 0, MANA_MAX))
 
 func reborn() -> void:
 	set_health(HEALTH_MAX)
 	set_mana(int(MANA_MAX*0.3))
-	set_damage(randi_range(2, get_stats()[features.FOR]/2.0))
+	set_damage(randi_range(2, int(get_stats()[features.FOR]/2.0)))
 	set_cac(true)
 	set_ally(Invoker.new())

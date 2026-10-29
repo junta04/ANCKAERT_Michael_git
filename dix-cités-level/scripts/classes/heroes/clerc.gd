@@ -24,8 +24,8 @@ func trigger_power(mobs: Array[Character]) -> bool:
 
 func reborn() -> void:
 	set_health(HEALTH_MAX)
-	#set_mana(int(MANA_MAX*0.3))
-	set_mana(MANA_MAX)
+	set_mana(int(MANA_MAX*0.3))
+	#set_mana(MANA_MAX)
 	set_damage(randi_range(5, get_stats()[features.FOR]))
 	set_cac(false)
 	set_ally(Paladin.new())
