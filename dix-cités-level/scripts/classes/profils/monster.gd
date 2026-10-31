@@ -6,3 +6,4 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	super._init(p_name, p_portrait, p_description, p_stats)
 	set_health(100)
 	set_stats(p_stats)
+	set_pos(Vector2(-50, -10))

@@ -44,7 +44,7 @@ func add_Infos(p_character: Character, p_path_portrait: TextureRect, p_path_name
 	portrait.texture=p_character.get_portrait()
 	
 	var nameP: Label = p_path_nameP
-	nameP.text = p_character.get_character_name() + " - " + p_character.get_description() 
+	nameP.text = p_character.get_character_name() + " - " + p_character.get_description()
 	
 	var health: TextureProgressBar = p_path_health
 	create_progressBar(health, green, p_character.get_health(), p_character.HEALTH_MAX)
@@ -104,7 +104,6 @@ func managedPanel() -> void:
 		vbox.alignment = BoxContainer.ALIGNMENT_BEGIN
 		vbox.name = "Bar"
 		
-
 		var label = Label.new()
 		label.name = "Label"
 		label.text = GameManager.generated_mobs[i].type.get_description() + " " + str(i+1)
@@ -139,30 +138,38 @@ func managedPanel() -> void:
 		
 func generated_mobs() -> void:
 	GameManager.i = 1
-	for i in range(3):
+	for i in range(5):
 		# Instanciation de la scène
 		var new_mob = Mob.new()
 		new_mob.name = "NoPlayer" + str(GameManager.i)	
 		# Ajout au tableau
 		GameManager.generated_mobs.append(new_mob)
+		var nb_random = randi_range(0, 3)
+		var mob_random = GameManager.type_name[1]
+		GameManager.type_monster=GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(GameManager.i), load("res://assets/images/" + mob_random + ".png"), mob_random)
+		GameManager.all_monsters.append(GameManager.type_monster)
+		new_mob.type = GameManager.type_monster
 		add_child(new_mob)
 		GameManager.i += 1
 	GameManager.player.target = GameManager.generated_mobs[0]
+
 		
 func generated_friend() -> void:
 	GameManager.friend = Friend.new()
 	GameManager.friend.name = "NoPlayer" + str(GameManager.i)
+	GameManager.friend.type = GameManager.selected_character.get_ally()
 	add_child(GameManager.friend)
 		
 func update_bar(p_bar: TextureProgressBar, p_value: int, p_valueMAX: int, p_limite: bool) -> void:
 	if p_bar.value >= 0:
 		p_bar.value = p_value/float(p_valueMAX)*100
-		p_bar.get_node_or_null("Label").text = str(p_value) + "/" + str(p_valueMAX)
+		p_bar.get_node_or_null("Label").text = str(p_value) + "/" + str(p_valueMAX) if p_value < p_valueMAX or p_limite else " MAX "
 		if p_limite:
 			p_bar.texture_progress = ImageTexture.create_from_image(green if p_bar.value >= 50 else yellow if p_bar.value >= 25 else red)
 		else:
 			p_bar.texture_progress = ImageTexture.create_from_image(blue if p_bar.value < 100  else white)
-
+			p_bar.get_node_or_null("Label").add_theme_color_override("font_color", Color("#ff0000") if p_value == p_valueMAX else Color.WHITE)
+			
 func create_color() -> void:
 	red.fill(Color.RED)
 	green.fill(Color.LIME_GREEN)
@@ -176,7 +183,7 @@ func create_color() -> void:
 	yellow.resize(width, height)
 	black.resize(width, height)
 	white.resize(width, height)
-
+	
 func _ready():
 	# On crée une image de 1x1 pixel remplie de blanc
 	create_color()
@@ -190,6 +197,7 @@ func _ready():
 	# Gestion du panneau des métadonnés
 	managedPanel()
 	
+	GameManager.end_game = false
 	#print_tree_pretty()
 	
 func _process(_delta):
@@ -227,8 +235,12 @@ func _process(_delta):
 	# Fermeture sur ESC
 	if Input.is_action_just_pressed("quit"):
 		GameManager.player.timer_mana.stop()
-		get_tree().quit(0)
+		GameManager.generated_mobs.clear()
+		GameManager.all_monsters.clear()
+		GameManager.all_allies.clear()
+		GameManager.generated_no_mobs.clear()
+		get_tree().change_scene_to_file("res://scenes/menu.tscn")
 		
-	#print_tree_pretty()
 	# Relancer une partie
-	
+	if GameManager.all_mobs_dead():
+		GameManager.end_game = true

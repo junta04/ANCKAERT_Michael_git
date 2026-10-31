@@ -3,32 +3,30 @@ class_name Mob
 extends PNJ
 
 var type: Monster
-var type_name: = GameManager.mob_type.keys() # Récupère les clés du dictionnaire sous forme de tableau
 var anim_sprite: AnimatedSprite2D
 var timer_animation: Timer
 var current_action: int
 var who_killed_me: Competitor
-var target: Competitor
 var target_class = Character 
 
-
-func _on_timer_fight_timeout(p_character:Character = null) -> void:
-	super._on_timer_fight_timeout(self.type)
-	if is_done and not p_character.is_cac():
-		launch_projectile(self, target, anim_sprite)
+func _on_timer_fight_timeout() -> void:
+	var current_mana = self.type.get_mana()
+	super._on_timer_fight_timeout()
+	if is_done and not self.type.is_cac():
+		if current_mana >= int(self.type.MANA_MAX/2.0):
+			launch_projectile(self, target, anim_sprite, true)
+		else:
+			launch_projectile(self, target, anim_sprite, false)
 
 func _init() -> void:
-	var nb_random = randi_range(0, 3)
-	var mob_random = type_name[0]
-	type=GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(GameManager.i), load("res://assets/images/" + mob_random + ".png"), mob_random)
 	pos=200.0 + ((GameManager.i-1) * 100.0)
-	GameManager.all_monsters.append(type)
 
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
-	global_position = Vector2(800, pos)
+	global_position = Vector2(1400, pos)
+	speed *= type.get_stats()[type.features.DEX]/10.0
 	target=GameManager.player
-	
+		
 	# ajout de l'objet sprite2D
 	anim_sprite = create_animated_sprite(self, type.get_character_name() + " Animated")
 	
@@ -40,15 +38,15 @@ func _ready() -> void:
 	
 	# On ajoute le timer pour l'action fight
 	timer_fight = create_timer(self, type.get_character_name() + " timer_fight")
-	load_timer(timer_fight, 1.0, false, _on_timer_fight_timeout.bind(type))
+	load_timer(timer_fight, 1.0, false, _on_timer_fight_timeout)
 		
 	# On ajoute le timer pour la récupération de la mana
 	timer_mana = create_timer(self, type.get_character_name() + " timer_mana")
-	load_timer(timer_mana, 1.0, false, _on_timer_mana_timeout.bind(type))
+	load_timer(timer_mana, 1.0, false, _on_timer_mana_timeout)
 
 	# On lance le timer pour l'animation
 	timer_animation = create_timer(self, type.character_name + " timer_animation")
-	load_timer(timer_animation,1.0,false,_on_timer_animation_timeout.bind(anim_sprite))
+	load_timer(timer_animation,2.0,false,_on_timer_animation_timeout.bind(anim_sprite))
 	
 	nb_projectiles = 1
 	current_action = actions.walk
@@ -58,7 +56,6 @@ func _ready() -> void:
 	
 	source = self
 	
-	
 func _physics_process(delta: float) -> void:
 	velocity = Vector2.ZERO
 		
@@ -67,15 +64,19 @@ func _physics_process(delta: float) -> void:
 	current_action = actions.walk
 	
 	if type.is_alive():
-		if not GameManager.friend or not GameManager.selected_character.is_ally_invocated() or not GameManager.selected_character.get_ally().is_cac():
+		if not GameManager.player.type.is_ally_invocated():
 			target = GameManager.player
 		else:
-			target =  GameManager.friend
+			target = GameManager.friend
+			var other_target = search_near_target(target, GameManager.generated_no_mobs)
+			if target != other_target:
+				target = other_target
+
 		target_class = target.type
 		who_killed_me = target
 
 	var distance = global_position.distance_to(target.global_position) 
-	var stop_distance = 80.0 + 0.0 if type.is_cac() else 50.0 * type.get_stats()[type.features.DEX] # Seuil en pixels pour s'arrêter près du joueur
+	var stop_distance = 100.0 + 0.0 if type.is_cac() else 50.0 * type.get_stats()[type.features.DEX] # Seuil en pixels pour s'arrêter près du joueur
 	
 	if distance > stop_distance and type.is_alive():
 		# 1. On déplace le monstre en douceur avec speed * delta
@@ -98,7 +99,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			# 3. Arrivé à destination : on coupe la vélocité
 			velocity = Vector2.ZERO
-			current_action = actions.fight
+			current_action = actions.fight if self.type.get_mana() != self.type.MANA_MAX else actions.power
 			timer_fight.paused=false
 
 	# Gestion des animations en fonction de la vélocité réelle

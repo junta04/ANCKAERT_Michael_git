@@ -6,7 +6,6 @@ var type:Ally
 var anim_sprite: AnimatedSprite2D
 var timer_animation: Timer
 var current_action: int
-var target: Competitor
 var target_class: Monster
 
 func reset() -> void:
@@ -17,11 +16,20 @@ func reset() -> void:
 	type.reborn()
 	z_index=1
 
-func _on_timer_fight_timeout(p_character:Character = null) -> void:
+func initialize_ally(p_portrait, p_name, p_description) -> void:
+	type.set_portrait(load(p_portrait))
+	type.set_character_name(p_name)
+	type.set_description(p_description)
+
+func _on_timer_fight_timeout() -> void:
 	if GameManager.selected_character.is_ally_invocated():
-		super._on_timer_fight_timeout(self.type)
+		var current_mana = self.type.get_mana()
+		super._on_timer_fight_timeout()
 		if is_done and not self.type.is_cac():
-			launch_projectile(self, target, anim_sprite)
+			if current_mana >= int(self.type.MANA_MAX/2.0):
+				launch_projectile(self, target, anim_sprite, true)
+			else:
+				launch_projectile(self, target, anim_sprite, false)
 
 func _init() -> void:
 	type = GameManager.selected_character.get_ally()
@@ -31,7 +39,21 @@ func _ready() ->void:
 	screen_size = get_viewport_rect().size
 	global_position = Vector2(50, pos)
 	target=GameManager.player.target
+	speed *= type.get_stats()[type.features.DEX]/10.0
 	
+	# On initialise l'allié
+	match GameManager.selected_character.get_ally():
+		_ when type is Invoker:
+			initialize_ally("res://assets/images/Eusebus.png", "Eusebus", "Invocateur")
+		_ when type is Paladin:
+			initialize_ally("res://assets/images/Phaen.png", "Phaen", "Paladin")
+		_ when type is Warrior:
+			initialize_ally("res://assets/images/Oswald.png", "Oswald", "Guerrier")
+		_ when type is Bard:
+			initialize_ally("res://assets/images/Mareva.png", "Mareva", "Barde")
+		_ when type is Druid:
+			initialize_ally("res://assets/images/Solaris.png", "Solaris", "Druide")
+				
 	# ajout de l'objet sprite2D
 	anim_sprite = create_animated_sprite(self, type.get_character_name() + " Animated")
 	
@@ -43,15 +65,15 @@ func _ready() ->void:
 	
 	# On ajoute le timer pour l'action fight
 	timer_fight = create_timer(self, type.get_character_name() + " timer_fight")
-	load_timer(timer_fight, 1.0, false, _on_timer_fight_timeout.bind())
+	load_timer(timer_fight, 1.0, false, _on_timer_fight_timeout)
 		
 	# On ajoute le timer pour la récupération de la mana
 	timer_mana = create_timer(self, type.get_character_name() + " timer_mana")
-	load_timer(timer_mana, 1.0, false, _on_timer_mana_timeout.bind(type))
+	load_timer(timer_mana, 1.0, false, _on_timer_mana_timeout)
 	
 	# On lance le timer pour l'animation
 	timer_animation = create_timer(self, type.character_name + " timer_animation")
-	load_timer(timer_animation,1.0,false,_on_timer_animation_timeout.bind(anim_sprite))
+	load_timer(timer_animation,2.0,false,_on_timer_animation_timeout.bind(anim_sprite))
 	
 	nb_projectiles = 1
 
@@ -59,9 +81,9 @@ func _ready() ->void:
 	
 	z_index=1
 	
-	
 	GameManager.all_allies.append(type)
 	GameManager.friend = self
+	GameManager.generated_no_mobs.append(self)
 	source = self
 	
 func _physics_process(delta: float) -> void:
@@ -71,7 +93,7 @@ func _physics_process(delta: float) -> void:
 	
 	current_action = actions.walk
 	
-	target = search_near_target()
+	target = search_near_target(target, GameManager.generated_mobs)
 	target_class = target.type
 	
 	if not type.is_alive():
@@ -81,16 +103,16 @@ func _physics_process(delta: float) -> void:
 		var distance = global_position.distance_to(target.global_position) 
 		var stop_distance = 100.0 + 0.0 if type.is_cac() else 50.0 * type.get_stats()[type.features.DEX] # Seuil en pixels pour s'arrêter près du joueur
 		
-		if (distance >= stop_distance and type.is_alive()) or not target.type.is_alive():
+		if (distance > stop_distance and type.is_alive()) or not target.type.is_alive():
+			target = GameManager.player.target
 			global_position = global_position.move_toward(target.global_position, speed * delta)
 			
 			velocity = global_position.direction_to(target.global_position) * speed
-			if not target.type.is_alive():
-				current_action = actions.wait
+			current_action = actions.wait if global_position == target.global_position and GameManager.all_mobs_dead() else actions.walk
 			timer_fight.paused=true
 		else:
 			velocity = Vector2.ZERO
-			current_action = actions.fight
+			current_action = actions.fight if self.type.get_mana() != self.type.MANA_MAX else actions.power
 			timer_fight.paused=false
 			is_done=true
 

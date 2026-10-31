@@ -7,7 +7,7 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	set_stats(p_stats)
 	reborn()
 
-func fight(mobs: Array[Character], current_target: int) -> bool:
+func fight(mobs: Array[Character], current_target: int, _allies: Array = []) -> bool:
 	var is_done = super.fight(mobs, current_target)
 	if is_done:
 		set_health(clamp(get_health() + get_stats()[features.CHA]/5.0, 0, HEALTH_MAX))
@@ -17,8 +17,9 @@ func recover_mana() -> void:
 	set_mana(clamp(int(get_mana() + get_stats()[features.CHA]/2.0), 0, MANA_MAX))
 
 func reborn() -> void:
+	super.reborn()
 	set_health(HEALTH_MAX)
 	set_mana(int(MANA_MAX*0.3))
 	set_damage(randi_range(2, int(get_stats()[features.FOR]/2.0)))
 	set_cac(true)
-	set_ally(Invoker.new())
+	set_ally(Invoker.new("Eusebus"))

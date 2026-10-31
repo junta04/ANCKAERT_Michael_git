@@ -1,0 +1,307 @@
+[gd_scene format=3 uid="uid://mt0vf6y2weau"]
+
+[ext_resource type="Script" uid="uid://dbm30f6yasqj4" path="res://scripts/game.gd" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://iljsnp2oa11i" path="res://scripts/player.gd" id="2_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://bphb6ktxykk6y" path="res://assets/images/Rodrigue_FG_1.png" id="3_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://c2hmvnx6ua3bm" path="res://assets/images/Rodrigue_FD_1.png" id="4_dinhu"]
+[ext_resource type="Texture2D" uid="uid://ck1veq2h24oq2" path="res://assets/images/Bastien_P_1.png" id="5_dinhu"]
+[ext_resource type="Texture2D" uid="uid://d2plx0b3lfbg1" path="res://assets/images/Rodrigue_W_1.png" id="5_kvuet"]
+[ext_resource type="Texture2D" uid="uid://b7847vr4a1cec" path="res://assets/images/Bastien_H_1.png" id="5_trtic"]
+[ext_resource type="Texture2D" uid="uid://dreagmgjjaoa8" path="res://assets/images/Bastien_G_1.png" id="6_trtic"]
+[ext_resource type="Texture2D" uid="uid://d0eg7dgsht6t7" path="res://assets/images/Bastien_G_2.png" id="7_ir15t"]
+[ext_resource type="Texture2D" uid="uid://cgglc4osprs1s" path="res://assets/images/Bastien_G_3.png" id="8_ca42v"]
+[ext_resource type="Texture2D" uid="uid://br75b8e7tvb2r" path="res://assets/images/Bastien_D_1.png" id="9_rysoc"]
+[ext_resource type="Texture2D" uid="uid://c1u21clmt8qxl" path="res://assets/images/Bastien_D_2.png" id="10_ssvqc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1kice"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_kvpfn")
+}],
+"loop": 1,
+"name": &"fightL",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_dinhu")
+}],
+"loop": 2,
+"name": &"fightR",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_dinhu")
+}],
+"loop": 1,
+"name": &"power",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_trtic")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_kvuet")
+}],
+"loop": 1,
+"name": &"wait",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_trtic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_ir15t")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ca42v")
+}],
+"loop": 1,
+"name": &"walkL",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_rysoc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ssvqc")
+}],
+"loop": 2,
+"name": &"walkR",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5newe"]
+radius = 52.0
+height = 148.0
+
+[node name="Game" type="Node2D" unique_id=189264861 groups=["Game"]]
+z_as_relative = false
+script = ExtResource("1_yqjtg")
+
+[node name="Control" type="Control" parent="." unique_id=668934246]
+z_index = 650
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1924.0
+offset_bottom = 1078.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1925085747]
+custom_minimum_size = Vector2(1920, 1080)
+custom_maximum_size = Vector2(1920, 1080)
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 40
+
+[node name="ColorRect" type="ColorRect" parent="Control/MarginContainer" unique_id=721099837]
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 2
+color = Color(2.055, 2.055, 2.055, 0)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer" unique_id=430697237]
+custom_minimum_size = Vector2(1880, 1040)
+custom_maximum_size = Vector2(1880, 1040)
+layout_mode = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=1406431400]
+custom_minimum_size = Vector2(627, 1040)
+custom_maximum_size = Vector2(-1, 1040)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 5
+
+[node name="MarginContainer1" type="MarginContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1" unique_id=717923496]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 130)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="HeroHBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1" unique_id=1927445686]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 130)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Portrait" type="TextureRect" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer" unique_id=1240683113]
+custom_minimum_size = Vector2(70, 0)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+size_flags_horizontal = 5
+expand_mode = 3
+stretch_mode = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer" unique_id=1840115717]
+custom_minimum_size = Vector2(500, 130)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 5
+
+[node name="Name" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2" unique_id=506225566]
+custom_minimum_size = Vector2(500, 20)
+custom_maximum_size = Vector2(500, 20)
+layout_mode = 2
+size_flags_horizontal = 13
+size_flags_vertical = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="Health" type="TextureProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2" unique_id=1751863258]
+custom_minimum_size = Vector2(400, 20)
+custom_maximum_size = Vector2(400, 20)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2/Health" unique_id=1085333451]
+custom_minimum_size = Vector2(200, 10)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="Mana" type="TextureProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2" unique_id=122371439]
+custom_minimum_size = Vector2(400, 20)
+custom_maximum_size = Vector2(400, 20)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2/Mana" unique_id=806903627]
+custom_minimum_size = Vector2(200, 10)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1" unique_id=478655875]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 130)
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 0
+
+[node name="AllyHBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2" unique_id=2070774145]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 130)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="Portrait" type="TextureRect" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer" unique_id=1296701223]
+custom_minimum_size = Vector2(70, 0)
+custom_maximum_size = Vector2(70, -1)
+layout_mode = 2
+size_flags_horizontal = 5
+expand_mode = 3
+stretch_mode = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer" unique_id=524661382]
+custom_minimum_size = Vector2(500, 130)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_constants/separation = 5
+
+[node name="Name" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2" unique_id=1490465892]
+custom_minimum_size = Vector2(500, 20)
+custom_maximum_size = Vector2(500, 20)
+layout_mode = 2
+size_flags_horizontal = 13
+size_flags_vertical = 15
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+vertical_alignment = 1
+
+[node name="Health" type="TextureProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2" unique_id=229845254]
+custom_minimum_size = Vector2(400, 20)
+custom_maximum_size = Vector2(400, 20)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2/Health" unique_id=1620966921]
+custom_minimum_size = Vector2(200, 10)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="Mana" type="TextureProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2" unique_id=1243333531]
+custom_minimum_size = Vector2(400, 20)
+custom_maximum_size = Vector2(400, 20)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2/Mana" unique_id=1325584956]
+custom_minimum_size = Vector2(200, 10)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=1734861415]
+custom_minimum_size = Vector2(626, 1040)
+custom_maximum_size = Vector2(-1, 1040)
+layout_mode = 2
+
+[node name="Niveau" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer3" unique_id=634352515]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer3" unique_id=1685337035]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=965143895]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(627, 1080)
+custom_maximum_size = Vector2(627, 1080)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Player" type="Area2D" parent="." unique_id=657062186 groups=["Game"]]
+z_index = 2
+script = ExtResource("2_kvpfn")
+
+[node name="PlayerAnimated" type="AnimatedSprite2D" parent="Player" unique_id=127256865]
+texture_filter = 1
+position = Vector2(3.7499998, -9.385735)
+scale = Vector2(0.30638722, 0.30638722)
+sprite_frames = SubResource("SpriteFrames_1kice")
+animation = &"walkR"
+frame = 1
+frame_progress = 0.53999645
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="Player" unique_id=1456506103]
+shape = SubResource("CapsuleShape2D_5newe")

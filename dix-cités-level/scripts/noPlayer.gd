@@ -6,30 +6,44 @@ var pos: float
 var	screen_size
 var source
 var timer_fight: Timer
+var timer_power: Timer
 var timer_mana: Timer
 var flag: bool
 var is_done: bool
 
-func search_near_target() -> PNJ:
-	var near_target=GameManager.player.target
-	var distance = global_position.distance_to(Vector2(0, 0))
+func search_near_target(p_source_target: Competitor, _people: Array) -> Competitor:
+	var near_target = p_source_target
+	var distance = global_position.distance_to(p_source_target.global_position)
 	
-	for mob in GameManager.generated_mobs:
-		if mob.type.is_alive() and global_position.distance_to(mob.global_position)<distance:
-			near_target=mob
+	for character in _people:
+		if character.type.is_alive() and global_position.distance_to(character.global_position)<distance:
+			near_target=character
 	return near_target
 
-func _on_timer_fight_timeout(p_character:Character = null) -> void:
-	if p_character.is_alive():
-		if p_character is Monster:
-			is_done = p_character.fight(GameManager.all_allies, 0 if not GameManager.selected_character.is_ally_invocated() or not GameManager.selected_character.get_ally().is_cac() else 1)
+func _on_timer_fight_timeout() -> void:
+	if self.type.is_alive():
+		var targets: Array = []
+		var allies: Array = []
+		var current_target
+		if self is Friend:
+			targets = GameManager.all_monsters
+			allies = GameManager.all_allies
+			current_target = GameManager.generated_mobs.find(search_near_target(target, GameManager.generated_mobs))
 		else:
-			if GameManager.selected_character.is_ally_invocated():
-				is_done = p_character.fight(GameManager.all_monsters, GameManager.generated_mobs.find(search_near_target()))
-	
-						
-func _on_timer_mana_timeout(p_character) -> void:
-	if p_character.is_alive():
-		p_character.recover_mana()
+			targets = GameManager.all_allies
+			allies = GameManager.all_monsters
+			current_target = GameManager.generated_no_mobs.find(search_near_target(target, GameManager.generated_no_mobs))
+		if self.type.get_mana() >= int(self.type.MANA_MAX/2.0):
+			self.type.trigger_power(targets, current_target, allies)
+		else:
+			if self.type is Monster:
+				is_done = self.type.fight(targets, current_target, allies)
+			else:
+				if GameManager.selected_character.is_ally_invocated():
+					is_done = self.type.fight(targets, current_target, allies)
+			
+func _on_timer_mana_timeout() -> void:
+	if self.type.is_alive():
+		self.type.recover_mana()
 	else:
-		p_character.set_mana(0)
+		self.type.set_mana(0)

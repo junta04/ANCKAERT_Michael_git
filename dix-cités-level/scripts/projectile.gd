@@ -11,6 +11,7 @@ var direction: Vector2
 var distance: float
 var current_action: int
 var name_target: String
+var is_shot_power: bool
 
 
 func manage_speed(p_velocity: Vector2, p_delta: float) -> void:
@@ -18,22 +19,24 @@ func manage_speed(p_velocity: Vector2, p_delta: float) -> void:
 	position = position.clamp(Vector2.ZERO, screen_size)
 
 
-func setUp(p_source: Competitor, p_target: Competitor, p_animation: AnimatedSprite2D) -> void:
+func setUp(p_source: Competitor, p_target: Competitor, p_animation: AnimatedSprite2D, p_is_shot_power: bool) -> void:
 	source = p_source
 	sprite_source = p_animation
 	global_position = p_source.global_position
 	name_target = p_target.type.character_name
 	target_collision = p_target.find_child(p_target.type.character_name + " Collision", true, false)
 	character = p_source.type
+	target = p_target
+	is_shot_power = p_is_shot_power
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	speed = 3000.0
 
-	var posX = -50 if character is Monster else -70 # adapter en fonction de la direction
-	var posY = -10 if character is Monster else 40 # adapter en fonction de la taille du personnage
-
+	var posX = source.type.get_pos().x # adapter en fonction de la direction
+	var posY = source.type.get_pos().y # adapter en fonction de la taille du personnage
+	
 	global_position.x += posX if sprite_source.animation == "fightR" or sprite_source.animation == "wait" else - posX
 	global_position.y -= posY
 	
@@ -48,16 +51,15 @@ func _ready() -> void:
 	
 func _physics_process(delta: float) -> void:
 	if target_collision:
-		
-		current_action = actions.shot
 		velocity = Vector2.ZERO
+		
+		current_action = actions.shot if not is_shot_power else actions.shotPower
 		
 		distance = global_position.distance_to(target_collision.global_position) 
 
 		var stop_distance = 0.0
 		
 		if distance > stop_distance:
-			
 			# 1. On déplace le projectile en douceur avec speed * delta
 			global_position = global_position.move_toward(target_collision.global_position, speed * delta)
 				
@@ -69,10 +71,9 @@ func _physics_process(delta: float) -> void:
 			direction = global_position.direction_to(target_collision.global_position)
 			rotation = direction.angle()
 
-			choice_animation(anim_sprite, current_action, target_collision.get_parent())
+			choice_animation(anim_sprite, self.current_action, target)
 		else:
 			# 3. Arrivé à destination : on coupe la vélocité
-			velocity = Vector2.ZERO
 			queue_free()
 	else:
-		printt(source.type.character_name)
+		print(source.type.character_name)

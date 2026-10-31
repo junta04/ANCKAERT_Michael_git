@@ -112,8 +112,9 @@ theme_override_constants/margin_bottom = 40
 
 [node name="ColorRect" type="ColorRect" parent="Control/MarginContainer" unique_id=721099837]
 custom_minimum_size = Vector2(1920, 1080)
+custom_maximum_size = Vector2(1920, 1080)
 layout_mode = 2
-color = Color(2.055, 2.055, 2.055, 0)
+color = Color(1, 1, 1, 0)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer" unique_id=430697237]
 custom_minimum_size = Vector2(1880, 1040)

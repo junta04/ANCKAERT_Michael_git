@@ -10,9 +10,17 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 func recover_mana() -> void:
 	set_mana(clamp(get_mana() + get_stats()[features.INT]/1.5, 0, MANA_MAX))
 
+func trigger_power(mobs, current_target: int = -1, allies: Array = []) -> bool:
+	var is_done = super.trigger_power(mobs, current_target, allies)
+	if is_done:
+		set_pos(Vector2(-50, 0))
+	return is_done
+
 func reborn() -> void:
+	super.reborn()
 	set_health(HEALTH_MAX)
-	set_mana(int(MANA_MAX*0.4))
-	set_damage(randi_range(5, get_stats()[features.INT]))
+	#set_mana(int(MANA_MAX*0.4))
+	set_mana(int(MANA_MAX))
+	set_damage(randi_range(2, get_stats()[features.INT]))
 	set_cac(false)
-	set_ally(Paladin.new())
+	set_ally(Bard.new("Mareva"))

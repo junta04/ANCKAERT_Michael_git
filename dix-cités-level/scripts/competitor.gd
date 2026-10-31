@@ -2,22 +2,21 @@ class_name  Competitor
 
 extends Area2D
 
-enum actions {walk, fight, wait, up, power, dead, shot}
+enum actions {walk, fight, wait, up, down, power, dead, shot, shotPower}
 
-var speed: float = 100.0
+var speed: float = 150.0
 var nb_projectiles: int
 var velocity: Vector2
 var timer_projectile: Timer
 var nb_hits:  int
-var last_position: Vector2i
+var last_position: Vector2
+var target: Competitor
 
-func launch_projectile(p_source: Competitor, p_target: Competitor, p_anim_sprite: AnimatedSprite2D) -> void:
+func launch_projectile(p_source: Competitor, p_target: Competitor, p_anim_sprite: AnimatedSprite2D, p_is_shot_power: bool) -> void:
 	var projectile = Projectile.new()
-	var p_name_source:String
 
-	#print("Projectile " + str(nb_projectiles) + " from " + p_source.type.character_name + " to " + p_target.type.character_name )
 	projectile.name = "Projectile " + str(nb_projectiles) + " from " + p_source.type.character_name  + " to " + p_target.type.character_name
-	projectile.setUp(p_source, p_target, p_anim_sprite)
+	projectile.setUp(p_source, p_target, p_anim_sprite, p_is_shot_power)
 	
 	get_parent().add_child(projectile)
 	nb_projectiles = nb_projectiles + 1
@@ -66,25 +65,36 @@ func preload_animation(p_character, p_anim_sprite, is_projectile: bool = false) 
 		initialize_animation_auto(p_anim_sprite, "walkL", name_animation, "G", 3)
 		initialize_animation_auto(p_anim_sprite, "fightR", name_animation, "FD", 1)
 		initialize_animation_auto(p_anim_sprite, "fightL", name_animation, "FG", 1)
+		initialize_animation_auto(p_anim_sprite, "power", name_animation, "P", 1)
 		if p_character is not Monster:
 			initialize_animation_auto(p_anim_sprite, "wait", name_animation, "W", 1)
 			if p_character is not Ally:
-				initialize_animation_auto(p_anim_sprite, "power", name_animation, "P", 1)
-				initialize_animation_auto(p_anim_sprite, "up", name_animation, "H", 1)
+				initialize_animation_auto(p_anim_sprite, "up", name_animation, "H", 2)
+				initialize_animation_auto(p_anim_sprite, "down", name_animation, "B", 2)
 		else:
 			initialize_animation_auto(p_anim_sprite, "dead", name_animation, "M", 1)
 	else:
 		match p_character:
 			_ when p_character is Wizard:
 					initialize_animation_auto(p_anim_sprite, "shot", "Boule" , "S", 1)
+					initialize_animation_auto(p_anim_sprite, "shotPower", "Boule" , "S", 1)
 			_ when p_character is Clerc and is_projectile:
 					initialize_animation_auto(p_anim_sprite, "shot", "Feu" , "S", 1)
-			_ when p_character is Archer or p_character is GobelinArcher:
+					initialize_animation_auto(p_anim_sprite, "shotPower", "Feu" , "S", 1)
+			_ when p_character is Archer:
 					initialize_animation_auto(p_anim_sprite, "shot", "Flèche" , "S", 1)
+					initialize_animation_auto(p_anim_sprite, "shotPower", "Flèche" , "S", 1)
+			_ when p_character is GobelinArcher:
+					initialize_animation_auto(p_anim_sprite, "shot", "Flèche" , "S", 1)
+					initialize_animation_auto(p_anim_sprite, "shotPower", "Flèche Feu" , "S", 1)
 			_ when p_character is Invoker:
-					initialize_animation_auto(p_anim_sprite, "shot", "Invocation" , "S", 1)
+					initialize_animation_auto(p_anim_sprite, "shot", "Invocation", "S", 1)
+					initialize_animation_auto(p_anim_sprite, "shotPower", "Invocation Phoenix", "S", 1)
+			_ when p_character is Druid:
+					initialize_animation_auto(p_anim_sprite, "shot", "Diamant" , "S", 1)
+					initialize_animation_auto(p_anim_sprite, "shotPower", "Diamant" , "S", 1)
 			_:
-				print("Type de personnage non géré pour le tir : ", p_character is Barbarian)
+				print("Classe inconnue.")
 	
 
 func initialize_animation_auto(p_animatedSprite2D: AnimatedSprite2D, animation: String, character: String, orientation: String, p_nb: int) -> void:
@@ -121,7 +131,9 @@ func choice_animation(p_anim_sprite: AnimatedSprite2D, p_current_action, p_targe
 				p_anim_sprite.animation = "wait"
 			p_anim_sprite.flip_h = velocity.x < 0 
 		actions.up:
-			p_anim_sprite.animation = "up"
+			p_anim_sprite.animation = "up" if velocity.y < 0 else "wait"
+		actions.down:
+			p_anim_sprite.animation = "down" if velocity.y > 0 else "wait"
 		actions.wait:
 			p_anim_sprite.animation = "wait"
 		actions.fight:
@@ -134,13 +146,9 @@ func choice_animation(p_anim_sprite: AnimatedSprite2D, p_current_action, p_targe
 			p_anim_sprite.animation = "dead"
 			p_anim_sprite.flip_h = p_target.last_position.x <= global_position.x if p_target else false
 		actions.shot:
-			if p_anim_sprite.sprite_frames:
-				print("SpriteFrames actif pour ", p_anim_sprite, " : ", p_anim_sprite.sprite_frames.resource_path)
-				print("Animations dispos : ", p_anim_sprite.sprite_frames.get_animation_names())
-			else:
-				print("ERREUR CRITIQUE : Ce p_anim_sprite n'a AUCUN SpriteFrames !")
-			
 			p_anim_sprite.animation = "shot"
+		actions.shotPower:
+			p_anim_sprite.animation = "shotPower"
 	p_anim_sprite.play()
 
 func create_collision(p_node: Node,  p_name: String) -> void:
@@ -160,7 +168,7 @@ func create_collision(p_node: Node,  p_name: String) -> void:
 
 func _on_timer_animation_timeout(p_anim_sprite) -> void:
 	p_anim_sprite.play()
-	
+		
 func _on_timer_projectile_timeout(p_anim_sprite) -> void:
 	p_anim_sprite.stop()
 	queue_free()

@@ -11,8 +11,9 @@ func recover_mana() -> void:
 	set_mana(clamp(get_mana() + get_stats()[features.DEX]/2.0, 0, MANA_MAX))
 
 func reborn() -> void:
+	super.reborn()
 	set_health(HEALTH_MAX)
 	set_mana(int(MANA_MAX*0.2))
 	set_damage(randi_range(5, get_stats()[features.DEX]))
 	set_cac(false)
-	set_ally(Warrior.new())
+	set_ally(Warrior.new("Oswald"))

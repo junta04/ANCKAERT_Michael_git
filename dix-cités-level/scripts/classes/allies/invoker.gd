@@ -16,3 +16,4 @@ func reborn() -> void:
 	set_mana(int(MANA_MAX*0.4))
 	set_damage(randi_range(5, get_stats()[features.INT]))
 	set_cac(false)
+	set_pos(Vector2(-30,-30))

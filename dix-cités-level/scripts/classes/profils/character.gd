@@ -6,31 +6,27 @@ enum features { FOR, DEX, CON, INT, SAG, CHA }
 
 # Nom affiché de l'objet
 var character_name: String = ""
-
 # Description visible dans l'inventaire
 var description: String = ""
-
 # Icône représentant l'objet dans l'interface
 var portrait: Texture2D
-
 # Caractéristiques: Force, Desctérité, Sagesse, Intellignece, Charisme
 var stats: Array[int] = [10, 10, 10, 10, 10, 10]
-
 # Vie du personnage
 var health: int = 100
-
 # Mana du personnage
 var mana: int = 100
-
 # Dégât
 var damage: int
-
+# Si combat au corps à corps
 var cac: bool 
-
+# Stats MAX
 var HEALTH_MAX: int
 var MANA_MAX: int
+# Position de base pour les projectiles
+var pos= Vector2()
 
-# Constructeur de la classe (optionnel)
+# Constructeur de la classe de base
 func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int] = [10, 10, 10, 10, 10, 10]) -> void:
 	set_character_name(p_name)
 	set_portrait(p_portrait)
@@ -42,6 +38,7 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	set_mana(0)
 	set_damage(10)
 	set_cac(true)
+	set_pos(Vector2(-70, 40))
 	
 # --- Getters ---
 func get_character_name() -> String:
@@ -67,6 +64,9 @@ func get_damage() -> int:
 	
 func is_cac() -> bool:
 	return cac
+
+func get_pos() -> Vector2:
+	return pos
 	
 func is_alive() -> bool:
 	return true if get_health() > 0 else false
@@ -95,8 +95,11 @@ func set_damage(p_damage:  int) -> void:
 
 func set_cac(p_cac:  bool) -> void:
 	cac = p_cac
+	
+func set_pos(p_pos: Vector2) -> void:
+	pos = p_pos
 
-func fight(targets: Array[Character], current_target: int) -> bool:
+func fight(targets: Array, current_target: int, _allies: Array = []) -> bool:
 	var current_mana = get_mana()
 	if get_mana() >= get_damage() and targets.size() > 0:
 		if targets[current_target].is_alive():
@@ -104,7 +107,7 @@ func fight(targets: Array[Character], current_target: int) -> bool:
 			targets[current_target].set_health(clamp(targets[current_target].get_health()-randi_range(5, get_damage()), 0, targets[current_target].HEALTH_MAX))
 	return true if current_mana  >= get_damage() and targets.size() > 0 else false
 	
-func fight_all(targets: Array[Character]) -> bool:
+func fight_all(targets: Array, _allies: Array =[]) -> bool:
 	var current_mana = get_mana()
 	if get_mana() >= get_damage() and targets.size() > 0:
 		for target in targets:
@@ -112,6 +115,18 @@ func fight_all(targets: Array[Character]) -> bool:
 				set_mana(clamp(get_mana()-get_damage(), 0, MANA_MAX))
 				target.set_health(clamp(target.get_health()-randi_range(1, get_damage()), 0, target.HEALTH_MAX))
 	return true if current_mana  >= get_damage() and targets.size() > 0 else false
+
+func trigger_power(targets: Array, current_target: int, allies: Array =[]) -> bool:
+	var current_mana = get_mana()
+	var is_done
+	if is_cac():
+		is_done = fight(targets, current_target, allies)
+		targets[current_target].set_damage(clamp(targets[current_target].get_damage()-(3*targets.size()), 0, get_stats()[features.FOR]))
+	else:
+		is_done = fight_all(targets, allies)
+		targets[current_target].set_damage(clamp(targets[current_target].get_damage()-(3*targets.size()), 0, get_stats()[features.FOR]))
+	set_mana(0)
+	return is_done and current_mana >= int(MANA_MAX/2.0)
 	
 func recover_mana() -> void:
 	set_mana(clamp(get_mana() + get_stats()[features.INT]/1.5, 0, MANA_MAX))
