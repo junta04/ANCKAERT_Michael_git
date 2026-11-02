@@ -2,16 +2,15 @@
 
 [ext_resource type="Script" uid="uid://dbm30f6yasqj4" path="res://scripts/game.gd" id="1_yqjtg"]
 [ext_resource type="Script" uid="uid://iljsnp2oa11i" path="res://scripts/player.gd" id="2_kvpfn"]
-[ext_resource type="Texture2D" uid="uid://bphb6ktxykk6y" path="res://assets/images/Rodrigue_FG_1.png" id="3_kvpfn"]
-[ext_resource type="Texture2D" uid="uid://c2hmvnx6ua3bm" path="res://assets/images/Rodrigue_FD_1.png" id="4_dinhu"]
-[ext_resource type="Texture2D" uid="uid://ck1veq2h24oq2" path="res://assets/images/Bastien_P_1.png" id="5_dinhu"]
-[ext_resource type="Texture2D" uid="uid://d2plx0b3lfbg1" path="res://assets/images/Rodrigue_W_1.png" id="5_kvuet"]
-[ext_resource type="Texture2D" uid="uid://b7847vr4a1cec" path="res://assets/images/Bastien_H_1.png" id="5_trtic"]
-[ext_resource type="Texture2D" uid="uid://dreagmgjjaoa8" path="res://assets/images/Bastien_G_1.png" id="6_trtic"]
-[ext_resource type="Texture2D" uid="uid://d0eg7dgsht6t7" path="res://assets/images/Bastien_G_2.png" id="7_ir15t"]
-[ext_resource type="Texture2D" uid="uid://cgglc4osprs1s" path="res://assets/images/Bastien_G_3.png" id="8_ca42v"]
-[ext_resource type="Texture2D" uid="uid://br75b8e7tvb2r" path="res://assets/images/Bastien_D_1.png" id="9_rysoc"]
-[ext_resource type="Texture2D" uid="uid://c1u21clmt8qxl" path="res://assets/images/Bastien_D_2.png" id="10_ssvqc"]
+[ext_resource type="Texture2D" uid="uid://bphb6ktxykk6y" path="res://assets/images/characters/Rodrigue_FG_1.png" id="3_kvpfn"]
+[ext_resource type="Texture2D" uid="uid://c2hmvnx6ua3bm" path="res://assets/images/characters/Rodrigue_FD_1.png" id="4_dinhu"]
+[ext_resource type="Texture2D" uid="uid://d2plx0b3lfbg1" path="res://assets/images/characters/Rodrigue_W_1.png" id="5_kvuet"]
+[ext_resource type="Texture2D" uid="uid://b7847vr4a1cec" path="res://assets/images/characters/Bastien_H_1.png" id="5_trtic"]
+[ext_resource type="Texture2D" uid="uid://dreagmgjjaoa8" path="res://assets/images/characters/Bastien_G_1.png" id="6_trtic"]
+[ext_resource type="Texture2D" uid="uid://d0eg7dgsht6t7" path="res://assets/images/characters/Bastien_G_2.png" id="7_ir15t"]
+[ext_resource type="Texture2D" uid="uid://cgglc4osprs1s" path="res://assets/images/characters/Bastien_G_3.png" id="8_ca42v"]
+[ext_resource type="Texture2D" uid="uid://ck1veq2h24oq2" path="res://assets/images/characters/Bastien_P_1.png" id="9_rysoc"]
+[ext_resource type="Texture2D" uid="uid://c1u21clmt8qxl" path="res://assets/images/characters/Bastien_D_2.png" id="10_ssvqc"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_1kice"]
 animations = [{
@@ -33,7 +32,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("5_dinhu")
+"texture": ExtResource("9_rysoc")
 }],
 "loop": 1,
 "name": &"power",

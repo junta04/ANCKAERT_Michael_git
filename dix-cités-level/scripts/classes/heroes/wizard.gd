@@ -2,7 +2,7 @@ class_name  Wizard
 
 extends Hero
 
-func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int]= [10, 16, 8, 20, 8, 12]) -> void:
+func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int]= [7, 16, 8, 20, 11, 12]) -> void:
 	super._init(p_name, p_portrait, p_description, p_stats)
 	set_stats(p_stats)
 	reborn()
@@ -19,8 +19,7 @@ func trigger_power(mobs, current_target: int = -1, allies: Array = []) -> bool:
 func reborn() -> void:
 	super.reborn()
 	set_health(HEALTH_MAX)
-	#set_mana(int(MANA_MAX*0.4))
-	set_mana(int(MANA_MAX))
+	set_mana(int(MANA_MAX/2.0*get_stats()[features.INT]/20.0))
 	set_damage(randi_range(2, get_stats()[features.INT]))
 	set_cac(false)
 	set_ally(Bard.new("Mareva"))

@@ -5,9 +5,13 @@ extends PNJ
 var type: Monster
 var anim_sprite: AnimatedSprite2D
 var timer_animation: Timer
+var timer_burned: Timer
+var timer_freezed: Timer
 var current_action: int
 var who_killed_me: Competitor
 var target_class = Character 
+var count: int
+var timer_counter:float
 
 func _on_timer_fight_timeout() -> void:
 	var current_mana = self.type.get_mana()
@@ -17,6 +21,21 @@ func _on_timer_fight_timeout() -> void:
 			launch_projectile(self, target, anim_sprite, true)
 		else:
 			launch_projectile(self, target, anim_sprite, false)
+
+func _on_timer_burned_timeout() -> void:
+	if count <= 3:
+		var damage = int(6*((20-self.type.get_stats()[self.type.features.CON])/20.0))
+		self.type.set_health(clamp(self.type.get_health() - damage, 0, self.type.HEALTH_MAX))
+	else:
+		timer_burned.stop()
+		self.type.set_state(self.type.states_enabled.normal, true)
+		self.type.set_state(self.type.states_enabled.burned, false)
+	count += 1
+	
+func _on_timer_freezed_timeout() -> void:
+	self.type.set_state(self.type.states_enabled.normal, true)
+	self.type.set_state(self.type.states_enabled.freezed, false)
+
 
 func _init() -> void:
 	pos=200.0 + ((GameManager.i-1) * 100.0)
@@ -50,8 +69,10 @@ func _ready() -> void:
 	
 	nb_projectiles = 1
 	current_action = actions.walk
-	flag=false
-	
+	self.type.get_states()[self.type.states_enabled.normal] = true
+	is_already_dead=false
+	is_already_freezed=false
+		
 	z_index=1
 	
 	source = self
@@ -78,32 +99,57 @@ func _physics_process(delta: float) -> void:
 	var distance = global_position.distance_to(target.global_position) 
 	var stop_distance = 100.0 + 0.0 if type.is_cac() else 50.0 * type.get_stats()[type.features.DEX] # Seuil en pixels pour s'arrêter près du joueur
 	
+	var normal = self.type.get_states()[self.type.states_enabled.normal]
+	var freezed = self.type.get_states()[self.type.states_enabled.freezed]
+	var burned = self.type.get_states()[self.type.states_enabled.burned]
+	
+	if burned:
+		count = 1
+		timer_burned = create_timer(self, type.get_character_name() + " timer_burned")
+		load_timer(timer_burned, 1.0, false, _on_timer_burned_timeout)
+	
+	if freezed:
+		if is_already_freezed:
+			timer_counter -= delta # On décrémente avec le temps écoulé
+			
+			if timer_counter <= 0.0:
+				_on_timer_freezed_timeout()
+				is_already_freezed = false
+		else:
+			timer_counter = 3.0
+			is_already_freezed = true
+			
 	if distance > stop_distance and type.is_alive():
-		# 1. On déplace le monstre en douceur avec speed * delta
-		global_position = global_position.move_toward(target.global_position, speed * delta)
-		
-		# 2. On calcule la vélocité pour l'animation et l'orientation
-		velocity = global_position.direction_to(target.global_position) * speed
-		timer_fight.paused=true
+		if normal:
+			# 1. On déplace le monstre avec speed * delta
+			global_position = global_position.move_toward(target.global_position, speed * delta)
+			
+			# 2. On calcule la vélocité pour l'animation et l'orientation
+			velocity = global_position.direction_to(target.global_position) * speed
+			timer_fight.paused=true
+			# Gestion de la vélocité réelle
+			choice_animation(anim_sprite, current_action, target)
+			move(velocity)	
 	else:
 		if not type.is_alive():
+			self.type.get_states()[self.type.states_enabled.dead] = true
+			self.type.get_states()[self.type.states_enabled.normal] = false
 			type.set_mana(0)
 			timer_fight.stop()
 			timer_mana.stop()
 			current_action = actions.dead
 			target = who_killed_me
 			last_position = target.global_position
-			if not flag:
+			if not is_already_dead:
 				find_child(type.character_name+" Collision", true, false).position.y += 75
-				flag=true
+				is_already_dead=true
 		else:
-			# 3. Arrivé à destination : on coupe la vélocité
-			velocity = Vector2.ZERO
-			current_action = actions.fight if self.type.get_mana() != self.type.MANA_MAX else actions.power
-			timer_fight.paused=false
-
-	# Gestion des animations en fonction de la vélocité réelle
-	choice_animation(anim_sprite, current_action, target)
-	move(velocity)
+			if normal:
+				# 3. Arrivé à destination : on coupe la vélocité
+				velocity = Vector2.ZERO
+				current_action = actions.fight if self.type.get_mana() != self.type.MANA_MAX else actions.power
+				timer_fight.paused=false
 		
-		
+		# Gestion de la vélocité réelle
+		print(self.type.get_states())
+		choice_animation(anim_sprite, current_action, target)

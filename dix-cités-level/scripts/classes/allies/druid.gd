@@ -2,7 +2,7 @@ class_name  Druid
 
 extends Ally
 
-func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int]= [7, 14, 9, 17, 20, 16]) -> void:
+func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int]= [7, 17, 9, 17, 20, 15]) -> void:
 	super._init(p_name, p_portrait, p_description, p_stats)
 	set_stats(p_stats)
 	reborn()
@@ -27,6 +27,6 @@ func fight_all(targets: Array[Character], allies: Array = []) -> bool:
 func reborn() -> void:
 	super.reborn()
 	set_health(HEALTH_MAX)
-	set_mana(int(MANA_MAX*0.5))
+	set_mana(int(MANA_MAX/2.0*get_stats()[features.INT]/20.0))
 	set_damage(randi_range(5, get_stats()[features.SAG]))
 	set_cac(false)

@@ -2,7 +2,7 @@ class_name  Knight
 
 extends Hero
 
-func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int]= [14, 13, 16, 10, 11, 20]) -> void:
+func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int]= [16, 9, 16, 7, 9, 17]) -> void:
 	super._init(p_name, p_portrait, p_description, p_stats)
 	set_stats(p_stats)
 	reborn()
@@ -19,7 +19,7 @@ func recover_mana() -> void:
 func reborn() -> void:
 	super.reborn()
 	set_health(HEALTH_MAX)
-	set_mana(int(MANA_MAX*0.3))
+	set_mana(int(MANA_MAX/2.0*get_stats()[features.INT]/20.0))
 	set_damage(randi_range(2, int(get_stats()[features.FOR]/2.0)))
 	set_cac(true)
 	set_ally(Invoker.new("Eusebus"))

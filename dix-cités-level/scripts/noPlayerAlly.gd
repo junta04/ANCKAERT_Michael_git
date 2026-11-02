@@ -10,9 +10,9 @@ var target_class: Monster
 
 func reset() -> void:
 	screen_size = get_viewport_rect().size
-	global_position = Vector2(50, pos)
+	global_position = Vector2(850, pos)
 	nb_projectiles = 1
-	flag=false
+	is_already_dead=false
 	type.reborn()
 	z_index=1
 
@@ -44,15 +44,15 @@ func _ready() ->void:
 	# On initialise l'allié
 	match GameManager.selected_character.get_ally():
 		_ when type is Invoker:
-			initialize_ally("res://assets/images/Eusebus.png", "Eusebus", "Invocateur")
+			initialize_ally("res://assets/images/characters/Eusebus.png", "Eusebus", "Invocateur")
 		_ when type is Paladin:
-			initialize_ally("res://assets/images/Phaen.png", "Phaen", "Paladin")
+			initialize_ally("res://assets/images/characters/Phaen.png", "Phaen", "Paladin")
 		_ when type is Warrior:
-			initialize_ally("res://assets/images/Oswald.png", "Oswald", "Guerrier")
+			initialize_ally("res://assets/images/characters/Oswald.png", "Oswald", "Guerrier")
 		_ when type is Bard:
-			initialize_ally("res://assets/images/Mareva.png", "Mareva", "Barde")
+			initialize_ally("res://assets/images/characters/Mareva.png", "Mareva", "Barde")
 		_ when type is Druid:
-			initialize_ally("res://assets/images/Solaris.png", "Solaris", "Druide")
+			initialize_ally("res://assets/images/characters/Solaris.png", "Solaris", "Druide")
 				
 	# ajout de l'objet sprite2D
 	anim_sprite = create_animated_sprite(self, type.get_character_name() + " Animated")
@@ -77,7 +77,7 @@ func _ready() ->void:
 	
 	nb_projectiles = 1
 
-	flag=false
+	is_already_dead=false
 	
 	z_index=1
 	

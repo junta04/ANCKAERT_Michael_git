@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://c750ouw3g2mcx"]
 
 [ext_resource type="Script" uid="uid://drgnhnjkabfbg" path="res://scripts/menu.gd" id="1_g3eks"]
-[ext_resource type="Texture2D" uid="uid://b3ny0ts12g1gn" path="res://assets/images/Rodrigue.png" id="2_v86rl"]
-[ext_resource type="Texture2D" uid="uid://h7o7y212qc6f" path="res://assets/images/Kim.png" id="3_13sgg"]
-[ext_resource type="Texture2D" uid="uid://de55vjttxtvh2" path="res://assets/images/Solaris.png" id="3_70i5f"]
-[ext_resource type="Texture2D" uid="uid://cpjx3jwvucjg6" path="res://assets/images/Eusebus.png" id="3_v86rl"]
-[ext_resource type="Texture2D" uid="uid://c1ndtxsftc8d4" path="res://assets/images/Sven.png" id="4_i6lef"]
-[ext_resource type="Texture2D" uid="uid://j7vou7gf0ov6" path="res://assets/images/Maya.png" id="5_70i5f"]
-[ext_resource type="Texture2D" uid="uid://deit1ursnhsvo" path="res://assets/images/Phaen.png" id="5_i6lef"]
-[ext_resource type="Texture2D" uid="uid://0twhp5d4av2t" path="res://assets/images/Bastien.png" id="6_mj5lg"]
-[ext_resource type="Texture2D" uid="uid://bl2h01dynsp6u" path="res://assets/images/Mareva.png" id="7_mj5lg"]
-[ext_resource type="Texture2D" uid="uid://qwyaobjgohsc" path="res://assets/images/Oswald.png" id="8_70i5f"]
+[ext_resource type="Texture2D" uid="uid://b3ny0ts12g1gn" path="res://assets/images/characters/Rodrigue.png" id="2_mj5lg"]
+[ext_resource type="Texture2D" uid="uid://de55vjttxtvh2" path="res://assets/images/characters/Solaris.png" id="3_ufwb2"]
+[ext_resource type="Texture2D" uid="uid://h7o7y212qc6f" path="res://assets/images/characters/Kim.png" id="4_6cdou"]
+[ext_resource type="Texture2D" uid="uid://deit1ursnhsvo" path="res://assets/images/characters/Phaen.png" id="5_i42df"]
+[ext_resource type="Texture2D" uid="uid://c1ndtxsftc8d4" path="res://assets/images/characters/Sven.png" id="6_7jp70"]
+[ext_resource type="Texture2D" uid="uid://bl2h01dynsp6u" path="res://assets/images/characters/Mareva.png" id="7_mxgkd"]
+[ext_resource type="Texture2D" uid="uid://j7vou7gf0ov6" path="res://assets/images/characters/Maya.png" id="8_g6gyw"]
+[ext_resource type="Texture2D" uid="uid://qwyaobjgohsc" path="res://assets/images/characters/Oswald.png" id="9_3dmrc"]
+[ext_resource type="Texture2D" uid="uid://0twhp5d4av2t" path="res://assets/images/characters/Bastien.png" id="10_81l6r"]
+[ext_resource type="Texture2D" uid="uid://cpjx3jwvucjg6" path="res://assets/images/characters/Eusebus.png" id="11_rsfmq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13sgg"]
 bg_color = Color(0.6509804, 0.30980393, 0, 0.5803922)
@@ -92,7 +92,7 @@ vertical_alignment = 1
 
 [node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=1409791723]
 layout_mode = 2
-texture = ExtResource("2_v86rl")
+texture = ExtResource("2_mj5lg")
 
 [node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=859023581]
 layout_mode = 2
@@ -191,7 +191,7 @@ alignment = 1
 [node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot1/HBoxContainer" unique_id=947924737]
 custom_maximum_size = Vector2(55, 55)
 layout_mode = 2
-texture = ExtResource("3_70i5f")
+texture = ExtResource("3_ufwb2")
 
 [node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/HBoxContainer" unique_id=1021820835]
 custom_minimum_size = Vector2(85, 55)
@@ -217,7 +217,7 @@ vertical_alignment = 1
 
 [node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=1475291652]
 layout_mode = 2
-texture = ExtResource("3_13sgg")
+texture = ExtResource("4_6cdou")
 
 [node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=1836723418]
 layout_mode = 2
@@ -310,7 +310,7 @@ alignment = 1
 [node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot2/HBoxContainer" unique_id=448697082]
 custom_maximum_size = Vector2(55, 55)
 layout_mode = 2
-texture = ExtResource("5_i6lef")
+texture = ExtResource("5_i42df")
 
 [node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/HBoxContainer" unique_id=786300189]
 custom_minimum_size = Vector2(85, 55)
@@ -336,7 +336,7 @@ vertical_alignment = 1
 
 [node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=1778159826]
 layout_mode = 2
-texture = ExtResource("4_i6lef")
+texture = ExtResource("6_7jp70")
 
 [node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=1507415180]
 layout_mode = 2
@@ -429,7 +429,7 @@ alignment = 1
 [node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot3/HBoxContainer" unique_id=1190337188]
 custom_maximum_size = Vector2(55, 55)
 layout_mode = 2
-texture = ExtResource("7_mj5lg")
+texture = ExtResource("7_mxgkd")
 
 [node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/HBoxContainer" unique_id=942741765]
 custom_minimum_size = Vector2(85, 55)
@@ -455,7 +455,7 @@ vertical_alignment = 1
 
 [node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=476623262]
 layout_mode = 2
-texture = ExtResource("5_70i5f")
+texture = ExtResource("8_g6gyw")
 
 [node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=1984668522]
 layout_mode = 2
@@ -548,7 +548,7 @@ alignment = 1
 [node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot4/HBoxContainer" unique_id=600317565]
 custom_maximum_size = Vector2(55, 55)
 layout_mode = 2
-texture = ExtResource("8_70i5f")
+texture = ExtResource("9_3dmrc")
 
 [node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/HBoxContainer" unique_id=1525315324]
 custom_minimum_size = Vector2(85, 55)
@@ -574,7 +574,7 @@ vertical_alignment = 1
 
 [node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=1686237212]
 layout_mode = 2
-texture = ExtResource("6_mj5lg")
+texture = ExtResource("10_81l6r")
 
 [node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=1286071101]
 layout_mode = 2
@@ -667,7 +667,7 @@ alignment = 1
 [node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot5/HBoxContainer" unique_id=948354785]
 custom_maximum_size = Vector2(55, 55)
 layout_mode = 2
-texture = ExtResource("3_v86rl")
+texture = ExtResource("11_rsfmq")
 
 [node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/HBoxContainer" unique_id=460865279]
 custom_maximum_size = Vector2(85, 55)

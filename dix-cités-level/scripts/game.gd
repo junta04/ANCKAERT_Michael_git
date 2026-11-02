@@ -20,6 +20,12 @@ var blue: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 var yellow: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 var white: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 
+var current_states
+var states_enabled
+var states: Array = ["Normal", "Gelé", "Brûlé", "Electrocuté", "Mort"]
+var state
+var path_logos
+
 func create_progressBar(p_bar: TextureProgressBar, p_color: Image, p_value: int, p_valueMax: int) -> void:
 	p_bar.min_value = 0
 	p_bar.value = p_value/float(p_valueMax)
@@ -53,7 +59,7 @@ func add_Infos(p_character: Character, p_path_portrait: TextureRect, p_path_name
 	create_progressBar(mana, blue, p_character.get_mana(), p_character.MANA_MAX)
 	
 
-func managedPanel() -> void:
+func managed_panel() -> void:
 	add_Infos(GameManager.selected_character, %HeroHBoxContainer/Portrait, %HeroHBoxContainer/VBoxContainer2/Name, %HeroHBoxContainer/VBoxContainer2/Health, %HeroHBoxContainer/VBoxContainer2/Mana) 
 	add_Infos(GameManager.selected_character.get_ally(), %AllyHBoxContainer/Portrait, %AllyHBoxContainer/VBoxContainer2/Name, %AllyHBoxContainer/VBoxContainer2/Health, %AllyHBoxContainer/VBoxContainer2/Mana)
 	
@@ -86,7 +92,7 @@ func managedPanel() -> void:
 		hboxM.name = "Identity"
 		portrait.name = "Portrait"
 		portrait.custom_minimum_size = Vector2(70, 0)
-		portrait.custom_minimum_size = Vector2(70, -1)
+		portrait.custom_maximum_size = Vector2(70, -1)
 		portrait.texture=GameManager.generated_mobs[i].type.get_portrait()
 		portrait.size_flags_horizontal=Control.SIZE_SHRINK_CENTER
 		portrait.expand_mode = TextureRect.SIZE_EXPAND_FILL
@@ -130,6 +136,14 @@ func managedPanel() -> void:
 	
 		vbox.add_child(mana)
 		
+		# Ajouter les états
+		var h_states = HBoxContainer.new()
+		h_states.alignment = BoxContainer.ALIGNMENT_BEGIN
+		h_states.custom_minimum_size = Vector2(width, 50)
+		h_states.name = "States"
+				
+		vbox.add_child(h_states)
+		
 		# Ajout du VBoxContainer en tant qu'enfant du VBoxContainer
 		hboxM.add_child(vbox)
 		vboxG.add_child(hboxM)
@@ -138,15 +152,15 @@ func managedPanel() -> void:
 		
 func generated_mobs() -> void:
 	GameManager.i = 1
-	for i in range(5):
+	for i in range(2):
 		# Instanciation de la scène
 		var new_mob = Mob.new()
 		new_mob.name = "NoPlayer" + str(GameManager.i)	
 		# Ajout au tableau
 		GameManager.generated_mobs.append(new_mob)
 		var nb_random = randi_range(0, 3)
-		var mob_random = GameManager.type_name[1]
-		GameManager.type_monster=GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(GameManager.i), load("res://assets/images/" + mob_random + ".png"), mob_random)
+		var mob_random = GameManager.type_name[3]
+		GameManager.type_monster=GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(GameManager.i), load("res://assets/images/characters/" + mob_random + ".png"), mob_random)
 		GameManager.all_monsters.append(GameManager.type_monster)
 		new_mob.type = GameManager.type_monster
 		add_child(new_mob)
@@ -169,7 +183,39 @@ func update_bar(p_bar: TextureProgressBar, p_value: int, p_valueMAX: int, p_limi
 		else:
 			p_bar.texture_progress = ImageTexture.create_from_image(blue if p_bar.value < 100  else white)
 			p_bar.get_node_or_null("Label").add_theme_color_override("font_color", Color("#ff0000") if p_value == p_valueMAX else Color.WHITE)
-			
+
+func update_Infos(p_character: Character, p_path_nameP) -> void:
+	var nameP: Label = p_path_nameP
+	nameP.text = p_character.get_character_name() + " - " + p_character.get_description()		
+
+func update_states(p_h_states, i) -> void:
+	current_states = GameManager.generated_mobs[i].type.get_states()
+	states_enabled = GameManager.generated_mobs[i].type.states_enabled
+	
+	for child in p_h_states.get_children():
+		child.queue_free()
+		
+	if not current_states[states_enabled.normal]:
+		path_logos = "res://assets/images/logos/"
+		if not current_states[states_enabled.dead]:
+			if current_states[states_enabled.freezed]:
+				p_h_states.add_child(create_logo(path_logos + "freeze.png", "Freeze"))
+			if current_states[states_enabled.burned]:
+				p_h_states.add_child(create_logo(path_logos + "burn.png", "Burn"))
+			if current_states[states_enabled.electrocuted]:
+				p_h_states.add_child(create_logo(path_logos + "volt.png", "Volt"))
+		else:
+			p_h_states.add_child(create_logo(path_logos + "dead.png", "Dead"))
+ 
+func create_logo(_path, p_name) -> TextureRect:
+	var logo = TextureRect.new()
+	logo.name = p_name
+	logo.custom_minimum_size = Vector2(50,50)
+	logo.texture = load(_path)
+	logo.expand_mode = TextureRect.SIZE_EXPAND_FILL
+	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	return logo
+
 func create_color() -> void:
 	red.fill(Color.RED)
 	green.fill(Color.LIME_GREEN)
@@ -195,13 +241,14 @@ func _ready():
 	generated_friend()
 	
 	# Gestion du panneau des métadonnés
-	managedPanel()
+	managed_panel()
 	
 	GameManager.end_game = false
 	#print_tree_pretty()
 	
 func _process(_delta):
 	# Mise à jour des barres du héros
+	update_Infos(GameManager.selected_character, %HeroHBoxContainer/VBoxContainer2/Name)
 	var health_hero: TextureProgressBar = %HeroHBoxContainer/VBoxContainer2/Health
 	update_bar(health_hero, GameManager.selected_character.get_health(), GameManager.selected_character.HEALTH_MAX, true)
 
@@ -209,6 +256,7 @@ func _process(_delta):
 	update_bar(mana_hero, GameManager.selected_character.get_mana(), GameManager.selected_character.MANA_MAX, false)
 
 	# Mise à jour des barres de l'allié
+	update_Infos(GameManager.selected_character.get_ally(), %AllyHBoxContainer/VBoxContainer2/Name)
 	var health_ally: TextureProgressBar = %AllyHBoxContainer/VBoxContainer2/Health
 	update_bar(health_ally, GameManager.selected_character.get_ally().get_health(), GameManager.selected_character.get_ally().HEALTH_MAX, true)
 
@@ -218,11 +266,16 @@ func _process(_delta):
 	# Mise à jour des barres des Mobs
 	var bar: TextureProgressBar
 	for i in range(GameManager.generated_mobs.size()):
+		var label = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Label")
+		update_Infos(GameManager.generated_mobs[i].type, label)
 		bar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Health")
 		update_bar(bar, GameManager.generated_mobs[i].type.get_health(), GameManager.generated_mobs[i].type.HEALTH_MAX, true)
 		bar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Mana")
 		update_bar(bar, GameManager.generated_mobs[i].type.get_mana(), GameManager.generated_mobs[i].type.MANA_MAX, false)
-	
+		
+		state = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/States")
+		update_states(state, i)
+		
 	# Vérifier l'affichage de l'allié
 	if GameManager.selected_character.is_ally_invocated():
 		infos_ally.show()
@@ -244,3 +297,4 @@ func _process(_delta):
 	# Relancer une partie
 	if GameManager.all_mobs_dead():
 		GameManager.end_game = true
+	print_tree_pretty()

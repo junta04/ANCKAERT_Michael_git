@@ -3,6 +3,7 @@ class_name Character
 extends Resource
 
 enum features { FOR, DEX, CON, INT, SAG, CHA }
+enum states_enabled {normal, freezed, burned, electrocuted, dead}
 
 # Nom affiché de l'objet
 var character_name: String = ""
@@ -20,6 +21,9 @@ var mana: int = 100
 var damage: int
 # Si combat au corps à corps
 var cac: bool 
+# Si dégâts spéciaux
+var states: Array[bool] = [true, false, false, false, false] 
+
 # Stats MAX
 var HEALTH_MAX: int
 var MANA_MAX: int
@@ -27,17 +31,18 @@ var MANA_MAX: int
 var pos= Vector2()
 
 # Constructeur de la classe de base
-func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int] = [10, 10, 10, 10, 10, 10]) -> void:
+func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int] = [10, 10, 10, 10, 10, 10], p_states: Array[bool] = [true, false, false, false, false]) -> void:
 	set_character_name(p_name)
 	set_portrait(p_portrait)
 	set_description(p_description)
 	set_stats(p_stats)
-	HEALTH_MAX= 10 * get_stats()[features.CON]
+	HEALTH_MAX= int(7.5 * get_stats()[features.CON] + 2.5 * get_stats()[features.CHA])
 	set_health(HEALTH_MAX)
-	MANA_MAX = 10 * get_stats()[features.INT]
+	MANA_MAX = 20 * get_stats()[features.INT]
 	set_mana(0)
 	set_damage(10)
 	set_cac(true)
+	set_states(p_states)
 	set_pos(Vector2(-70, 40))
 	
 # --- Getters ---
@@ -64,6 +69,9 @@ func get_damage() -> int:
 	
 func is_cac() -> bool:
 	return cac
+	
+func get_states() -> Array[bool]:
+	return states
 
 func get_pos() -> Vector2:
 	return pos
@@ -81,20 +89,26 @@ func set_portrait(p_portrait: Texture2D) -> void:
 func set_description(p_description: String) -> void:
 	description = p_description
 	
-func set_stats(p_stats:  Array[int]) -> void:
+func set_stats(p_stats: Array[int]) -> void:
 	stats = p_stats
 	
-func set_health(p_health:  int) -> void:
+func set_health(p_health: int) -> void:
 	health = p_health
 	
-func set_mana(p_mana:  int) -> void:
+func set_mana(p_mana: int) -> void:
 	mana = p_mana
 	
-func set_damage(p_damage:  int) -> void:
+func set_damage(p_damage: int) -> void:
 	damage = p_damage
 
-func set_cac(p_cac:  bool) -> void:
+func set_cac(p_cac: bool) -> void:
 	cac = p_cac
+	
+func set_states(p_state: Array[bool]) -> void:
+	states = p_state
+	
+func set_state(p_indice, p_state: bool) -> void:
+	states[p_indice] = p_state
 	
 func set_pos(p_pos: Vector2) -> void:
 	pos = p_pos

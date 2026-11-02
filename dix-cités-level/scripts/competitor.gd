@@ -2,7 +2,7 @@ class_name  Competitor
 
 extends Area2D
 
-enum actions {walk, fight, wait, up, down, power, dead, shot, shotPower}
+enum actions {walk, fight, wait, up, down, power, dead, shot, shotPower, freezed, burned}
 
 var speed: float = 150.0
 var nb_projectiles: int
@@ -23,7 +23,7 @@ func launch_projectile(p_source: Competitor, p_target: Competitor, p_anim_sprite
 
 func move(p_velocity: Vector2) -> Vector2:
 	if p_velocity.length() > 0:
-		p_velocity = p_velocity.normalized() * speed;
+		p_velocity = p_velocity.normalized() * speed
 	return p_velocity
 	
 func create_timer(p_node: Node,  p_name: String) -> Timer:
@@ -63,8 +63,8 @@ func preload_animation(p_character, p_anim_sprite, is_projectile: bool = false) 
 	if not is_projectile:
 		initialize_animation_auto(p_anim_sprite, "walkR", name_animation, "D", 3)
 		initialize_animation_auto(p_anim_sprite, "walkL", name_animation, "G", 3)
-		initialize_animation_auto(p_anim_sprite, "fightR", name_animation, "FD", 1)
-		initialize_animation_auto(p_anim_sprite, "fightL", name_animation, "FG", 1)
+		initialize_animation_auto(p_anim_sprite, "fightR", name_animation, "FD", 3)
+		initialize_animation_auto(p_anim_sprite, "fightL", name_animation, "FG", 3)
 		initialize_animation_auto(p_anim_sprite, "power", name_animation, "P", 1)
 		if p_character is not Monster:
 			initialize_animation_auto(p_anim_sprite, "wait", name_animation, "W", 1)
@@ -83,7 +83,7 @@ func preload_animation(p_character, p_anim_sprite, is_projectile: bool = false) 
 					initialize_animation_auto(p_anim_sprite, "shotPower", "Feu" , "S", 1)
 			_ when p_character is Archer:
 					initialize_animation_auto(p_anim_sprite, "shot", "Flèche" , "S", 1)
-					initialize_animation_auto(p_anim_sprite, "shotPower", "Flèche" , "S", 1)
+					initialize_animation_auto(p_anim_sprite, "shotPower", "Flèche Glace" , "S", 1)
 			_ when p_character is GobelinArcher:
 					initialize_animation_auto(p_anim_sprite, "shot", "Flèche" , "S", 1)
 					initialize_animation_auto(p_anim_sprite, "shotPower", "Flèche Feu" , "S", 1)
@@ -104,8 +104,7 @@ func initialize_animation_auto(p_animatedSprite2D: AnimatedSprite2D, animation: 
 	if not p_animatedSprite2D.sprite_frames.has_animation(animation):
 		p_animatedSprite2D.sprite_frames.add_animation(animation)
 	for k in range(p_nb):
-		var path = "res://assets/images/" + character + "_" + orientation + "_" + str(k+1) + ".png"
-
+		var path = "res://assets/images/characters/" + character + "_" + orientation + "_" + str(k+1) + ".png"
 		var texture = load(path)
 		
 		if texture:

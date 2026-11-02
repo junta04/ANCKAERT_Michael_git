@@ -2,7 +2,7 @@ class_name  Clerc
 
 extends Hero
 
-func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int]= [8, 15, 9, 12, 20, 15]) -> void:
+func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int]= [8, 16, 9, 11, 20, 15]) -> void:
 	super._init(p_name, p_portrait, p_description, p_stats)
 	set_stats(p_stats)
 	reborn()
@@ -28,7 +28,7 @@ func trigger_power(mobs: Array[Character], current_target: int= -1, allies: Arra
 func reborn() -> void:
 	super.reborn()
 	set_health(HEALTH_MAX)
-	set_mana(int(MANA_MAX*0.3))
+	set_mana(int(MANA_MAX/2.0*get_stats()[features.INT]/20.0))
 	set_damage(randi_range(5, get_stats()[features.FOR]))
 	set_cac(false)
 	set_ally(Paladin.new("Phaen"))

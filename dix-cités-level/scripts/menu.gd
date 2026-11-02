@@ -17,7 +17,7 @@ func initialise_characters() -> void:
 	
 	# Créer les profils des différents personnages
 	for i in GameManager.characters_name.size():
-		characters.append(GameManager.character_classes[type_name[i]].new(GameManager.characters_name[i], load("res://assets/images/" + GameManager.characters_name[i] + ".png"), type_name[i]))
+		characters.append(GameManager.character_classes[type_name[i]].new(GameManager.characters_name[i], load("res://assets/images/characters/" + GameManager.characters_name[i] + ".png"), type_name[i]))
 
 	# Affecter les valeurs des stats des personnages
 	for i in characters.size():
