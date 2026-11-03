@@ -15,5 +15,5 @@ func trigger_power(mobs: Array, current_traget: int = -1, _allies: Array = []) -
 			else:
 				mobs.erase(mob)
 		set_mana(0)
-	return true if is_done and get_mana() == MANA_MAX else false
+	return is_done
 	

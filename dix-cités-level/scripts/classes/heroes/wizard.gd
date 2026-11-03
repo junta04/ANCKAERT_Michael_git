@@ -14,8 +14,11 @@ func trigger_power(mobs, current_target: int = -1, allies: Array = []) -> bool:
 	var is_done = super.trigger_power(mobs, current_target, allies)
 	if is_done:
 		set_pos(Vector2(-50, 0))
+		for mob in mobs:
+			mob.set_state(states_enabled.electrocuted, true)
+			mob.set_state(states_enabled.normal, false)
 	return is_done
-
+	
 func reborn() -> void:
 	super.reborn()
 	set_health(HEALTH_MAX)

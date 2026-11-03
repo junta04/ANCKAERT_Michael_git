@@ -135,7 +135,7 @@ func trigger_power(targets: Array, current_target: int, allies: Array =[]) -> bo
 	var is_done
 	if is_cac():
 		is_done = fight(targets, current_target, allies)
-		targets[current_target].set_damage(clamp(targets[current_target].get_damage()-(3*targets.size()), 0, get_stats()[features.FOR]))
+		targets[current_target].set_damage(clamp(targets[current_target].get_damage()-(6*targets.size()), 0, get_stats()[features.FOR]))
 	else:
 		is_done = fight_all(targets, allies)
 		targets[current_target].set_damage(clamp(targets[current_target].get_damage()-(3*targets.size()), 0, get_stats()[features.FOR]))

@@ -7,11 +7,56 @@ var anim_sprite: AnimatedSprite2D
 var timer_animation: Timer
 var timer_burned: Timer
 var timer_freezed: Timer
+var timer_electrocuted: Timer
 var current_action: int
 var who_killed_me: Competitor
 var target_class = Character 
 var count: int
 var timer_counter:float
+
+func check_electrocuted(p_state: bool, p_delta) -> void:
+	if p_state:
+		if is_already_electrocuted:
+			if int(timer_counter*60)%60==0:
+				var fraction = (20-self.type.get_stats()[self.type.features.CON])/20.0
+				var damage = ceil(12*fraction)
+				self.type.set_mana(clamp(self.type.get_mana() - damage, 0, self.type.MANA_MAX))				
+			timer_counter -= p_delta # On décrémente avec le temps écoulé
+
+			if timer_counter <= 0.0:
+				_on_timer_electrocuted_timeout()
+				is_already_electrocuted = false
+		else:
+			timer_counter = 5.0
+			is_already_electrocuted = true
+			
+func check_burned(p_state: bool, p_delta) -> void:
+	if p_state:
+		if is_already_burned:
+			if int(timer_counter*60)%60==0:
+				var damage = int(4*((20-self.type.get_stats()[self.type.features.CON])/20.0))
+				self.type.set_health(clamp(self.type.get_health() - damage, 0, self.type.HEALTH_MAX))
+			
+			timer_counter -= p_delta # On décrémente avec le temps écoulé
+
+			if timer_counter <= 0.0:
+				_on_timer_burned_timeout()
+				is_already_burned = false
+		else:
+			timer_counter = 3.0
+			is_already_burned = true	
+	
+func check_freezed(p_state: bool, p_delta)  -> void:
+	if p_state:
+		if is_already_freezed:
+			timer_counter -= p_delta # On décrémente avec le temps écoulé
+			
+			if timer_counter <= 0.0:
+				_on_timer_freezed_timeout()
+				is_already_freezed = false
+		else:
+			timer_counter = 3.0
+			is_already_freezed = true
 
 func _on_timer_fight_timeout() -> void:
 	var current_mana = self.type.get_mana()
@@ -23,19 +68,16 @@ func _on_timer_fight_timeout() -> void:
 			launch_projectile(self, target, anim_sprite, false)
 
 func _on_timer_burned_timeout() -> void:
-	if count <= 3:
-		var damage = int(6*((20-self.type.get_stats()[self.type.features.CON])/20.0))
-		self.type.set_health(clamp(self.type.get_health() - damage, 0, self.type.HEALTH_MAX))
-	else:
-		timer_burned.stop()
-		self.type.set_state(self.type.states_enabled.normal, true)
-		self.type.set_state(self.type.states_enabled.burned, false)
-	count += 1
-	
+	self.type.set_state(self.type.states_enabled.normal, true)
+	self.type.set_state(self.type.states_enabled.burned, false)
+
 func _on_timer_freezed_timeout() -> void:
 	self.type.set_state(self.type.states_enabled.normal, true)
 	self.type.set_state(self.type.states_enabled.freezed, false)
 
+func _on_timer_electrocuted_timeout() -> void:
+	self.type.set_state(self.type.states_enabled.normal, true)
+	self.type.set_state(self.type.states_enabled.electrocuted, false)
 
 func _init() -> void:
 	pos=200.0 + ((GameManager.i-1) * 100.0)
@@ -102,25 +144,14 @@ func _physics_process(delta: float) -> void:
 	var normal = self.type.get_states()[self.type.states_enabled.normal]
 	var freezed = self.type.get_states()[self.type.states_enabled.freezed]
 	var burned = self.type.get_states()[self.type.states_enabled.burned]
+	var electrocuted = self.type.get_states()[self.type.states_enabled.electrocuted]
 	
-	if burned:
-		count = 1
-		timer_burned = create_timer(self, type.get_character_name() + " timer_burned")
-		load_timer(timer_burned, 1.0, false, _on_timer_burned_timeout)
-	
-	if freezed:
-		if is_already_freezed:
-			timer_counter -= delta # On décrémente avec le temps écoulé
-			
-			if timer_counter <= 0.0:
-				_on_timer_freezed_timeout()
-				is_already_freezed = false
-		else:
-			timer_counter = 3.0
-			is_already_freezed = true
+	check_electrocuted(electrocuted, delta)
+	check_burned(burned, delta)
+	check_freezed(freezed, delta)
 			
 	if distance > stop_distance and type.is_alive():
-		if normal:
+		if normal or burned or electrocuted:
 			# 1. On déplace le monstre avec speed * delta
 			global_position = global_position.move_toward(target.global_position, speed * delta)
 			
@@ -144,12 +175,11 @@ func _physics_process(delta: float) -> void:
 				find_child(type.character_name+" Collision", true, false).position.y += 75
 				is_already_dead=true
 		else:
-			if normal:
+			if normal or burned or electrocuted:
 				# 3. Arrivé à destination : on coupe la vélocité
 				velocity = Vector2.ZERO
 				current_action = actions.fight if self.type.get_mana() != self.type.MANA_MAX else actions.power
 				timer_fight.paused=false
 		
 		# Gestion de la vélocité réelle
-		print(self.type.get_states())
 		choice_animation(anim_sprite, current_action, target)

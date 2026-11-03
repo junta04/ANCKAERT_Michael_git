@@ -297,4 +297,3 @@ func _process(_delta):
 	# Relancer une partie
 	if GameManager.all_mobs_dead():
 		GameManager.end_game = true
-	print_tree_pretty()
