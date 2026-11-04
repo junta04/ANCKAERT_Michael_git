@@ -150,6 +150,7 @@ func choice_animation(p_anim_sprite: AnimatedSprite2D, p_current_action, p_targe
 			p_anim_sprite.animation = "shotPower"
 	p_anim_sprite.play()
 
+
 func create_collision(p_node: Node,  p_name: String) -> void:
 	# Créer le nœud CollisionShape2D
 	var collision_node = CollisionShape2D.new()

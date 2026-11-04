@@ -49,6 +49,8 @@ func _ready() -> void:
 	# Ajout d'une boite de collision
 	create_collision(self, self.name  + " Collision")
 	
+	z_index=50
+	
 func _physics_process(delta: float) -> void:
 	if target_collision:
 		velocity = Vector2.ZERO

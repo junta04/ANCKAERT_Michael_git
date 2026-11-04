@@ -60,8 +60,8 @@ func add_Infos(p_character: Character, p_path_portrait: TextureRect, p_path_name
 	
 
 func managed_panel() -> void:
-	add_Infos(GameManager.selected_character, %HeroHBoxContainer/Portrait, %HeroHBoxContainer/VBoxContainer2/Name, %HeroHBoxContainer/VBoxContainer2/Health, %HeroHBoxContainer/VBoxContainer2/Mana) 
-	add_Infos(GameManager.selected_character.get_ally(), %AllyHBoxContainer/Portrait, %AllyHBoxContainer/VBoxContainer2/Name, %AllyHBoxContainer/VBoxContainer2/Health, %AllyHBoxContainer/VBoxContainer2/Mana)
+	add_Infos(GameManager.selected_character, %HeroHBoxContainer/MarginContainer/Portrait, %HeroHBoxContainer/VBoxContainer2/Name, %HeroHBoxContainer/VBoxContainer2/Health, %HeroHBoxContainer/VBoxContainer2/Mana) 
+	add_Infos(GameManager.selected_character.get_ally(), %AllyHBoxContainer/MarginContainer/Portrait, %AllyHBoxContainer/VBoxContainer2/Name, %AllyHBoxContainer/VBoxContainer2/Health, %AllyHBoxContainer/VBoxContainer2/Mana)
 	
 	var level: Label = %Niveau
 	level.text = "Level " + str(current_level)
@@ -75,10 +75,10 @@ func managed_panel() -> void:
 		var container: MarginContainer = MarginContainer.new()
 		container.name = "Container Mob" + str(i+1)
 		container.custom_minimum_size = Vector2(WIDTHMAX/3.0, 70)
-		container.add_theme_constant_override("margin_left", 10)
-		container.add_theme_constant_override("margin_top", 10)
-		container.add_theme_constant_override("margin_right", 10)
-		container.add_theme_constant_override("margin_bottom", 5)
+		container.add_theme_constant_override("margin_left", 20)
+		container.add_theme_constant_override("margin_top", 20)
+		container.add_theme_constant_override("margin_right", 20)
+		container.add_theme_constant_override("margin_bottom", 0)
 		
 		var vboxG = VBoxContainer.new()
 		vboxG.name = "Mob" + str(i+1)
@@ -91,8 +91,8 @@ func managed_panel() -> void:
 		var hboxM = HBoxContainer.new()
 		hboxM.name = "Identity"
 		portrait.name = "Portrait"
-		portrait.custom_minimum_size = Vector2(70, 0)
-		portrait.custom_maximum_size = Vector2(70, -1)
+		portrait.custom_minimum_size = Vector2(120, 0)
+		portrait.custom_maximum_size = Vector2(120, -1)
 		portrait.texture=GameManager.generated_mobs[i].type.get_portrait()
 		portrait.size_flags_horizontal=Control.SIZE_SHRINK_CENTER
 		portrait.expand_mode = TextureRect.SIZE_EXPAND_FILL
@@ -101,13 +101,14 @@ func managed_panel() -> void:
 		hboxM.alignment = BoxContainer.ALIGNMENT_END
 		hboxM.add_child(portrait)
 		
-		var spacer = Control.new()
-		spacer.name = "Espace"
-		hboxM.add_theme_constant_override("separation", 5)
-		hboxM.add_child(spacer)
+		#var spacer = Control.new()
+		#spacer.name = "Espace"
+		#hboxM.add_theme_constant_override("separation", 5)
+		#hboxM.add_child(spacer)
 		
 		var vbox = VBoxContainer.new()
 		vbox.alignment = BoxContainer.ALIGNMENT_BEGIN
+		vbox.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		vbox.name = "Bar"
 		
 		var label = Label.new()
@@ -138,8 +139,9 @@ func managed_panel() -> void:
 		
 		# Ajouter les états
 		var h_states = HBoxContainer.new()
-		h_states.alignment = BoxContainer.ALIGNMENT_BEGIN
-		h_states.custom_minimum_size = Vector2(width, 50)
+		h_states.alignment = BoxContainer.ALIGNMENT_CENTER
+		h_states.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		h_states.custom_minimum_size = Vector2(width, 30)
 		h_states.name = "States"
 				
 		vbox.add_child(h_states)
@@ -147,6 +149,7 @@ func managed_panel() -> void:
 		# Ajout du VBoxContainer en tant qu'enfant du VBoxContainer
 		hboxM.add_child(vbox)
 		vboxG.add_child(hboxM)
+		vboxG.z_index=100
 		container.add_child(vboxG)
 		mobs.add_child(container)
 		
@@ -210,10 +213,11 @@ func update_states(p_h_states, i) -> void:
 func create_logo(_path, p_name) -> TextureRect:
 	var logo = TextureRect.new()
 	logo.name = p_name
-	logo.custom_minimum_size = Vector2(50,50)
+	logo.custom_minimum_size = Vector2(30,30)
 	logo.texture = load(_path)
 	logo.expand_mode = TextureRect.SIZE_EXPAND_FILL
 	logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	logo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return logo
 
 func create_color() -> void:

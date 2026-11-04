@@ -181,5 +181,10 @@ func _physics_process(delta: float) -> void:
 				current_action = actions.fight if self.type.get_mana() != self.type.MANA_MAX else actions.power
 				timer_fight.paused=false
 		
-		# Gestion de la vélocité réelle
-		choice_animation(anim_sprite, current_action, target)
+		if not freezed:
+			# Gestion de la vélocité réelle
+			choice_animation(anim_sprite, current_action, target)
+			
+	# Ici on garde une marge en pixels 
+	position.x = clamp(position.x, 50.0, screen_size.x - 50.0)
+	position.y = clamp(position.y, 70.0, screen_size.y - 70.0)

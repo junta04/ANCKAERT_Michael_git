@@ -172,3 +172,8 @@ func _physics_process(delta):
 		timer_mana.stop()
 		timer_animation.stop()
 		get_tree().quit(0)
+		
+
+	# Ici on garde une marge en pixels 
+	position.x = clamp(position.x, 50.0, screen_size.x - 50.0)
+	position.y = clamp(position.y, 70.0, screen_size.y - 70.0)

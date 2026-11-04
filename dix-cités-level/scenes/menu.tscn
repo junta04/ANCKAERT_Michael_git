@@ -2,10 +2,13 @@
 
 [ext_resource type="Script" uid="uid://drgnhnjkabfbg" path="res://scripts/menu.gd" id="1_g3eks"]
 [ext_resource type="Texture2D" uid="uid://b3ny0ts12g1gn" path="res://assets/images/characters/Rodrigue.png" id="2_mj5lg"]
+[ext_resource type="Texture2D" uid="uid://dc3iwd35f15gj" path="res://assets/images/Titre.png" id="2_ufwb2"]
 [ext_resource type="Texture2D" uid="uid://de55vjttxtvh2" path="res://assets/images/characters/Solaris.png" id="3_ufwb2"]
 [ext_resource type="Texture2D" uid="uid://h7o7y212qc6f" path="res://assets/images/characters/Kim.png" id="4_6cdou"]
+[ext_resource type="Texture2D" uid="uid://d3g818aa3rsr6" path="res://assets/images/texture_bois.png" id="5_6cdou"]
 [ext_resource type="Texture2D" uid="uid://deit1ursnhsvo" path="res://assets/images/characters/Phaen.png" id="5_i42df"]
 [ext_resource type="Texture2D" uid="uid://c1ndtxsftc8d4" path="res://assets/images/characters/Sven.png" id="6_7jp70"]
+[ext_resource type="Texture2D" uid="uid://daeef8hd2uvj1" path="res://assets/images/texture_bois_focus.png" id="6_i42df"]
 [ext_resource type="Texture2D" uid="uid://bl2h01dynsp6u" path="res://assets/images/characters/Mareva.png" id="7_mxgkd"]
 [ext_resource type="Texture2D" uid="uid://j7vou7gf0ov6" path="res://assets/images/characters/Maya.png" id="8_g6gyw"]
 [ext_resource type="Texture2D" uid="uid://qwyaobjgohsc" path="res://assets/images/characters/Oswald.png" id="9_3dmrc"]
@@ -30,29 +33,14 @@ bg_color = Color(0.84313726, 0.5372549, 0, 0.6)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mj5lg"]
 bg_color = Color(0.4117647, 0.8509804, 0.7058824, 0.81960785)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i6lef"]
-bg_color = Color(0.6509804, 0.30980393, 0, 0.5803922)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_i42df"]
+texture = ExtResource("5_6cdou")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7jp70"]
-bg_color = Color(0.49411765, 0.69803923, 0.45490196, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7jp70"]
+texture = ExtResource("6_i42df")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_81l6r"]
-bg_color = Color(0.6509804, 0.30980393, 0, 0.5803922)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mxgkd"]
-bg_color = Color(0.49411765, 0.69803923, 0.45490196, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ufwb2"]
-bg_color = Color(0.6509804, 0.30980393, 0, 0.5803922)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g6gyw"]
-bg_color = Color(0.49411765, 0.69803923, 0.45490196, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cdou"]
-bg_color = Color(0.6509804, 0.30980393, 0, 0.5803922)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3dmrc"]
-bg_color = Color(0.49411765, 0.69803923, 0.45490196, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6cdou"]
+texture = ExtResource("6_i42df")
 
 [node name="ControlGlobal" type="Control" unique_id=864312784]
 layout_mode = 3
@@ -64,136 +52,194 @@ grow_vertical = 2
 script = ExtResource("1_g3eks")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1027765705]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
 offset_left = 8.0
 offset_top = 9.0
 offset_right = 1919.0
 offset_bottom = 1074.0
+color = Color(0.52518576, 0.41773167, 0.35229158, 1)
+
+[node name="Logo" type="TextureRect" parent="." unique_id=1752170626]
+custom_minimum_size = Vector2(650, 0)
+custom_maximum_size = Vector2(650, -1)
+layout_mode = 0
+offset_left = 616.0
+offset_top = -226.0
+offset_right = 1266.0
+offset_bottom = 572.0
+texture = ExtResource("2_ufwb2")
+stretch_mode = 5
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1222287129]
 layout_mode = 0
-offset_left = 438.0
-offset_top = 241.0
-offset_right = 1488.0
-offset_bottom = 863.0
+offset_left = 224.0
+offset_top = 306.0
+offset_right = 1690.0
+offset_bottom = 992.0
 
 [node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=919807020]
 layout_mode = 2
 
-[node name="CharacterSlot1" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=1975004937]
+[node name="MarginContainer1" type="MarginContainer" parent="CenterContainer/HBoxContainer" unique_id=66347446]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="CharacterSlot1" type="VBoxContainer" parent="CenterContainer/HBoxContainer/MarginContainer1" unique_id=1975004937]
 layout_mode = 2
 
-[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=1265035454]
+[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1" unique_id=1265035454]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
 text = "Barbare"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=1409791723]
+[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1" unique_id=1409791723]
+custom_minimum_size = Vector2(50, 0)
 layout_mode = 2
+size_flags_horizontal = 4
 texture = ExtResource("2_mj5lg")
 
-[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=859023581]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1" unique_id=1092856312]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
+layout_mode = 2
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer" unique_id=859023581]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 4
 columns = 4
 
-[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=838946726]
+[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=838946726]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_13sgg")
 text = "FOR"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=520687661]
+[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=520687661]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=1214358516]
+[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=1214358516]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_i42df")
 text = "DEX"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=364680341]
+[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=364680341]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=596361683]
+[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=596361683]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_g3eks")
 text = "CON"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=1139357129]
+[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=1139357129]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=979357982]
+[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=979357982]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_v86rl")
 text = "INT"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=292192600]
+[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=292192600]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=178857039]
+[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=178857039]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_70i5f")
 text = "SAG"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=881459835]
+[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=881459835]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=1968705939]
+[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=1968705939]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_mj5lg")
 text = "CHA"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/GridContainer" unique_id=1637442352]
+[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/MarginContainer/GridContainer" unique_id=1637442352]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=954887533]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1" unique_id=954887533]
 layout_mode = 2
 alignment = 1
 
-[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot1/HBoxContainer" unique_id=947924737]
-custom_maximum_size = Vector2(55, 55)
+[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/HBoxContainer" unique_id=947924737]
+custom_minimum_size = Vector2(145, 145)
+custom_maximum_size = Vector2(145, 145)
 layout_mode = 2
 texture = ExtResource("3_ufwb2")
 
-[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot1/HBoxContainer" unique_id=1021820835]
+[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/HBoxContainer" unique_id=1021820835]
 custom_minimum_size = Vector2(85, 55)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -202,117 +248,176 @@ Solaris"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot1" unique_id=646050042]
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1" unique_id=646050042]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_i42df")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7jp70")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6cdou")
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer2" type="MarginContainer" parent="CenterContainer/HBoxContainer" unique_id=1649301749]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="CharacterSlot2" type="VBoxContainer" parent="CenterContainer/HBoxContainer/MarginContainer2" unique_id=594784790]
 layout_mode = 2
 
-[node name="CharacterSlot2" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=594784790]
-layout_mode = 2
-
-[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=1677319554]
+[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2" unique_id=1677319554]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
 text = "Prêtre"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=1475291652]
+[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2" unique_id=1475291652]
 layout_mode = 2
 texture = ExtResource("4_6cdou")
 
-[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=1836723418]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2" unique_id=2072286475]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
+layout_mode = 2
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer" unique_id=604577928]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 4
 columns = 4
 
-[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=2123181694]
+[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=1289963971]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_i6lef")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_13sgg")
 text = "FOR"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=1786226785]
+[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=541906836]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=456801593]
+[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=1653901291]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_7jp70")
+theme_override_styles/normal = SubResource("StyleBoxFlat_i42df")
 text = "DEX"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=1002098979]
+[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=890173129]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=716971295]
+[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=464909688]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_g3eks")
 text = "CON"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=823138951]
+[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=1663942615]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=689588331]
+[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=535948442]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_v86rl")
 text = "INT"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=1715751919]
+[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=2046920126]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=325943134]
+[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=1253644727]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_70i5f")
 text = "SAG"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=1748889403]
+[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=1197720216]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=1525229826]
+[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=371850858]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_mj5lg")
 text = "CHA"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/GridContainer" unique_id=124665832]
+[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/MarginContainer/GridContainer" unique_id=1749115347]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=304062053]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2" unique_id=304062053]
 layout_mode = 2
 alignment = 1
 
-[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot2/HBoxContainer" unique_id=448697082]
-custom_maximum_size = Vector2(55, 55)
+[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/HBoxContainer" unique_id=448697082]
+custom_minimum_size = Vector2(145, 145)
+custom_maximum_size = Vector2(145, 145)
 layout_mode = 2
 texture = ExtResource("5_i42df")
 
-[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot2/HBoxContainer" unique_id=786300189]
+[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2/HBoxContainer" unique_id=786300189]
 custom_minimum_size = Vector2(85, 55)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -321,117 +426,176 @@ Phaen"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot2" unique_id=2137795100]
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/MarginContainer2/CharacterSlot2" unique_id=2137795100]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_i42df")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7jp70")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6cdou")
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer3" type="MarginContainer" parent="CenterContainer/HBoxContainer" unique_id=2062199554]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="CharacterSlot3" type="VBoxContainer" parent="CenterContainer/HBoxContainer/MarginContainer3" unique_id=1131532741]
 layout_mode = 2
 
-[node name="CharacterSlot3" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=1131532741]
-layout_mode = 2
-
-[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=2081396237]
+[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3" unique_id=2081396237]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
 text = "Magicien"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=1778159826]
+[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3" unique_id=1778159826]
 layout_mode = 2
 texture = ExtResource("6_7jp70")
 
-[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=1507415180]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3" unique_id=1497500690]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
+layout_mode = 2
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer" unique_id=108760763]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 4
 columns = 4
 
-[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1322104508]
+[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=769350051]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_81l6r")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_13sgg")
 text = "FOR"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1879664286]
+[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=2141961474]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=128266727]
+[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=268805921]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_mxgkd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_i42df")
 text = "DEX"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1259347656]
+[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=758018118]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1859322203]
+[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=1635190712]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_g3eks")
 text = "CON"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1209687326]
+[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=527835474]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1468248569]
+[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=1638422040]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_v86rl")
 text = "INT"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1794534590]
+[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=909622976]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=2058004208]
+[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=756356130]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_70i5f")
 text = "SAG"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1586348513]
+[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=908291223]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=1025826230]
+[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=690077404]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_mj5lg")
 text = "CHA"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/GridContainer" unique_id=635462211]
+[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/MarginContainer/GridContainer" unique_id=597509205]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=2124187233]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3" unique_id=2124187233]
 layout_mode = 2
 alignment = 1
 
-[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot3/HBoxContainer" unique_id=1190337188]
-custom_maximum_size = Vector2(55, 55)
+[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/HBoxContainer" unique_id=1190337188]
+custom_minimum_size = Vector2(145, 145)
+custom_maximum_size = Vector2(145, 145)
 layout_mode = 2
 texture = ExtResource("7_mxgkd")
 
-[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot3/HBoxContainer" unique_id=942741765]
+[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3/HBoxContainer" unique_id=942741765]
 custom_minimum_size = Vector2(85, 55)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -440,117 +604,176 @@ Mareva"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot3" unique_id=1444978647]
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/MarginContainer3/CharacterSlot3" unique_id=1444978647]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_i42df")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7jp70")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6cdou")
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer4" type="MarginContainer" parent="CenterContainer/HBoxContainer" unique_id=1176237945]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="CharacterSlot4" type="VBoxContainer" parent="CenterContainer/HBoxContainer/MarginContainer4" unique_id=1995935224]
 layout_mode = 2
 
-[node name="CharacterSlot4" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=1995935224]
-layout_mode = 2
-
-[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=1621060699]
+[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4" unique_id=1621060699]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
 text = "Archer"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=476623262]
+[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4" unique_id=476623262]
 layout_mode = 2
 texture = ExtResource("8_g6gyw")
 
-[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=1984668522]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4" unique_id=2055450307]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
+layout_mode = 2
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer" unique_id=2030293483]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 4
 columns = 4
 
-[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=527999143]
+[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=1628938746]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_ufwb2")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_13sgg")
 text = "FOR"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1032550248]
+[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=152715468]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1180327032]
+[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=2130477934]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_g6gyw")
+theme_override_styles/normal = SubResource("StyleBoxFlat_i42df")
 text = "DEX"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1566961189]
+[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=2003689938]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=457008253]
+[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=1226569160]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_g3eks")
 text = "CON"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1196659736]
+[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=623507357]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=684657865]
+[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=935190501]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_v86rl")
 text = "INT"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1278338170]
+[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=999039351]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=566168868]
+[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=1040076554]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_70i5f")
 text = "SAG"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=1759308910]
+[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=1491036538]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=76135454]
+[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=1105371192]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_mj5lg")
 text = "CHA"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/GridContainer" unique_id=421869071]
+[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/MarginContainer/GridContainer" unique_id=802556316]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=2014277720]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4" unique_id=2014277720]
 layout_mode = 2
 alignment = 1
 
-[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot4/HBoxContainer" unique_id=600317565]
-custom_maximum_size = Vector2(55, 55)
+[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/HBoxContainer" unique_id=600317565]
+custom_minimum_size = Vector2(145, 145)
+custom_maximum_size = Vector2(145, 145)
 layout_mode = 2
 texture = ExtResource("9_3dmrc")
 
-[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot4/HBoxContainer" unique_id=1525315324]
+[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4/HBoxContainer" unique_id=1525315324]
 custom_minimum_size = Vector2(85, 55)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -559,117 +782,176 @@ Oswald"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot4" unique_id=529295803]
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/MarginContainer4/CharacterSlot4" unique_id=529295803]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_i42df")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7jp70")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6cdou")
+icon_alignment = 1
+expand_icon = true
+
+[node name="MarginContainer5" type="MarginContainer" parent="CenterContainer/HBoxContainer" unique_id=1209507650]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
+
+[node name="CharacterSlot5" type="VBoxContainer" parent="CenterContainer/HBoxContainer/MarginContainer5" unique_id=2122234974]
 layout_mode = 2
 
-[node name="CharacterSlot5" type="VBoxContainer" parent="CenterContainer/HBoxContainer" unique_id=2122234974]
-layout_mode = 2
-
-[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=764812758]
+[node name="Classe" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5" unique_id=764812758]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
 text = "Chevalier"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=1686237212]
+[node name="Portrait" type="TextureRect" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5" unique_id=1686237212]
 layout_mode = 2
 texture = ExtResource("10_81l6r")
 
-[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=1286071101]
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5" unique_id=904938466]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
+layout_mode = 2
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="GridContainer" type="GridContainer" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer" unique_id=433377193]
+custom_minimum_size = Vector2(250, 0)
+custom_maximum_size = Vector2(250, -1)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 4
 columns = 4
 
-[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=342613438]
+[node name="LFOR" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=1072982000]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_6cdou")
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_13sgg")
 text = "FOR"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=159280919]
+[node name="FOR" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=1410087040]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=846261259]
+[node name="LDEX" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=1577819183]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
-theme_override_styles/normal = SubResource("StyleBoxFlat_3dmrc")
+theme_override_styles/normal = SubResource("StyleBoxFlat_i42df")
 text = "DEX"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=1481357421]
+[node name="DEX" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=778170003]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=315865683]
+[node name="LCON" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=397991181]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_g3eks")
 text = "CON"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=1695657011]
+[node name="CON" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=84607053]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=1978186468]
+[node name="LINT" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=1790534604]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_v86rl")
 text = "INT"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=80560920]
+[node name="INT" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=194947315]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=213095801]
+[node name="LSAG" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=1562381512]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_70i5f")
 text = "SAG"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=1913217517]
+[node name="SAG" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=103713598]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=120818188]
+[node name="LCHA" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=7615677]
 layout_mode = 2
+size_flags_horizontal = 3
 theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_mj5lg")
 text = "CHA"
+horizontal_alignment = 1
 justification_flags = 171
 
-[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/GridContainer" unique_id=2027746611]
+[node name="CHA" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/MarginContainer/GridContainer" unique_id=1694159104]
+custom_minimum_size = Vector2(30, 0)
+custom_maximum_size = Vector2(30, -1)
 layout_mode = 2
-theme_override_colors/font_color = Color(0.015686275, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 horizontal_alignment = 2
 justification_flags = 171
 
-[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=2075236761]
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5" unique_id=2075236761]
 layout_mode = 2
 alignment = 1
 
-[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/CharacterSlot5/HBoxContainer" unique_id=948354785]
-custom_maximum_size = Vector2(55, 55)
+[node name="PortraitAlly" type="TextureRect" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/HBoxContainer" unique_id=948354785]
+custom_minimum_size = Vector2(145, 145)
+custom_maximum_size = Vector2(145, 145)
 layout_mode = 2
 texture = ExtResource("11_rsfmq")
 
-[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/CharacterSlot5/HBoxContainer" unique_id=460865279]
+[node name="ClassAlly" type="Label" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5/HBoxContainer" unique_id=460865279]
 custom_maximum_size = Vector2(85, 55)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
@@ -678,5 +960,17 @@ Eusebus"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/CharacterSlot5" unique_id=333173653]
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer/MarginContainer5/CharacterSlot5" unique_id=333173653]
+custom_minimum_size = Vector2(0, 50)
+custom_maximum_size = Vector2(-1, 50)
 layout_mode = 2
+theme_override_colors/font_color = Color(0.875, 0.875, 0.875, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_i42df")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7jp70")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6cdou")
+icon_alignment = 1
+expand_icon = true
+
+[connection signal="theme_changed" from="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/Button" to="." method="_on_button_theme_changed"]
