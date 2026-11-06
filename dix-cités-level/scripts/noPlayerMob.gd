@@ -86,6 +86,7 @@ func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	global_position = Vector2(1400, pos)
 	speed *= type.get_stats()[type.features.DEX]/10.0
+	speed += 20 * GameManager.current_level
 	target=GameManager.player
 		
 	# ajout de l'objet sprite2D

@@ -4,9 +4,6 @@ extends Node2D
 @onready var game_node = get_tree().get_first_node_in_group("Game")
 @onready var infos_ally = %MarginContainer2
 
-var current_score: int = 0
-var current_level: int = 1
-
 const WIDTHMAX: int = 1920
 const HEIGHTMAX: int = 1080
 
@@ -20,6 +17,7 @@ var blue: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 var yellow: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 var white: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 
+var is_reloading: bool = false
 var current_states
 var states_enabled
 var states: Array = ["Normal", "Gelé", "Brûlé", "Electrocuté", "Mort"]
@@ -64,10 +62,10 @@ func managed_panel() -> void:
 	add_Infos(GameManager.selected_character.get_ally(), %AllyHBoxContainer/MarginContainer/Portrait, %AllyHBoxContainer/VBoxContainer2/Name, %AllyHBoxContainer/VBoxContainer2/Health, %AllyHBoxContainer/VBoxContainer2/Mana)
 	
 	var level: Label = %Niveau
-	level.text = "Level " + str(current_level)
+	level.text = "Level " + str(GameManager.current_level)
 	
 	var score: Label = %Score
-	score.text = str(current_score)
+	score.text = str(GameManager.current_score)
 	
 	var mobs: VBoxContainer = %VBoxContainer4
 	
@@ -100,12 +98,7 @@ func managed_panel() -> void:
 		hboxM.custom_minimum_size = Vector2(WIDTHMAX/3.0, 70)
 		hboxM.alignment = BoxContainer.ALIGNMENT_END
 		hboxM.add_child(portrait)
-		
-		#var spacer = Control.new()
-		#spacer.name = "Espace"
-		#hboxM.add_theme_constant_override("separation", 5)
-		#hboxM.add_child(spacer)
-		
+			
 		var vbox = VBoxContainer.new()
 		vbox.alignment = BoxContainer.ALIGNMENT_BEGIN
 		vbox.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -153,9 +146,11 @@ func managed_panel() -> void:
 		container.add_child(vboxG)
 		mobs.add_child(container)
 		
-func generated_mobs() -> void:
+func generated_mobs() -> void:	
+	GameManager.generated_mobs.clear()
+	GameManager.all_monsters.clear()
 	GameManager.i = 1
-	for i in range(2):
+	for i in range(1):
 		# Instanciation de la scène
 		var new_mob = Mob.new()
 		new_mob.name = "NoPlayer" + str(GameManager.i)	
@@ -233,10 +228,15 @@ func create_color() -> void:
 	yellow.resize(width, height)
 	black.resize(width, height)
 	white.resize(width, height)
+
+func launch_new_level() -> void:
+	GameManager.current_level += 1
 	
-func _ready():
-	# On crée une image de 1x1 pixel remplie de blanc
-	create_color()
+	GameManager.selected_character.set_health(GameManager.selected_character.get_health() + 10 * GameManager.current_level)
+	GameManager.selected_character.HEALTH_MAX += 10 * GameManager.current_level
+	
+	GameManager.selected_character.set_mana(GameManager.selected_character.get_mana() + 10 * GameManager.current_level)
+	GameManager.selected_character.MANA_MAX += 10 * GameManager.current_level
 	
 	# Générer les mobs
 	generated_mobs()
@@ -247,8 +247,15 @@ func _ready():
 	# Gestion du panneau des métadonnés
 	managed_panel()
 	
-	GameManager.end_game = false
 	#print_tree_pretty()
+	
+func _ready():
+	# On crée une image de 1x1 pixel remplie de blanc
+	create_color()
+	
+	launch_new_level() 
+	
+	GameManager.end_game = false
 	
 func _process(_delta):
 	# Mise à jour des barres du héros
@@ -299,5 +306,9 @@ func _process(_delta):
 		get_tree().change_scene_to_file("res://scenes/menu.tscn")
 		
 	# Relancer une partie
-	if GameManager.all_mobs_dead():
-		GameManager.end_game = true
+	if GameManager.all_mobs_dead() and GameManager.generated_mobs.size() > 0 and not is_reloading:
+			GameManager.end_game = true
+			is_reloading = true
+			Engine.get_main_loop().reload_current_scene()
+	else:
+		GameManager.end_game = false

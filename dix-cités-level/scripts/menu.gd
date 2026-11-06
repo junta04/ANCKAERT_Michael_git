@@ -36,7 +36,7 @@ func setup_character_buttons() -> void:
 		var button = get_node_or_null(slot_path)
 		
 		if button:
-			button.text = "Choisir " + characters[i].character_name
+			button.text = "Choisir"
 			# On connecte le clic du bouton en passant l'index ou la donnée du personnage
 			button.pressed.connect(_on_button_pressed.bind(char_data))
 

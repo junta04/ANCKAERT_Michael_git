@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://mt0vf6y2weau"]
 
 [ext_resource type="Script" uid="uid://dbm30f6yasqj4" path="res://scripts/game.gd" id="1_yqjtg"]
+[ext_resource type="Texture2D" uid="uid://b3xl7p1g0lpdm" path="res://assets/images/background_game.png" id="2_dinhu"]
 [ext_resource type="Script" uid="uid://iljsnp2oa11i" path="res://scripts/player.gd" id="2_kvpfn"]
 [ext_resource type="Texture2D" uid="uid://bphb6ktxykk6y" path="res://assets/images/characters/Rodrigue_FG_1.png" id="3_kvpfn"]
 [ext_resource type="Texture2D" uid="uid://c2hmvnx6ua3bm" path="res://assets/images/characters/Rodrigue_FD_1.png" id="4_dinhu"]
@@ -113,11 +114,11 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="ColorRect" type="ColorRect" parent="Control/MarginContainer" unique_id=721099837]
+[node name="ColorRect" type="TextureRect" parent="Control/MarginContainer" unique_id=1405281912]
 custom_minimum_size = Vector2(1920, 1080)
 custom_maximum_size = Vector2(1920, 1080)
 layout_mode = 2
-color = Color(0.24009937, 0.42898208, 0.2715801, 1)
+texture = ExtResource("2_dinhu")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer" unique_id=430697237]
 z_index = 100
@@ -329,16 +330,18 @@ layout_mode = 2
 [node name="Niveau" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer3/MarginContainer3/VBoxContainer" unique_id=634352515]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 
 [node name="Score" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer3/MarginContainer3/VBoxContainer" unique_id=1685337035]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 
 [node name="VBoxContainer4" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=965143895]
 unique_name_in_owner = true
-z_index = 100
+z_index = 1000
 custom_minimum_size = Vector2(640, 1080)
 custom_maximum_size = Vector2(640, 1080)
 layout_mode = 2

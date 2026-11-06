@@ -144,35 +144,36 @@ func _ready():
 	GameManager.all_allies.append(character)
 	GameManager.player = self
 	GameManager.generated_no_mobs.append(self)
+	self.tree_exited.connect(func(): GameManager.generated_no_mobs.erase(self))
 	type = GameManager.selected_character
 		
 func _physics_process(delta):
-	velocity = Vector2.ZERO
-	GameManager.player = self
-	
-	z_index=int(global_position.y)
-	
-	if GameManager.selected_character.is_alive():
-		# On calcule d'abord la direction avec les touches du clavier
-		velocity = await adapt_action(velocity)
+	if not GameManager.end_game:
+		velocity = Vector2.ZERO
+		GameManager.player = self
+		
+		z_index=int(global_position.y)
+		
+		if GameManager.selected_character.is_alive():
+			# On calcule d'abord la direction avec les touches du clavier
+			velocity = await adapt_action(velocity)
+				
+			# On réoriente
+			velocity = move(velocity)
 			
-		# On réoriente
-		velocity = move(velocity)
+			# On déplace le joueur
+			manage_speed(velocity, delta)
+			
+			target = search_near_target()
+			
+			distance = global_position.distance_to(target.global_position) 
+			stop_distance = 150.0 + 0.0 if type.is_cac() else 70.0 * type.get_stats()[type.features.DEX] # Seuil en pixels pour s'arrêter près du joueur
 		
-		# On déplace le joueur
-		manage_speed(velocity, delta)
-		
-		target = search_near_target()
-		
-		distance = global_position.distance_to(target.global_position) 
-		stop_distance = 150.0 + 0.0 if type.is_cac() else 70.0 * type.get_stats()[type.features.DEX] # Seuil en pixels pour s'arrêter près du joueur
-	
-		choice_animation(anim_sprite, self.current_action, target)
-	else:
-		timer_mana.stop()
-		timer_animation.stop()
-		get_tree().quit(0)
-		
+			choice_animation(anim_sprite, self.current_action, target)
+		else:
+			timer_mana.stop()
+			timer_animation.stop()
+			get_tree().quit(0)
 
 	# Ici on garde une marge en pixels 
 	position.x = clamp(position.x, 50.0, screen_size.x - 50.0)

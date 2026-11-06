@@ -17,6 +17,9 @@ var character_classes = {"Barbarian": Barbarian, "Clerc": Clerc, "Wizard":Wizard
 var end_game: bool
 var i: int
 
+var current_score: int = 0
+var current_level: int = 0
+
 				
 func alert(message: String) -> void:
 	var dialogue = AcceptDialog.new()

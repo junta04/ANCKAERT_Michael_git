@@ -84,6 +84,7 @@ func _ready() ->void:
 	GameManager.all_allies.append(type)
 	GameManager.friend = self
 	GameManager.generated_no_mobs.append(self)
+	self.tree_exited.connect(func(): GameManager.generated_no_mobs.erase(self))
 	source = self
 	
 func _physics_process(delta: float) -> void:
