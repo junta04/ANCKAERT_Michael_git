@@ -13,6 +13,7 @@ config_version=5
 config/name="ANCKAERT_Michaël_project"
 run/main_scene="uid://c750ouw3g2mcx"
 config/features=PackedStringArray("4.7", "Forward Plus")
+boot_splash/bg_color=Color(0, 0, 0, 1)
 config/icon="res://icon.svg"
 
 [autoload]
@@ -77,4 +78,5 @@ trigger_power={
 
 textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0.00093636644, 0.00093636644, 0.00093636644, 1)
 2d/snap/snap_2d_transforms_to_pixel=true

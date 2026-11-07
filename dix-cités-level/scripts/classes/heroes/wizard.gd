@@ -23,6 +23,7 @@ func reborn() -> void:
 	super.reborn()
 	set_health(HEALTH_MAX)
 	set_mana(int(MANA_MAX/2.0*get_stats()[features.INT]/20.0))
+	set_mana(MANA_MAX)
 	set_damage(randi_range(2, get_stats()[features.INT]))
 	set_cac(false)
 	set_ally(Bard.new("Mareva"))

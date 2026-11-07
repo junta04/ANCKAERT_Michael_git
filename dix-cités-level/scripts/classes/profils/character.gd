@@ -36,7 +36,7 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	set_portrait(p_portrait)
 	set_description(p_description)
 	set_stats(p_stats)
-	HEALTH_MAX= int(7.5 * get_stats()[features.CON] + 2.5 * get_stats()[features.CHA])
+	HEALTH_MAX = int(7.5 * get_stats()[features.CON] + 2.5 * get_stats()[features.CHA])
 	set_health(HEALTH_MAX)
 	MANA_MAX = 20 * get_stats()[features.INT]
 	set_mana(0)

@@ -40,6 +40,7 @@ func _ready() ->void:
 	global_position = Vector2(50, pos)
 	target=GameManager.player.target
 	speed *= type.get_stats()[type.features.DEX]/10.0
+	speed += 10 * GameManager.current_level
 	
 	# On initialise l'allié
 	match GameManager.selected_character.get_ally():

@@ -146,30 +146,35 @@ func managed_panel() -> void:
 		container.add_child(vboxG)
 		mobs.add_child(container)
 		
+		var background = %ColorRect
+		background.texture = load("res://assets/images/background/background_game" + str(randi_range(1, 4)) + ".png")
+		
 func generated_mobs() -> void:	
 	GameManager.generated_mobs.clear()
 	GameManager.all_monsters.clear()
 	GameManager.i = 1
-	for i in range(1):
+	var nb_mob = GameManager.current_level % 8 + 1
+	for i in range(nb_mob):
 		# Instanciation de la scène
 		var new_mob = Mob.new()
 		new_mob.name = "NoPlayer" + str(GameManager.i)	
 		# Ajout au tableau
 		GameManager.generated_mobs.append(new_mob)
 		var nb_random = randi_range(0, 3)
-		var mob_random = GameManager.type_name[3]
+		var mob_random = GameManager.type_name[nb_random]
 		GameManager.type_monster=GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(GameManager.i), load("res://assets/images/characters/" + mob_random + ".png"), mob_random)
+		GameManager.type_monster.set_damage(GameManager.type_monster.get_damage() * GameManager.current_level * 2)
 		GameManager.all_monsters.append(GameManager.type_monster)
 		new_mob.type = GameManager.type_monster
 		add_child(new_mob)
 		GameManager.i += 1
 	GameManager.player.target = GameManager.generated_mobs[0]
 
-		
 func generated_friend() -> void:
 	GameManager.friend = Friend.new()
 	GameManager.friend.name = "NoPlayer" + str(GameManager.i)
 	GameManager.friend.type = GameManager.selected_character.get_ally()
+	GameManager.friend.type.set_damage(GameManager.friend.type.get_damage() * GameManager.current_level)
 	add_child(GameManager.friend)
 		
 func update_bar(p_bar: TextureProgressBar, p_value: int, p_valueMAX: int, p_limite: bool) -> void:
@@ -232,11 +237,13 @@ func create_color() -> void:
 func launch_new_level() -> void:
 	GameManager.current_level += 1
 	
-	GameManager.selected_character.set_health(GameManager.selected_character.get_health() + 10 * GameManager.current_level)
-	GameManager.selected_character.HEALTH_MAX += 10 * GameManager.current_level
+	GameManager.player.type.set_health(GameManager.selected_character.get_health() + 10 * GameManager.current_level)
+	GameManager.player.type.HEALTH_MAX += 10 * GameManager.current_level
+		
+	GameManager.player.type.set_mana(GameManager.selected_character.get_mana() + 10 * GameManager.current_level)
+	GameManager.player.type.MANA_MAX += 10 * GameManager.current_level
 	
-	GameManager.selected_character.set_mana(GameManager.selected_character.get_mana() + 10 * GameManager.current_level)
-	GameManager.selected_character.MANA_MAX += 10 * GameManager.current_level
+	GameManager.player.type.set_damage(GameManager.player.type.get_damage() * GameManager.current_level)
 	
 	# Générer les mobs
 	generated_mobs()
@@ -248,7 +255,20 @@ func launch_new_level() -> void:
 	managed_panel()
 	
 	#print_tree_pretty()
+
+func calculate_xp():
+	# XP pour les monstres tués
+	for monster in GameManager.all_monsters:
+		GameManager.current_score += monster.get_xp() * GameManager.current_level
+		
+	# XP pour l'état de l'allié
+	GameManager.current_score += int(100 * GameManager.current_level * GameManager.friend.type.get_health()/GameManager.friend.type.HEALTH_MAX)
+	GameManager.current_score += int(100 * GameManager.current_level * GameManager.friend.type.get_mana()/GameManager.friend.type.MANA_MAX)
 	
+	# XP pour l'état du joueur
+	GameManager.current_score += int(150 * GameManager.current_level * GameManager.player.type.get_health()/GameManager.player.type.HEALTH_MAX)
+	GameManager.current_score += int(150 * GameManager.current_level * GameManager.player.type.get_mana()/GameManager.player.type.MANA_MAX)
+
 func _ready():
 	# On crée une image de 1x1 pixel remplie de blanc
 	create_color()
@@ -307,8 +327,10 @@ func _process(_delta):
 		
 	# Relancer une partie
 	if GameManager.all_mobs_dead() and GameManager.generated_mobs.size() > 0 and not is_reloading:
+			await get_tree().create_timer(1.0).timeout
 			GameManager.end_game = true
 			is_reloading = true
+			calculate_xp()
 			Engine.get_main_loop().reload_current_scene()
 	else:
 		GameManager.end_game = false

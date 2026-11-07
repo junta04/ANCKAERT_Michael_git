@@ -18,7 +18,7 @@ var end_game: bool
 var i: int
 
 var current_score: int = 0
-var current_level: int = 0
+var current_level: int = -1
 
 				
 func alert(message: String) -> void:

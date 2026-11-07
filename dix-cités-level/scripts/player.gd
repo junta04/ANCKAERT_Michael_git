@@ -120,6 +120,7 @@ func _ready():
 	global_position = Vector2(50.0,350.0)
 	
 	speed *= character.get_stats()[character.features.DEX]/10.0
+	speed += 10 * GameManager.current_level
 	
 	anim_sprite = $PlayerAnimated
 	anim_sprite.name = character.character_name + " Animated"
