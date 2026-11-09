@@ -13,6 +13,17 @@ var who_killed_me: Competitor
 var target_class = Character 
 var count: int
 var timer_counter:float
+var gifts: Array[Potion]
+
+
+func create_objects() -> void:
+	var potion 
+	
+	for i in self.type.get_nb_gifts():
+		potion = Potion.new(global_position)
+		potion.name = "Gift " + str(i+1)
+		gifts.append(potion)
+		get_parent().add_child(potion)
 
 func check_electrocuted(p_state: bool, p_delta) -> void:
 	if p_state:
@@ -86,7 +97,10 @@ func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	global_position = Vector2(1400, pos)
 	speed *= type.get_stats()[type.features.DEX]/10.0
-	speed += 20 * GameManager.current_level
+	if GameManager.current_level % 8 == 0:
+		speed += 150 * GameManager.current_level
+	else:
+		speed += 10 * GameManager.current_level
 	target=GameManager.player
 		
 	# ajout de l'objet sprite2D
@@ -96,7 +110,7 @@ func _ready() -> void:
 	preload_animation(type, anim_sprite)
 	
 	# Ajout d'une boite de collision
-	create_collision(self, type.get_character_name() + " Collision")
+	GameManager.create_collision(self, type.get_character_name() + " Collision")
 	
 	# On ajoute le timer pour l'action fight
 	timer_fight = create_timer(self, type.get_character_name() + " timer_fight")
@@ -174,6 +188,7 @@ func _physics_process(delta: float) -> void:
 			last_position = target.global_position
 			if not is_already_dead:
 				find_child(type.character_name+" Collision", true, false).position.y += 75
+				create_objects()
 				is_already_dead=true
 		else:
 			if normal or burned or electrocuted:

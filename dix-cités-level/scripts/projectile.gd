@@ -47,7 +47,7 @@ func _ready() -> void:
 	preload_animation(character,anim_sprite, true)
 	
 	# Ajout d'une boite de collision
-	create_collision(self, self.name  + " Collision")
+	GameManager.create_collision(self, self.name  + " Collision")
 	
 	z_index=50
 	
@@ -76,6 +76,7 @@ func _physics_process(delta: float) -> void:
 			choice_animation(anim_sprite, self.current_action, target)
 		else:
 			# 3. Arrivé à destination : on coupe la vélocité
+			get_parent().remove_child(self)
 			queue_free()
 	else:
 		print(source.type.character_name)

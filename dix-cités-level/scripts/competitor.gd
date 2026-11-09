@@ -151,21 +151,6 @@ func choice_animation(p_anim_sprite: AnimatedSprite2D, p_current_action, p_targe
 	p_anim_sprite.play()
 
 
-func create_collision(p_node: Node,  p_name: String) -> void:
-	# Créer le nœud CollisionShape2D
-	var collision_node = CollisionShape2D.new()
-	collision_node.name =  p_name
-		
-	# Créer la ressource de forme (ex: un rectangle)
-	var collision_shape = CapsuleShape2D.new()
-	collision_shape.radius = 60.0 
-	collision_shape.height = 150.0 
-		
-	# Assigner la forme au nœud de collision
-	collision_node.shape = collision_shape
-	
-	p_node.add_child(collision_node)
-
 func _on_timer_animation_timeout(p_anim_sprite) -> void:
 	p_anim_sprite.play()
 		

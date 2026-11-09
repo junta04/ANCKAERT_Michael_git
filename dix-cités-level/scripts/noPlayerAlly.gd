@@ -62,7 +62,7 @@ func _ready() ->void:
 	preload_animation(type, anim_sprite)
 	
 	# Ajout d'une boite de collision
-	create_collision(self, type.get_character_name() + " Collision")
+	GameManager.create_collision(self, type.get_character_name() + " Collision")
 	
 	# On ajoute le timer pour l'action fight
 	timer_fight = create_timer(self, type.get_character_name() + " timer_fight")

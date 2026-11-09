@@ -62,7 +62,7 @@ func managed_panel() -> void:
 	add_Infos(GameManager.selected_character.get_ally(), %AllyHBoxContainer/MarginContainer/Portrait, %AllyHBoxContainer/VBoxContainer2/Name, %AllyHBoxContainer/VBoxContainer2/Health, %AllyHBoxContainer/VBoxContainer2/Mana)
 	
 	var level: Label = %Niveau
-	level.text = "Level " + str(GameManager.current_level)
+	level.text = "Level " + str(GameManager.current_level + 1)
 	
 	var score: Label = %Score
 	score.text = str(GameManager.current_score)
@@ -162,8 +162,11 @@ func generated_mobs() -> void:
 		GameManager.generated_mobs.append(new_mob)
 		var nb_random = randi_range(0, 3)
 		var mob_random = GameManager.type_name[nb_random]
-		GameManager.type_monster=GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(GameManager.i), load("res://assets/images/characters/" + mob_random + ".png"), mob_random)
+		GameManager.type_monster = GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(GameManager.i), load("res://assets/images/characters/" + mob_random + ".png"), mob_random)
 		GameManager.type_monster.set_damage(GameManager.type_monster.get_damage() * GameManager.current_level * 2)
+		GameManager.type_monster.HEALTH_MAX += 15 * GameManager.current_level
+		GameManager.type_monster.set_health(GameManager.type_monster.HEALTH_MAX)
+		GameManager.type_monster.MANA_MAX += 15 * GameManager.current_level
 		GameManager.all_monsters.append(GameManager.type_monster)
 		new_mob.type = GameManager.type_monster
 		add_child(new_mob)
@@ -175,6 +178,8 @@ func generated_friend() -> void:
 	GameManager.friend.name = "NoPlayer" + str(GameManager.i)
 	GameManager.friend.type = GameManager.selected_character.get_ally()
 	GameManager.friend.type.set_damage(GameManager.friend.type.get_damage() * GameManager.current_level)
+	GameManager.friend.type.HEALTH_MAX += 10 * GameManager.current_level
+	GameManager.friend.type.MANA_MAX += 10 * GameManager.current_level
 	add_child(GameManager.friend)
 		
 func update_bar(p_bar: TextureProgressBar, p_value: int, p_valueMAX: int, p_limite: bool) -> void:
@@ -331,6 +336,6 @@ func _process(_delta):
 			GameManager.end_game = true
 			is_reloading = true
 			calculate_xp()
-			Engine.get_main_loop().reload_current_scene()
+			#Engine.get_main_loop().reload_current_scene()
 	else:
 		GameManager.end_game = false

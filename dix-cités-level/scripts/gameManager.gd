@@ -36,6 +36,22 @@ func all_mobs_dead() -> bool:
 			all_die = false
 	return all_die
 
+
+func create_collision(p_node: Node,  p_name: String) -> void:
+	# Créer le nœud CollisionShape2D
+	var collision_node = CollisionShape2D.new()
+	collision_node.name =  p_name
+		
+	# Créer la ressource de forme (ex: un rectangle)
+	var collision_shape = CapsuleShape2D.new()
+	collision_shape.radius = 60.0 
+	collision_shape.height = 150.0 
+		
+	# Assigner la forme au nœud de collision
+	collision_node.shape = collision_shape
+	
+	p_node.add_child(collision_node)
+
 func _ready() -> void:
 	type_name = GameManager.mob_type.keys() # Récupère les clés du dictionnaire sous forme de tableau
 	selected_character = null

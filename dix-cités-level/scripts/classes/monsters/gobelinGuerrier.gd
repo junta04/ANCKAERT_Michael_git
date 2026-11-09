@@ -8,6 +8,9 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	set_stats(p_stats)
 	set_health(HEALTH_MAX)
 	set_mana(int(MANA_MAX/2.0*get_stats()[features.INT]/20.0))
-	set_damage(randi_range(2, get_stats()[features.FOR]))
+	set_damage(randi_range(5, get_stats()[features.FOR]))
 	set_cac(true)
 	set_xp(70)
+
+func get_nb_gifts() -> int:
+	return 2

@@ -107,6 +107,23 @@ func search_near_target() -> PNJ:
 			near_target=mob
 	return near_target
 
+func _on_area_entered(area: Area2D) -> void:
+	if area is Potion:
+		var value = area.potion.get_value()
+		match area.potion.get_type():
+			Gift.type_enabled.health:
+				self.character.set_health(clamp(self.character.get_health() + value, 0, self.character.HEALTH_MAX))
+				self.get_child(0).modulate = Color.LIME_GREEN
+				await get_tree().create_timer(0.3).timeout
+				self.get_child(0).modulate = Color.WHITE
+			Gift.type_enabled.mana:
+				self.character.set_mana(clamp(self.character.get_mana() + value, 0, self.character.MANA_MAX))
+				self.get_child(0).modulate = Color.CORNFLOWER_BLUE
+				await get_tree().create_timer(0.3).timeout
+				self.get_child(0).modulate = Color.WHITE
+		get_parent().remove_child(area)
+
+
 func _on_timer_mana_timeout() -> void:
 	if not GameManager.all_mobs_dead():
 		GameManager.selected_character.recover_mana()
