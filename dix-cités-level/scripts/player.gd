@@ -2,16 +2,15 @@ class_name Player
 
 extends Competitor
 
-var character: Character
-
 const MonScriptLibre = preload("res://scripts/projectile.gd")
+
 var screen_size
 var anim_sprite: AnimatedSprite2D
 var collision: CollisionShape2D
 var timer_animation: Timer
 var timer_mana: Timer
 var current_action: int
-var type= Character
+var type
 var stop_distance: float
 var distance: float
 
@@ -34,31 +33,32 @@ func adapt_action(p_velocity: Vector2) -> Vector2:
 		
 	# Action Fight
 	if Input.is_action_just_pressed("fight"):
-		if distance <= stop_distance and character.is_alive() and not GameManager.all_mobs_dead():
+		if distance <= stop_distance and type.is_alive() and not GameManager.all_mobs_dead():
 				current_action = actions.fight
 				var targets = analyze_targets()
 				var monsters: Array[Character]
 				for the_target in targets:
 					monsters.append(the_target.type)
-				var is_done = character.fight(monsters, GameManager.all_monsters.find(target.type), GameManager.all_allies)
+				
+				var is_done = type.fight(monsters, GameManager.all_monsters.find(target.type), GameManager.all_allies)
 				if is_done:
-					if not character.is_cac():
+					if not type.is_cac():
 						launch_projectile(self, target, anim_sprite, false)
 					nb_hits = nb_hits + 1
 
 	# Action Pouvoir déclenché
 	if Input.is_action_just_pressed("trigger_power"):
-		if distance <= stop_distance and character.is_alive() and not GameManager.all_mobs_dead():
-				if character.get_mana() >= int(character.MANA_MAX/2.0):
-					var current_mana = character.get_mana()
+		if distance <= stop_distance and type.is_alive() and not GameManager.all_mobs_dead():
+				if type.get_mana() >= int(type.MANA_MAX/2.0):
+					var current_mana = type.get_mana()
 					var targets = analyze_targets()
-					var is_done = character.trigger_power(GameManager.all_monsters, targets.find(target))
+					var is_done = type.trigger_power(GameManager.all_monsters, targets.find(target))
 					if is_done:
-						if current_mana != character.MANA_MAX:
+						if current_mana != type.MANA_MAX:
 							current_action = actions.fight
-							if not character.is_cac():
+							if not type.is_cac():
 								for mob in targets:
-									for i in range(5):
+									for i in range(3):
 										if mob.type.is_alive():
 											launch_projectile(self, mob, anim_sprite, true)
 											await get_tree().create_timer(0.2).timeout
@@ -112,58 +112,56 @@ func _on_area_entered(area: Area2D) -> void:
 		var value = area.potion.get_value()
 		match area.potion.get_type():
 			Gift.type_enabled.health:
-				self.character.set_health(clamp(self.character.get_health() + value, 0, self.character.HEALTH_MAX))
+				self.type.set_health(clamp(self.type.get_health() + value, 0, self.type.HEALTH_MAX))
 				self.get_child(0).modulate = Color.LIME_GREEN
 				await get_tree().create_timer(0.3).timeout
 				self.get_child(0).modulate = Color.WHITE
 			Gift.type_enabled.mana:
-				self.character.set_mana(clamp(self.character.get_mana() + value, 0, self.character.MANA_MAX))
+				self.type.set_mana(clamp(self.type.get_mana() + value, 0, self.type.MANA_MAX))
 				self.get_child(0).modulate = Color.CORNFLOWER_BLUE
 				await get_tree().create_timer(0.3).timeout
 				self.get_child(0).modulate = Color.WHITE
-		get_parent().remove_child(area)
-
+		area.queue_free()
 
 func _on_timer_mana_timeout() -> void:
 	if not GameManager.all_mobs_dead():
 		GameManager.selected_character.recover_mana()
 
 func _init() -> void:
-	character=GameManager.selected_character
+	type=GameManager.selected_character
 	speed= 200.0
 
 func _ready():
 	screen_size = get_viewport_rect().size
 	global_position = Vector2(50.0,350.0)
 	
-	speed *= character.get_stats()[character.features.DEX]/10.0
+	speed *= type.get_stats()[type.features.DEX]/10.0
 	speed += 10 * GameManager.current_level
 	
 	anim_sprite = $PlayerAnimated
-	anim_sprite.name = character.character_name + " Animated"
+	anim_sprite.name = type.character_name + " Animated"
 	collision = $PlayerCollision
-	collision.name = character.character_name + " Collision"
+	collision.name = type.character_name + " Collision"
 	
 	# Chargement des animations
-	preload_animation(character, anim_sprite)
+	preload_animation(type, anim_sprite)
 	
 	# On lance le timer pour l'animation
-	timer_animation = create_timer(self, character.character_name + " timer_animation")
+	timer_animation = create_timer(self, type.character_name + " timer_animation")
 	load_timer(timer_animation,1.0,false,_on_timer_animation_timeout.bind(anim_sprite))
 	
 	# On lance le timer pour la récupération de la mana
-	timer_mana = create_timer(self, character.character_name + " timer_mana")
+	timer_mana = create_timer(self, type.character_name + " timer_mana")
 	load_timer(timer_mana,1.0,false,_on_timer_mana_timeout)
 			
 	nb_projectiles = 1
 	nb_hits = 1
 		
 	current_action = actions.wait
-	GameManager.all_allies.append(character)
+	GameManager.all_allies.append(type)
 	GameManager.player = self
 	GameManager.generated_no_mobs.append(self)
 	self.tree_exited.connect(func(): GameManager.generated_no_mobs.erase(self))
-	type = GameManager.selected_character
 		
 func _physics_process(delta):
 	if not GameManager.end_game:

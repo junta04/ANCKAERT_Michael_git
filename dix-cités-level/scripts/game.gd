@@ -174,10 +174,10 @@ func generated_mobs() -> void:
 		var nb_random = randi_range(0, 3)
 		var mob_random = GameManager.type_name[nb_random]
 		GameManager.type_monster = GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(GameManager.i), load("res://assets/images/characters/" + mob_random + ".png"), mob_random)
-		GameManager.type_monster.set_damage(GameManager.type_monster.get_damage() * (GameManager.current_level+1) * 4)
-		GameManager.type_monster.HEALTH_MAX += 15 * GameManager.current_level
+		GameManager.type_monster.set_damage(GameManager.type_monster.get_damage() * (GameManager.current_level+1))
+		GameManager.type_monster.HEALTH_MAX += 15 * GameManager.current_level + 1
 		GameManager.type_monster.set_health(GameManager.type_monster.HEALTH_MAX)
-		GameManager.type_monster.MANA_MAX += 15 * GameManager.current_level
+		GameManager.type_monster.MANA_MAX += 15 * GameManager.current_level + 1
 		GameManager.all_monsters.append(GameManager.type_monster)
 		new_mob.type = GameManager.type_monster
 		add_child(new_mob)
@@ -253,13 +253,13 @@ func create_color() -> void:
 func launch_new_level() -> void:
 	GameManager.current_level += 1
 	
-	GameManager.player.type.set_health(GameManager.selected_character.get_health() + 10 * GameManager.current_level)
-	GameManager.player.type.HEALTH_MAX += 10 * GameManager.current_level
+	GameManager.player.type.set_health(GameManager.selected_character.get_health() + 10 * GameManager.current_level + 1)
+	GameManager.player.type.HEALTH_MAX += 10 * GameManager.current_level + 1
 		
-	GameManager.player.type.set_mana(GameManager.selected_character.get_mana() + 10 * GameManager.current_level)
-	GameManager.player.type.MANA_MAX += 10 * GameManager.current_level
+	GameManager.player.type.set_mana(GameManager.selected_character.get_mana() + 10 * GameManager.current_level + 1)
+	GameManager.player.type.MANA_MAX += 10 * GameManager.current_level + 1
 	
-	GameManager.player.type.set_damage(GameManager.player.type.get_damage() * GameManager.current_level)
+	GameManager.player.type.set_damage(GameManager.player.type.get_damage() * (GameManager.current_level+1))
 	
 	# Générer les mobs
 	generated_mobs()
@@ -440,6 +440,8 @@ func _process(_delta):
 		GameManager.all_monsters.clear()
 		GameManager.all_allies.clear()
 		GameManager.generated_no_mobs.clear()
+		GameManager.current_level = -1
+		GameManager.current_score = 0
 		get_tree().change_scene_to_file("res://scenes/menu.tscn")
 		
 	# Relancer une partie
@@ -459,3 +461,4 @@ func _process(_delta):
 			file.save_data()
 			show_top_10(get_top_10_scores(parser_text_in_scores(file.load_data())))
 			is_scores_already_saved = true
+			

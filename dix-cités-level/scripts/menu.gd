@@ -1,14 +1,15 @@
 extends Control
 
 # Liste des 5 ressources de personnages
-@export var characters: Array[Character] = []
+var characters: Array[Character] = []
 
 func _on_button_pressed(p_selected_character: Character) -> void:
-	var name: LineEdit = %Name
+	var name_player: LineEdit = %Name
 	GameManager.selected_character = p_selected_character
-	if name.text == "":
-		GameManager.player_name = name.placeholder_text
+	if name_player.text == "":
+		GameManager.player_name = name_player.placeholder_text
 	get_tree().change_scene_to_file("res://scenes/game.tscn")
+	queue_free()
 	
 func _on_line_edit_text_changed(new_text: String) -> void:
 	GameManager.player_name = new_text
@@ -24,7 +25,7 @@ func initialise_characters() -> void:
 	# Créer les profils des différents personnages
 	for i in GameManager.characters_name.size():
 		characters.append(GameManager.character_classes[type_name[i]].new(GameManager.characters_name[i], load("res://assets/images/characters/" + GameManager.characters_name[i] + ".png"), type_name[i]))
-
+		
 	# Affecter les valeurs des stats des personnages
 	for i in characters.size():
 		for j in characters[i].get_stats().size():

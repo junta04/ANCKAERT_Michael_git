@@ -115,19 +115,19 @@ func set_pos(p_pos: Vector2) -> void:
 
 func fight(targets: Array, current_target: int, _allies: Array = []) -> bool:
 	var current_mana = get_mana()
-	if get_mana() >= get_damage() and targets.size() > 0:
+	if current_mana  >= get_damage() and targets.size() > 0:
 		if targets[current_target].is_alive():
-			set_mana(clamp(get_mana()-get_damage(), 0, MANA_MAX))
+			set_mana(clamp(current_mana - get_damage(), 0, MANA_MAX))
 			targets[current_target].set_health(clamp(targets[current_target].get_health()-randi_range(5, get_damage()), 0, targets[current_target].HEALTH_MAX))
 	return true if current_mana  >= get_damage() and targets.size() > 0 else false
 	
 func fight_all(targets: Array, _allies: Array =[]) -> bool:
 	var current_mana = get_mana()
-	if get_mana() >= get_damage() and targets.size() > 0:
+	if current_mana >= get_damage() and targets.size() > 0:
 		for target in targets:
 			if target.is_alive():
-				set_mana(clamp(get_mana()-get_damage(), 0, MANA_MAX))
-				target.set_health(clamp(target.get_health()-randi_range(1, get_damage()), 0, target.HEALTH_MAX))
+				set_mana(clamp(current_mana-get_damage(), 0, MANA_MAX))
+				target.set_health(clamp(target.get_health()-randi_range(3, get_damage()), 0, target.HEALTH_MAX))
 	return true if current_mana  >= get_damage() and targets.size() > 0 else false
 
 func trigger_power(targets: Array, current_target: int, allies: Array =[]) -> bool:
@@ -135,10 +135,10 @@ func trigger_power(targets: Array, current_target: int, allies: Array =[]) -> bo
 	var is_done
 	if is_cac():
 		is_done = fight(targets, current_target, allies)
-		targets[current_target].set_damage(clamp(targets[current_target].get_damage()-(6*targets.size()), 0, get_stats()[features.FOR]))
+		targets[current_target].set_damage(clamp(targets[current_target].get_damage()-(10*targets.size()), 0, get_stats()[features.FOR]))
 	else:
 		is_done = fight_all(targets, allies)
-		targets[current_target].set_damage(clamp(targets[current_target].get_damage()-(3*targets.size()), 0, get_stats()[features.FOR]))
+		targets[current_target].set_damage(clamp(targets[current_target].get_damage()-(5*targets.size()), 0, get_stats()[features.FOR]))
 	set_mana(0)
 	return is_done and current_mana >= int(MANA_MAX/2.0)
 	

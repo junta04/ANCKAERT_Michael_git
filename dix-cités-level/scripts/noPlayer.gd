@@ -20,7 +20,8 @@ func search_near_target(p_source_target: Competitor, _people: Array) -> Competit
 	
 	for character in _people:
 		if character.type.is_alive() and global_position.distance_to(character.global_position)<distance:
-			near_target=character
+			if GameManager.player.type.is_ally_invocated():
+				near_target=character
 	return near_target
 
 func _on_timer_fight_timeout() -> void:

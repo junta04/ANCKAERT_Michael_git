@@ -11,11 +11,10 @@ func fight(mobs: Array[Character], current_target: int, allies: Array = []) -> b
 	var current_mana = get_mana()
 	var is_done = super.fight(mobs, current_target, allies)
 	if is_done:
-		set_health(clamp(get_health() + int(get_stats()[features.CON]/6.0), 0, HEALTH_MAX))
-		allies[0].set_health(clamp(allies[0].get_health() + int(allies[0].get_stats()[features.CON]/8.0), 0, allies[0].HEALTH_MAX))
+		allies[0].set_health(clamp(allies[0].get_health() + int(allies[0].get_stats()[features.CON]/10.0), 0, allies[0].HEALTH_MAX))
 		set_pos(super.get_pos())
 		if current_mana == MANA_MAX:
-			set_damage(clamp(get_damage() + int(get_stats()[features.CHA]/3.0), 0, MANA_MAX))
+			set_damage(clamp(get_damage() + int(get_stats()[features.CHA]/2.0), 0, MANA_MAX))
 	return is_done
 
 func recover_mana() -> void:

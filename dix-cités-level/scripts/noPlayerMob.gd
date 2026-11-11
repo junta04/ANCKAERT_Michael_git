@@ -114,11 +114,11 @@ func _ready() -> void:
 	
 	# On ajoute le timer pour l'action fight
 	timer_fight = create_timer(self, type.get_character_name() + " timer_fight")
-	load_timer(timer_fight, 1.0, false, _on_timer_fight_timeout)
+	load_timer(timer_fight, 0.5, false, _on_timer_fight_timeout)
 		
 	# On ajoute le timer pour la récupération de la mana
 	timer_mana = create_timer(self, type.get_character_name() + " timer_mana")
-	load_timer(timer_mana, 1.0, false, _on_timer_mana_timeout)
+	load_timer(timer_mana, 0.5, false, _on_timer_mana_timeout)
 
 	# On lance le timer pour l'animation
 	timer_animation = create_timer(self, type.character_name + " timer_animation")
@@ -167,12 +167,13 @@ func _physics_process(delta: float) -> void:
 			
 	if distance > stop_distance and type.is_alive():
 		if normal or burned or electrocuted:
-			# 1. On déplace le monstre avec speed * delta
+			# On déplace le monstre avec speed * delta
 			global_position = global_position.move_toward(target.global_position, speed * delta)
 			
-			# 2. On calcule la vélocité pour l'animation et l'orientation
+			# On calcule la vélocité pour l'animation et l'orientation
 			velocity = global_position.direction_to(target.global_position) * speed
 			timer_fight.paused=true
+			
 			# Gestion de la vélocité réelle
 			choice_animation(anim_sprite, current_action, target)
 			move(velocity)	
@@ -192,7 +193,7 @@ func _physics_process(delta: float) -> void:
 				is_already_dead=true
 		else:
 			if normal or burned or electrocuted:
-				# 3. Arrivé à destination : on coupe la vélocité
+				# Arrivé à destination : on coupe la vélocité
 				velocity = Vector2.ZERO
 				current_action = actions.fight if self.type.get_mana() != self.type.MANA_MAX else actions.power
 				timer_fight.paused=false

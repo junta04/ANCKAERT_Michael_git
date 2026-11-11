@@ -103,7 +103,7 @@ func _physics_process(delta: float) -> void:
 		current_action = actions.wait
 	else:
 		var distance = global_position.distance_to(target.global_position) 
-		var stop_distance = 100.0 + 0.0 if type.is_cac() else 50.0 * type.get_stats()[type.features.DEX] # Seuil en pixels pour s'arrêter près du joueur
+		var stop_distance = 125.0 + 0.0 if type.is_cac() else 60.0 * type.get_stats()[type.features.DEX] # Seuil en pixels pour s'arrêter près du joueur
 		
 		if (distance > stop_distance and type.is_alive()) or not target.type.is_alive():
 			target = GameManager.player.target

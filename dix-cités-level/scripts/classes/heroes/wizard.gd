@@ -8,8 +8,8 @@ func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: Str
 	reborn()
 
 func recover_mana() -> void:
-	set_mana(clamp(get_mana() + get_stats()[features.INT]/1.5, 0, MANA_MAX))
-
+	set_mana(clamp(get_mana() + get_stats()[features.INT]/1.25, 0, MANA_MAX))
+	
 func trigger_power(mobs, current_target: int = -1, allies: Array = []) -> bool:
 	var is_done = super.trigger_power(mobs, current_target, allies)
 	if is_done:
@@ -23,6 +23,6 @@ func reborn() -> void:
 	super.reborn()
 	set_health(HEALTH_MAX)
 	set_mana(int(MANA_MAX/2.0*get_stats()[features.INT]/20.0))
-	set_damage(randi_range(6, get_stats()[features.INT]))
+	set_damage(randi_range(3, int(get_stats()[features.INT]/2.0)))
 	set_cac(false)
 	set_ally(Bard.new("Mareva"))
