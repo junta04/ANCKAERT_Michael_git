@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://c750ouw3g2mcx"]
 
 [ext_resource type="Script" uid="uid://drgnhnjkabfbg" path="res://scripts/menu.gd" id="1_g3eks"]
-[ext_resource type="Texture2D" uid="uid://grclaoaowocs" path="res://assets/images/background_menu.png" id="2_7jp70"]
+[ext_resource type="Texture2D" uid="uid://grclaoaowocs" path="res://assets/images/background/background_menu.png" id="2_7jp70"]
 [ext_resource type="Texture2D" uid="uid://b3ny0ts12g1gn" path="res://assets/images/characters/Rodrigue.png" id="2_mj5lg"]
-[ext_resource type="Texture2D" uid="uid://c4j4vr7ex8ykt" path="res://assets/images/Titre.png" id="2_ufwb2"]
+[ext_resource type="Texture2D" uid="uid://c4j4vr7ex8ykt" path="res://assets/images/titre.png" id="2_ufwb2"]
 [ext_resource type="Texture2D" uid="uid://de55vjttxtvh2" path="res://assets/images/characters/Solaris.png" id="3_ufwb2"]
 [ext_resource type="Texture2D" uid="uid://h7o7y212qc6f" path="res://assets/images/characters/Kim.png" id="4_6cdou"]
 [ext_resource type="Texture2D" uid="uid://d3g818aa3rsr6" path="res://assets/images/texture_bois.png" id="5_6cdou"]
@@ -52,6 +52,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_g3eks")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=211066188]
@@ -60,14 +61,41 @@ offset_right = 1918.0
 offset_bottom = 1083.0
 texture = ExtResource("2_7jp70")
 
+[node name="Label" type="Label" parent="." unique_id=888250513]
+z_index = 1
+layout_mode = 0
+offset_left = 246.0
+offset_top = 167.0
+offset_right = 366.0
+offset_bottom = 267.0
+theme_override_font_sizes/font_size = 20
+text = "Mon pseudo"
+
+[node name="Name" type="LineEdit" parent="." unique_id=102974906]
+unique_name_in_owner = true
+z_index = 1
+propagate_maximum_size = true
+clip_contents = true
+layout_mode = 1
+offset_left = 246.0
+offset_top = 202.0
+offset_right = 396.0
+offset_bottom = 233.0
+placeholder_text = "Anonyme"
+backspace_deletes_composite_character_enabled = true
+clear_button_enabled = true
+caret_blink = true
+caret_force_displayed = true
+caret_mid_grapheme = true
+
 [node name="Logo" type="TextureRect" parent="." unique_id=1752170626]
 custom_minimum_size = Vector2(650, 0)
 custom_maximum_size = Vector2(650, -1)
 layout_mode = 0
 offset_left = 616.0
-offset_top = -226.0
+offset_top = -246.0
 offset_right = 1266.0
-offset_bottom = 572.0
+offset_bottom = 552.0
 texture = ExtResource("2_ufwb2")
 stretch_mode = 5
 
@@ -1080,4 +1108,5 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_6cdou")
 icon_alignment = 1
 expand_icon = true
 
+[connection signal="text_changed" from="Name" to="." method="_on_line_edit_text_changed"]
 [connection signal="theme_changed" from="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/Button" to="." method="_on_button_theme_changed"]

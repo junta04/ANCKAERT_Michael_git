@@ -188,6 +188,7 @@ layout_mode = 2
 size_flags_horizontal = 13
 size_flags_vertical = 15
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 vertical_alignment = 1
 
@@ -205,6 +206,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
@@ -222,6 +224,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
@@ -277,6 +280,7 @@ layout_mode = 2
 size_flags_horizontal = 13
 size_flags_vertical = 15
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 vertical_alignment = 1
 
@@ -294,6 +298,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
@@ -311,6 +316,7 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
@@ -350,6 +356,24 @@ custom_maximum_size = Vector2(640, 1080)
 layout_mode = 2
 size_flags_vertical = 0
 
+[node name="MainContainer" type="VBoxContainer" parent="Control" unique_id=1092798952]
+custom_minimum_size = Vector2(430, 0)
+custom_maximum_size = Vector2(430, -1)
+layout_mode = 0
+offset_left = 782.0
+offset_top = 255.0
+offset_right = 1202.0
+offset_bottom = 903.0
+alignment = 1
+
+[node name="LinesContainer" type="VBoxContainer" parent="Control/MainContainer" unique_id=1506471150]
+unique_name_in_owner = true
+z_index = 1000
+custom_minimum_size = Vector2(430, 0)
+custom_maximum_size = Vector2(430, -1)
+layout_mode = 2
+alignment = 1
+
 [node name="Player" type="Area2D" parent="." unique_id=657062186 groups=["Game"]]
 z_index = 2
 script = ExtResource("2_kvpfn")
@@ -360,8 +384,6 @@ position = Vector2(3.7499998, -9.385735)
 scale = Vector2(0.30638722, 0.30638722)
 sprite_frames = SubResource("SpriteFrames_1kice")
 animation = &"walkR"
-frame = 1
-frame_progress = 0.53999645
 
 [node name="PlayerCollision" type="CollisionShape2D" parent="Player" unique_id=1456506103]
 shape = SubResource("CapsuleShape2D_5newe")

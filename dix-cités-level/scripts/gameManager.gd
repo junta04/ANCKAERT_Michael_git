@@ -1,6 +1,7 @@
 extends Node2D
 
 # Cette variable globale survivra au changement de scène
+var player_name: String
 var selected_character: Character
 var player
 var friend
@@ -20,7 +21,7 @@ var i: int
 var current_score: int = 0
 var current_level: int = -1
 
-				
+
 func alert(message: String) -> void:
 	var dialogue = AcceptDialog.new()
 	dialogue.title = "Alerte !"

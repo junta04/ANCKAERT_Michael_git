@@ -41,7 +41,7 @@ func trigger_power(mobs, current_target: int = -1, allies: Array = []) -> bool:
 				var nb_mobs_dead =  mobs.size()-nb_mobs_alive
 				for mob in mobs:
 					for i in range(nb_mobs_alive):
-						mob.set_health(clamp(mob.get_health()-randi_range(nb_mobs_dead + 1, int(get_damage()/5.0) * nb_mobs_dead), 0, mob.HEALTH_MAX))
+						mob.set_health(clamp(mob.get_health()-randi_range(nb_mobs_dead + 1, int(get_damage()/2.0) * nb_mobs_dead), 0, mob.HEALTH_MAX))
 				set_mana(clamp(get_mana()-int(MANA_MAX/2.0), 0, MANA_MAX))
 	return is_done and mobs.size() > 0	
 

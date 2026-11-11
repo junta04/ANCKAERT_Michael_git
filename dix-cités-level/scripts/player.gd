@@ -190,8 +190,7 @@ func _physics_process(delta):
 			choice_animation(anim_sprite, self.current_action, target)
 		else:
 			timer_mana.stop()
-			timer_animation.stop()
-			get_tree().quit(0)
+			timer_animation.stop()		
 
 	# Ici on garde une marge en pixels 
 	position.x = clamp(position.x, 50.0, screen_size.x - 50.0)

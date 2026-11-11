@@ -3,6 +3,7 @@ extends Node2D
 # Préchargez votre scène de mob 
 @onready var game_node = get_tree().get_first_node_in_group("Game")
 @onready var infos_ally = %MarginContainer2
+@onready var lines_container: VBoxContainer = %LinesContainer
 
 const WIDTHMAX: int = 1920
 const HEIGHTMAX: int = 1080
@@ -17,6 +18,7 @@ var blue: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 var yellow: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 var white: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 
+var is_scores_already_saved: bool = false
 var is_reloading: bool = false
 var current_states
 var states_enabled
@@ -109,6 +111,9 @@ func managed_panel() -> void:
 		label.text = GameManager.generated_mobs[i].type.get_description() + " " + str(i+1)
 		label.add_theme_font_size_override("font_size", size_font)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		label.add_theme_color_override("font_shadow_color", Color.BLACK)
+		label.add_theme_constant_override("shadow_offset_x", 2)
+		label.add_theme_constant_override("shadow_offset_y", 2)
 	
 		vbox.add_child(label)
 		
@@ -116,6 +121,9 @@ func managed_panel() -> void:
 		health.name = "Health"
 		label = Label.new()
 		label.name = "Label"
+		label.add_theme_color_override("font_shadow_color", Color.BLACK)
+		label.add_theme_constant_override("shadow_offset_x", 2)
+		label.add_theme_constant_override("shadow_offset_y", 2)
 		health.add_child(label)
 		create_progressBar(health, green, GameManager.generated_mobs[i].type.get_health(), GameManager.generated_mobs[i].type.HEALTH_MAX)
 	
@@ -124,6 +132,9 @@ func managed_panel() -> void:
 		var mana = TextureProgressBar.new()
 		mana.name = "Mana"
 		label = Label.new()
+		label.add_theme_color_override("font_shadow_color", Color.BLACK)
+		label.add_theme_constant_override("shadow_offset_x", 2)
+		label.add_theme_constant_override("shadow_offset_y", 2)
 		label.name = "Label"
 		mana.add_child(label)
 		create_progressBar(mana, blue, GameManager.generated_mobs[i].type.get_mana(), GameManager.generated_mobs[i].type.MANA_MAX)
@@ -163,7 +174,7 @@ func generated_mobs() -> void:
 		var nb_random = randi_range(0, 3)
 		var mob_random = GameManager.type_name[nb_random]
 		GameManager.type_monster = GameManager.mob_type[mob_random].new(mob_random.split(" ")[0] + " " + str(GameManager.i), load("res://assets/images/characters/" + mob_random + ".png"), mob_random)
-		GameManager.type_monster.set_damage(GameManager.type_monster.get_damage() * GameManager.current_level * 2)
+		GameManager.type_monster.set_damage(GameManager.type_monster.get_damage() * (GameManager.current_level+1) * 4)
 		GameManager.type_monster.HEALTH_MAX += 15 * GameManager.current_level
 		GameManager.type_monster.set_health(GameManager.type_monster.HEALTH_MAX)
 		GameManager.type_monster.MANA_MAX += 15 * GameManager.current_level
@@ -264,15 +275,115 @@ func launch_new_level() -> void:
 func calculate_xp():
 	# XP pour les monstres tués
 	for monster in GameManager.all_monsters:
-		GameManager.current_score += monster.get_xp() * GameManager.current_level
+		GameManager.current_score += monster.get_xp() * (GameManager.current_level + 1)
 		
 	# XP pour l'état de l'allié
-	GameManager.current_score += int(100 * GameManager.current_level * GameManager.friend.type.get_health()/GameManager.friend.type.HEALTH_MAX)
-	GameManager.current_score += int(100 * GameManager.current_level * GameManager.friend.type.get_mana()/GameManager.friend.type.MANA_MAX)
+	GameManager.current_score += int(100 * (GameManager.current_level + 1) * GameManager.friend.type.get_health()/GameManager.friend.type.HEALTH_MAX)
+	GameManager.current_score += int(100 * (GameManager.current_level + 1) * GameManager.friend.type.get_mana()/GameManager.friend.type.MANA_MAX)
 	
 	# XP pour l'état du joueur
-	GameManager.current_score += int(150 * GameManager.current_level * GameManager.player.type.get_health()/GameManager.player.type.HEALTH_MAX)
-	GameManager.current_score += int(150 * GameManager.current_level * GameManager.player.type.get_mana()/GameManager.player.type.MANA_MAX)
+	GameManager.current_score += int(150 * (GameManager.current_level + 1) * GameManager.player.type.get_health()/GameManager.player.type.HEALTH_MAX)
+	GameManager.current_score += int(150 * (GameManager.current_level + 1) * GameManager.player.type.get_mana()/GameManager.player.type.MANA_MAX)
+
+
+func parser_text_in_scores(content_text: String) -> Array:
+	var list_scores = []
+	
+	# 1. Découper le grand String en un tableau de lignes
+	var lines = content_text.split("\n")
+	
+	# 2. Parcourir chaque ligne
+	for line in lines:
+		# Nettoyer les espaces superflus ou les retours chariot cachés (\r)
+		var line_pure = line.strip_edges()
+		
+		# Ignorer les lignes vides
+		if line_pure.is_empty():
+			continue
+			
+		# 3. Découper la ligne à chaque point-virgule ";"
+		var elements = line_pure.split(";")
+		
+		# 4. Vérifier qu'on a bien nos 4 informations
+		if elements.size() >= 4:
+			var score_entry = {
+				"player_name": elements[0],
+				"character_name": elements[1],
+				"score": elements[2].to_int(),    # Conversion en entier
+				"level": elements[3].to_int()     # Conversion en entier
+				}
+
+			# Ajouter au tableau
+			list_scores.append(score_entry)
+			
+	return list_scores
+
+func get_top_10_scores(list_scores: Array) -> Array:
+	# 1. Trier le tableau du score le plus élevé au plus faible
+	list_scores.sort_custom(func(a, b): return a["score"] > b["score"])
+	
+	# 2. Garder uniquement les 10 premiers éléments (ou tout le tableau s'il y a moins de 10 entrées)
+	if list_scores.size() > 10:
+		return list_scores.slice(0, 10) # De l'index 0 à 9 inclus
+		
+	return list_scores
+
+func show_top_10(top_scores: Array) -> void:
+	# 1. Nettoyer les anciennes lignes affichées
+	for child in lines_container.get_children():
+		child.queue_free()
+	
+
+	var panel_line: PanelContainer = create_panel()
+	panel_line.add_child(create_label("CLASSEMENT", 400, HORIZONTAL_ALIGNMENT_CENTER) )
+	lines_container.add_child(panel_line)
+			
+	# 2. Parcourir le tableau et créer l'affichage pour chaque score
+	for i in range(top_scores.size()):
+		var data = top_scores[i]
+		
+		panel_line = create_panel()
+		
+		# Création d'une ligne horizontale pour structurer les infos
+		var line_hbox = HBoxContainer.new()
+		
+		# Création et configuration du texte
+		line_hbox.add_child(create_label("#" + str(i+1), 30, HORIZONTAL_ALIGNMENT_LEFT))
+		line_hbox.add_child(create_label(data["player_name"], 100, HORIZONTAL_ALIGNMENT_LEFT))
+		line_hbox.add_child(create_label(data["character_name"], 100, HORIZONTAL_ALIGNMENT_LEFT))
+		line_hbox.add_child(create_label("Niveau " + str(data["level"]), 80, HORIZONTAL_ALIGNMENT_LEFT))
+		line_hbox.add_child(create_label(str(data["score"]) + " pts", 80, HORIZONTAL_ALIGNMENT_RIGHT))
+		
+		line_hbox.alignment = BoxContainer.ALIGNMENT_CENTER
+		panel_line.add_child(line_hbox)
+		
+		lines_container.add_child(panel_line)
+
+func create_panel() -> PanelContainer:
+	# Création d'un conteneur avec panneau pour gérer l'arrière-plan
+	var panel_line = PanelContainer.new()
+
+	# Création du StyleBoxFlat pour définir la couleur de fond
+	var style_bg = StyleBoxFlat.new()
+	style_bg.bg_color = Color.LIGHT_SLATE_GRAY # Votre couleur d'arrière-plan
+	style_bg.corner_radius_top_left = 4 # Optionnel : arrondir un peu les coins
+	style_bg.corner_radius_top_right = 4
+	style_bg.corner_radius_bottom_left = 4
+	style_bg.corner_radius_bottom_right = 4
+
+	# Appliquer le style au PanelContainer
+	panel_line.add_theme_stylebox_override("panel", style_bg)
+	
+	return panel_line
+
+func create_label(p_text: String, p_width: int, p_alignement: HorizontalAlignment) -> Label:
+	var lbl = Label.new()
+	lbl.text = p_text
+	lbl.custom_minimum_size.x = p_width
+	lbl.custom_maximum_size.x = p_width
+	lbl.horizontal_alignment = p_alignement
+
+	return lbl
 
 func _ready():
 	# On crée une image de 1x1 pixel remplie de blanc
@@ -280,8 +391,9 @@ func _ready():
 	
 	launch_new_level() 
 	
+	is_scores_already_saved = false
 	GameManager.end_game = false
-	
+
 func _process(_delta):
 	# Mise à jour des barres du héros
 	update_Infos(GameManager.selected_character, %HeroHBoxContainer/VBoxContainer2/Name)
@@ -332,10 +444,18 @@ func _process(_delta):
 		
 	# Relancer une partie
 	if GameManager.all_mobs_dead() and GameManager.generated_mobs.size() > 0 and not is_reloading:
-			await get_tree().create_timer(1.0).timeout
+			await get_tree().create_timer(3.0).timeout
 			GameManager.end_game = true
 			is_reloading = true
 			calculate_xp()
-			#Engine.get_main_loop().reload_current_scene()
+			Engine.get_main_loop().reload_current_scene()
 	else:
 		GameManager.end_game = false
+		
+	# Enregistrer le score dans le fichier
+	if not GameManager.selected_character.is_alive():
+		if not is_scores_already_saved:
+			var file = File.new(GameManager.player_name, GameManager.selected_character.character_name, GameManager.current_level + 1 , GameManager.current_score)
+			file.save_data()
+			show_top_10(get_top_10_scores(parser_text_in_scores(file.load_data())))
+			is_scores_already_saved = true

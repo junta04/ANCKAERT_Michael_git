@@ -4,14 +4,19 @@ extends Control
 @export var characters: Array[Character] = []
 
 func _on_button_pressed(p_selected_character: Character) -> void:
+	var name: LineEdit = %Name
 	GameManager.selected_character = p_selected_character
+	if name.text == "":
+		GameManager.player_name = name.placeholder_text
 	get_tree().change_scene_to_file("res://scenes/game.tscn")
+	
+func _on_line_edit_text_changed(new_text: String) -> void:
+	GameManager.player_name = new_text
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		get_tree().quit()
 		
-
 func initialise_characters() -> void:
 	var type_name: = GameManager.character_classes.keys() # Récupère les clés du dictionnaire sous forme de tableau
 	var type_stats: Array[String] = ["FOR", "DEX", "CON", "INT", "SAG", "CHA"]
