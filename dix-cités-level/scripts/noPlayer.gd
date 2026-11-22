@@ -8,11 +8,6 @@ var source
 var timer_fight: Timer
 var timer_power: Timer
 var timer_mana: Timer
-var is_already_dead: bool
-var is_already_burned: bool
-var is_already_freezed: bool
-var is_already_electrocuted: bool
-var is_done: bool
 
 func search_near_target(p_source_target: Competitor, _people: Array) -> Competitor:
 	var near_target = p_source_target

@@ -8,11 +8,11 @@ var timer_animation: Timer
 var timer_burned: Timer
 var timer_freezed: Timer
 var timer_electrocuted: Timer
+var timer_weakened: Timer
 var current_action: int
 var who_killed_me: Competitor
 var target_class = Character 
 var count: int
-var timer_counter:float
 var gifts: Array[Potion]
 
 
@@ -68,15 +68,32 @@ func check_freezed(p_state: bool, p_delta)  -> void:
 		else:
 			timer_counter = 3.0
 			is_already_freezed = true
+			
+func check_weakened(p_state: bool, p_delta)  -> void:
+	if p_state:
+		if is_already_weakened:
+			if int(timer_counter*60)%60==0:
+				var damage = int(4*((20-self.type.get_stats()[self.type.features.CON])/20.0))
+				self.type.set_mana(clamp(self.type.get_mana() - damage, 0, self.type.MANA_MAX))
+			
+			timer_counter -= p_delta # On décrémente avec le temps écoulé
+			
+			if timer_counter <= 0.0:
+				_on_timer_freezed_timeout()
+				is_already_weakened = false
+		else:
+			timer_counter = 3.0
+			is_already_weakened= true
 
 func _on_timer_fight_timeout() -> void:
-	var current_mana = self.type.get_mana()
-	super._on_timer_fight_timeout()
-	if is_done and not self.type.is_cac():
-		if current_mana >= int(self.type.MANA_MAX/2.0):
-			launch_projectile(self, target, anim_sprite, true)
-		else:
-			launch_projectile(self, target, anim_sprite, false)
+	if not target.type.states_enabled.protected:
+		var current_mana = self.type.get_mana()
+		super._on_timer_fight_timeout()
+		if is_done and not self.type.is_cac():
+			if current_mana >= int(self.type.MANA_MAX/2.0):
+				launch_projectile(self, target, anim_sprite, true)
+			else:
+				launch_projectile(self, target, anim_sprite, false)
 
 func _on_timer_burned_timeout() -> void:
 	self.type.set_state(self.type.states_enabled.normal, true)
@@ -89,6 +106,10 @@ func _on_timer_freezed_timeout() -> void:
 func _on_timer_electrocuted_timeout() -> void:
 	self.type.set_state(self.type.states_enabled.normal, true)
 	self.type.set_state(self.type.states_enabled.electrocuted, false)
+	
+func _on_timer_weakened_timeout() -> void:
+	self.type.set_state(self.type.states_enabled.normal, true)
+	self.type.set_state(self.type.states_enabled.weakened, false)
 
 func _init() -> void:
 	pos=200.0 + ((GameManager.i-1) * 100.0)
@@ -129,6 +150,8 @@ func _ready() -> void:
 	self.type.get_states()[self.type.states_enabled.normal] = true
 	is_already_dead=false
 	is_already_freezed=false
+	is_already_burned=false
+	is_already_weakened=false
 		
 	z_index=1
 	
@@ -160,10 +183,12 @@ func _physics_process(delta: float) -> void:
 	var freezed = self.type.get_states()[self.type.states_enabled.freezed]
 	var burned = self.type.get_states()[self.type.states_enabled.burned]
 	var electrocuted = self.type.get_states()[self.type.states_enabled.electrocuted]
+	var weakened = self.type.get_states()[self.type.states_enabled.weakened]
 	
 	check_electrocuted(electrocuted, delta)
 	check_burned(burned, delta)
 	check_freezed(freezed, delta)
+	check_weakened(weakened, delta)
 			
 	if distance > stop_distance and type.is_alive():
 		if normal or burned or electrocuted:
@@ -192,7 +217,7 @@ func _physics_process(delta: float) -> void:
 				create_objects()
 				is_already_dead=true
 		else:
-			if normal or burned or electrocuted:
+			if normal or burned or electrocuted or weakened:
 				# Arrivé à destination : on coupe la vélocité
 				velocity = Vector2.ZERO
 				current_action = actions.fight if self.type.get_mana() != self.type.MANA_MAX else actions.power

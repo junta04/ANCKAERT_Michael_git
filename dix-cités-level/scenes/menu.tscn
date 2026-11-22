@@ -10,12 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://deit1ursnhsvo" path="res://assets/images/characters/Phaen.png" id="5_i42df"]
 [ext_resource type="Texture2D" uid="uid://c1ndtxsftc8d4" path="res://assets/images/characters/Sven.png" id="6_7jp70"]
 [ext_resource type="Texture2D" uid="uid://daeef8hd2uvj1" path="res://assets/images/texture_bois_focus.png" id="6_i42df"]
+[ext_resource type="Texture2D" uid="uid://eqgtc7rvoi56" path="res://assets/images/logos/heal.png" id="6_rsfmq"]
 [ext_resource type="Texture2D" uid="uid://bl2h01dynsp6u" path="res://assets/images/characters/Mareva.png" id="7_mxgkd"]
 [ext_resource type="Texture2D" uid="uid://j7vou7gf0ov6" path="res://assets/images/characters/Maya.png" id="8_g6gyw"]
 [ext_resource type="Texture2D" uid="uid://qwyaobjgohsc" path="res://assets/images/characters/Oswald.png" id="9_3dmrc"]
 [ext_resource type="Texture2D" uid="uid://0twhp5d4av2t" path="res://assets/images/characters/Bastien.png" id="10_81l6r"]
 [ext_resource type="Texture2D" uid="uid://caj2xink08v7u" path="res://assets/images/logos/volt.png" id="11_81l6r"]
 [ext_resource type="Texture2D" uid="uid://cpjx3jwvucjg6" path="res://assets/images/characters/Eusebus.png" id="11_rsfmq"]
+[ext_resource type="Texture2D" uid="uid://8mwteofdfdck" path="res://assets/images/logos/weak.png" id="14_oi1it"]
+[ext_resource type="Texture2D" uid="uid://cfpd37038op54" path="res://assets/images/logos/protect.png" id="17_fy8yy"]
 [ext_resource type="Texture2D" uid="uid://b3oyw1rurneu6" path="res://assets/images/logos/burn.png" id="18_rsfmq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13sgg"]
@@ -57,8 +60,9 @@ script = ExtResource("1_g3eks")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=211066188]
 layout_mode = 0
+offset_top = -1.0
 offset_right = 1918.0
-offset_bottom = 1083.0
+offset_bottom = 1082.0
 texture = ExtResource("2_7jp70")
 
 [node name="Label" type="Label" parent="." unique_id=888250513]
@@ -294,6 +298,7 @@ custom_maximum_size = Vector2(80, 90)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+texture = ExtResource("6_rsfmq")
 expand_mode = 3
 stretch_mode = 5
 
@@ -693,6 +698,7 @@ custom_maximum_size = Vector2(80, 90)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+texture = ExtResource("14_oi1it")
 expand_mode = 3
 stretch_mode = 5
 
@@ -892,6 +898,7 @@ custom_maximum_size = Vector2(80, 90)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+texture = ExtResource("17_fy8yy")
 expand_mode = 3
 stretch_mode = 5
 

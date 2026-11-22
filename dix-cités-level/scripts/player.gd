@@ -40,7 +40,7 @@ func adapt_action(p_velocity: Vector2) -> Vector2:
 				for the_target in targets:
 					monsters.append(the_target.type)
 				
-				var is_done = type.fight(monsters, GameManager.all_monsters.find(target.type), GameManager.all_allies)
+				is_done = type.fight(monsters, GameManager.all_monsters.find(target.type), GameManager.all_allies)
 				if is_done:
 					if not type.is_cac():
 						launch_projectile(self, target, anim_sprite, false)
@@ -52,7 +52,9 @@ func adapt_action(p_velocity: Vector2) -> Vector2:
 				if type.get_mana() >= int(type.MANA_MAX/2.0):
 					var current_mana = type.get_mana()
 					var targets = analyze_targets()
-					var is_done = type.trigger_power(GameManager.all_monsters, targets.find(target))
+					is_done = type.trigger_power(GameManager.all_monsters, targets.find(target))
+					if self.type is Druid:
+						self.type.set_state(self.type.states_enabled.healed, true)
 					if is_done:
 						if current_mana != type.MANA_MAX:
 							current_action = actions.fight
@@ -106,6 +108,36 @@ func search_near_target() -> PNJ:
 		if mob.type.is_alive() and global_position.distance_to(mob.global_position)<min_distance:
 			near_target=mob
 	return near_target
+	
+func check_healed(p_state: bool, p_delta) -> void:
+	if p_state:
+		if is_already_healed:
+			if int(timer_counter*60)%60==0:
+				var damage = int(4*((20-self.type.get_stats()[self.type.features.SAG])/20.0))
+				self.type.set_health(clamp(self.type.get_health() + damage, 0, self.type.HEALTH_MAX))
+				self.type.get_ally().set_health(clamp(self.type.get_health() + damage, 0, self.type.HEALTH_MAX))
+			
+			timer_counter -= p_delta # On décrémente avec le temps écoulé
+
+			if timer_counter <= 0.0:
+				_on_timer_healed_timeout()
+				is_already_healed = false
+		else:
+			timer_counter = 3.0
+			is_already_healed = true	
+	
+func check_protected(p_state: bool, p_delta)  -> void:
+	if p_state:
+		if is_already_freezed:
+			timer_counter -= p_delta # On décrémente avec le temps écoulé
+			
+			if timer_counter <= 0.0:
+				_on_timer_protected_timeout()
+				is_already_freezed = false
+		else:
+			timer_counter = 3.0
+			is_already_freezed = true	
+
 
 func _on_area_entered(area: Area2D) -> void:
 	if area is Potion:
@@ -126,6 +158,16 @@ func _on_area_entered(area: Area2D) -> void:
 func _on_timer_mana_timeout() -> void:
 	if not GameManager.all_mobs_dead():
 		GameManager.selected_character.recover_mana()
+
+func _on_timer_healed_timeout() -> void:
+	self.type.set_state(self.type.states_enabled.normal, true)
+	self.type.set_state(self.type.states_enabled.healed, false)
+	self.type.get_ally().set_state(self.type.get_ally().states_enabled.normal, true)
+	self.type.get_ally().set_state(self.type.get_ally().states_enabled.healed, false)
+	
+func _on_timer_protected_timeout() -> void:
+	self.type.set_state(self.type.states_enabled.normal, true)
+	self.type.set_state(self.type.states_enabled.protected, false)
 
 func _init() -> void:
 	type=GameManager.selected_character
@@ -156,7 +198,10 @@ func _ready():
 			
 	nb_projectiles = 1
 	nb_hits = 1
-		
+	
+	is_already_healed=false
+	is_already_protected=false
+	
 	current_action = actions.wait
 	GameManager.all_allies.append(type)
 	GameManager.player = self
@@ -169,6 +214,12 @@ func _physics_process(delta):
 		GameManager.player = self
 		
 		z_index=int(global_position.y)
+		
+		var healed = self.type.get_states()[self.type.states_enabled.healed]
+		var protected = self.type.get_states()[self.type.states_enabled.protected]
+		
+		check_healed(healed, delta)
+		check_protected(protected, delta)
 		
 		if GameManager.selected_character.is_alive():
 			# On calcule d'abord la direction avec les touches du clavier

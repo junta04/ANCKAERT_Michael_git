@@ -1,4 +1,4 @@
-extends Node2D
+extends Node
 
 # Préchargez votre scène de mob 
 @onready var game_node = get_tree().get_first_node_in_group("Game")
@@ -22,7 +22,7 @@ var is_scores_already_saved: bool = false
 var is_reloading: bool = false
 var current_states
 var states_enabled
-var states: Array = ["Normal", "Gelé", "Brûlé", "Electrocuté", "Mort"]
+var states: Array = ["Normal", "Gelé", "Brûlé", "Electrocuté", "Protégé", "Affaibli", "Soigné", "Mort"]
 var state
 var path_logos
 
@@ -207,9 +207,9 @@ func update_Infos(p_character: Character, p_path_nameP) -> void:
 	var nameP: Label = p_path_nameP
 	nameP.text = p_character.get_character_name() + " - " + p_character.get_description()		
 
-func update_states(p_h_states, i) -> void:
-	current_states = GameManager.generated_mobs[i].type.get_states()
-	states_enabled = GameManager.generated_mobs[i].type.states_enabled
+func update_states(p_h_states, p_character) -> void:
+	current_states = p_character.get_states()
+	states_enabled = p_character.states_enabled
 	
 	for child in p_h_states.get_children():
 		child.queue_free()
@@ -223,9 +223,16 @@ func update_states(p_h_states, i) -> void:
 				p_h_states.add_child(create_logo(path_logos + "burn.png", "Burn"))
 			if current_states[states_enabled.electrocuted]:
 				p_h_states.add_child(create_logo(path_logos + "volt.png", "Volt"))
+			if current_states[states_enabled.protected]:
+				p_h_states.add_child(create_logo(path_logos + "protect.png", "Protect"))
+			if current_states[states_enabled.healed]:
+				p_h_states.add_child(create_logo(path_logos + "heal.png", "Heal"))
+			if current_states[states_enabled.weakened]:
+				p_h_states.add_child(create_logo(path_logos + "weak.png", "Weak"))
 		else:
 			p_h_states.add_child(create_logo(path_logos + "dead.png", "Dead"))
- 
+
+
 func create_logo(_path, p_name) -> TextureRect:
 	var logo = TextureRect.new()
 	logo.name = p_name
@@ -403,6 +410,9 @@ func _process(_delta):
 	var mana_hero: TextureProgressBar = %HeroHBoxContainer/VBoxContainer2/Mana
 	update_bar(mana_hero, GameManager.selected_character.get_mana(), GameManager.selected_character.MANA_MAX, false)
 
+	state = %HeroStates
+	update_states(state, GameManager.selected_character)
+
 	# Mise à jour des barres de l'allié
 	update_Infos(GameManager.selected_character.get_ally(), %AllyHBoxContainer/VBoxContainer2/Name)
 	var health_ally: TextureProgressBar = %AllyHBoxContainer/VBoxContainer2/Health
@@ -411,18 +421,21 @@ func _process(_delta):
 	var mana_ally: TextureProgressBar = %AllyHBoxContainer/VBoxContainer2/Mana
 	update_bar(mana_ally, GameManager.selected_character.get_ally().get_mana(), GameManager.selected_character.get_ally().MANA_MAX, false)
 
+	state = %AllyStates
+	update_states(state, GameManager.selected_character.get_ally())
+
 	# Mise à jour des barres des Mobs
 	var bar: TextureProgressBar
 	for i in range(GameManager.generated_mobs.size()):
-		var label = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Label")
+		var label = game_node.get_node_or_null("HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Label")
 		update_Infos(GameManager.generated_mobs[i].type, label)
-		bar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Health")
+		bar = game_node.get_node_or_null("HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Health")
 		update_bar(bar, GameManager.generated_mobs[i].type.get_health(), GameManager.generated_mobs[i].type.HEALTH_MAX, true)
-		bar = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Mana")
+		bar = game_node.get_node_or_null("HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Mana")
 		update_bar(bar, GameManager.generated_mobs[i].type.get_mana(), GameManager.generated_mobs[i].type.MANA_MAX, false)
 		
-		state = game_node.get_node_or_null("Control/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/States")
-		update_states(state, i)
+		state = game_node.get_node_or_null("HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/States")
+		update_states(state, GameManager.generated_mobs[i].type)
 		
 	# Vérifier l'affichage de l'allié
 	if GameManager.selected_character.is_ally_invocated():

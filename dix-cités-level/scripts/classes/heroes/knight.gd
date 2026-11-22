@@ -13,6 +13,13 @@ func fight(mobs: Array[Character], current_target: int, _allies: Array = []) -> 
 		set_health(clamp(get_health() + get_stats()[features.CHA]/5.0, 0, HEALTH_MAX))
 	return is_done
 
+func trigger_power(mobs, current_target: int = -1, allies: Array = []) -> bool:
+	var is_done = super.trigger_power(mobs, current_target, allies)
+	set_state(states_enabled.protected, true)
+	set_state(states_enabled.normal, false)
+
+	return is_done
+
 func recover_mana() -> void:
 	set_mana(clamp(int(get_mana() + get_stats()[features.CHA]/2.0), 0, MANA_MAX))
 

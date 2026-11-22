@@ -17,6 +17,16 @@ func fight(mobs: Array[Character], current_target: int, allies: Array = []) -> b
 			set_damage(clamp(get_damage() + int(get_stats()[features.CHA]/2.0), 0, MANA_MAX))
 	return is_done
 
+func trigger_power(mobs: Array, current_traget: int = -1, _allies: Array = []) -> bool:
+	var is_done = super.trigger_power(mobs, current_traget, _allies)
+	
+	for mob in mobs:
+		mob.set_state(states_enabled.weakened, true)
+		mob.set_state(states_enabled.normal, false)
+		mob.set_health(clamp(mob.get_mana()-get_damage(), 0, mob.MANA_MAX))
+		
+	return is_done
+
 func recover_mana() -> void:
 	set_mana(clamp(get_mana() + get_stats()[features.INT]/2.0, 0, MANA_MAX))
 

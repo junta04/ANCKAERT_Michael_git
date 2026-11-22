@@ -3,35 +3,55 @@ class_name Character
 extends Resource
 
 enum features { FOR, DEX, CON, INT, SAG, CHA }
-enum states_enabled {normal, freezed, burned, electrocuted, dead}
+enum states_enabled {normal, freezed, burned, electrocuted, protected, weakened, healed, dead}
 
 # Nom affiché de l'objet
-var character_name: String = ""
+var character_name: String = "":
+	set = set_character_name, get = get_character_name
+	
 # Description visible dans l'inventaire
-var description: String = ""
+var description: String = "":
+	set = set_description, get = get_description
+	
 # Icône représentant l'objet dans l'interface
-var portrait: Texture2D
+var portrait: Texture2D:
+	set = set_portrait, get = get_portrait
+
 # Caractéristiques: Force, Desctérité, Sagesse, Intellignece, Charisme
-var stats: Array[int] = [10, 10, 10, 10, 10, 10]
+var stats: Array[int] = [10, 10, 10, 10, 10, 10]:
+	set = set_stats, get = get_stats
+
 # Vie du personnage
-var health: int = 100
+var health: int = 100:
+	set = set_health, get = get_health
+
 # Mana du personnage
-var mana: int = 100
+var mana: int = 100:
+	set = set_mana, get = get_mana
+
 # Dégât
-var damage: int
+var damage: int:
+	set = set_damage, get = get_damage
+
 # Si combat au corps à corps
-var cac: bool 
+var cac: bool:
+	set = set_cac, get = is_cac
+
 # Si dégâts spéciaux
-var states: Array[bool] = [true, false, false, false, false] 
+var states: Array[bool] = [true, false, false, false, false, false, false, false]:
+	set = set_states, get = get_states
+
+# Position de base pour les projectiles
+var pos = Vector2():
+	set = set_pos, get = get_pos
 
 # Stats MAX
 var HEALTH_MAX: int
 var MANA_MAX: int
-# Position de base pour les projectiles
-var pos= Vector2()
+
 
 # Constructeur de la classe de base
-func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int] = [10, 10, 10, 10, 10, 10], p_states: Array[bool] = [true, false, false, false, false]) -> void:
+func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int] = [10, 10, 10, 10, 10, 10], p_states: Array[bool] = [true, false, false, false, false, false, false, false]) -> void:
 	set_character_name(p_name)
 	set_portrait(p_portrait)
 	set_description(p_description)

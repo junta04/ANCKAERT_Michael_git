@@ -85,11 +85,10 @@ animations = [{
 radius = 52.0
 height = 148.0
 
-[node name="Game" type="Node2D" unique_id=189264861 groups=["Game"]]
-z_as_relative = false
+[node name="Game" type="Node" unique_id=762351533 groups=["Game"]]
 script = ExtResource("1_yqjtg")
 
-[node name="Control" type="Control" parent="." unique_id=668934246]
+[node name="HUD" type="Control" parent="." unique_id=668934246]
 z_index = 1
 custom_minimum_size = Vector2(1920, 1080)
 clip_contents = true
@@ -102,7 +101,7 @@ offset_bottom = 1121.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="MarginContainer" type="MarginContainer" parent="Control" unique_id=1925085747]
+[node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=1925085747]
 z_index = 1
 custom_minimum_size = Vector2(2000, 1180)
 custom_maximum_size = Vector2(2000, 1180)
@@ -114,21 +113,21 @@ theme_override_constants/margin_top = 40
 theme_override_constants/margin_right = 40
 theme_override_constants/margin_bottom = 40
 
-[node name="ColorRect" type="TextureRect" parent="Control/MarginContainer" unique_id=1405281912]
+[node name="ColorRect" type="TextureRect" parent="HUD/MarginContainer" unique_id=1405281912]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(1920, 1080)
 custom_maximum_size = Vector2(1920, 1080)
 layout_mode = 2
 texture = ExtResource("2_dinhu")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Control/MarginContainer" unique_id=430697237]
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer" unique_id=430697237]
 z_index = 100
 custom_minimum_size = Vector2(1920, 1080)
 custom_maximum_size = Vector2(1920, 1080)
 layout_mode = 2
 accessibility_region = true
 
-[node name="VBoxContainer1" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=1406431400]
+[node name="VBoxContainer1" type="VBoxContainer" parent="HUD/MarginContainer/HBoxContainer" unique_id=1406431400]
 z_index = 100
 custom_minimum_size = Vector2(640, 1080)
 custom_maximum_size = Vector2(640, 1080)
@@ -136,7 +135,7 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 5
 
-[node name="MarginContainer1" type="MarginContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1" unique_id=717923496]
+[node name="MarginContainer1" type="MarginContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1" unique_id=717923496]
 unique_name_in_owner = true
 z_index = 500
 custom_minimum_size = Vector2(620, 130)
@@ -146,7 +145,7 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 0
 
-[node name="HeroHBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1" unique_id=1927445686]
+[node name="HeroHBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1" unique_id=1927445686]
 unique_name_in_owner = true
 z_index = 500
 custom_minimum_size = Vector2(600, 200)
@@ -154,14 +153,14 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 10
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer" unique_id=1114010569]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer" unique_id=1114010569]
 z_index = 500
 custom_minimum_size = Vector2(110, 0)
 custom_maximum_size = Vector2(110, -1)
 layout_mode = 2
 theme_override_constants/margin_right = 10
 
-[node name="Portrait" type="TextureRect" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/MarginContainer" unique_id=1240683113]
+[node name="Portrait" type="TextureRect" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/MarginContainer" unique_id=1240683113]
 z_index = 500
 custom_minimum_size = Vector2(100, 0)
 custom_maximum_size = Vector2(100, -1)
@@ -171,7 +170,7 @@ size_flags_horizontal = 4
 expand_mode = 2
 stretch_mode = 4
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer" unique_id=1840115717]
+[node name="VBoxContainer2" type="VBoxContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer" unique_id=1840115717]
 z_index = 500
 custom_minimum_size = Vector2(500, 0)
 custom_maximum_size = Vector2(500, -1)
@@ -180,7 +179,7 @@ size_flags_horizontal = 5
 size_flags_vertical = 0
 theme_override_constants/separation = 5
 
-[node name="Name" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2" unique_id=506225566]
+[node name="Name" type="Label" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2" unique_id=506225566]
 z_index = 500
 custom_minimum_size = Vector2(500, 20)
 custom_maximum_size = Vector2(500, 20)
@@ -192,14 +191,14 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 vertical_alignment = 1
 
-[node name="Health" type="TextureProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2" unique_id=1751863258]
+[node name="Health" type="TextureProgressBar" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2" unique_id=1751863258]
 z_index = 500
 custom_minimum_size = Vector2(400, 20)
 custom_maximum_size = Vector2(400, 20)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2/Health" unique_id=1085333451]
+[node name="Label" type="Label" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2/Health" unique_id=1085333451]
 z_index = 500
 custom_minimum_size = Vector2(200, 10)
 layout_mode = 0
@@ -210,14 +209,14 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
-[node name="Mana" type="TextureProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2" unique_id=122371439]
+[node name="Mana" type="TextureProgressBar" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2" unique_id=122371439]
 z_index = 500
 custom_minimum_size = Vector2(400, 20)
 custom_maximum_size = Vector2(400, 20)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2/Mana" unique_id=806903627]
+[node name="Label" type="Label" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2/Mana" unique_id=806903627]
 z_index = 500
 custom_minimum_size = Vector2(200, 10)
 layout_mode = 0
@@ -228,7 +227,15 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
-[node name="MarginContainer2" type="MarginContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1" unique_id=478655875]
+[node name="HeroStates" type="HBoxContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer1/HeroHBoxContainer/VBoxContainer2" unique_id=1523747091]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 30)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1" unique_id=478655875]
 unique_name_in_owner = true
 z_index = 500
 custom_minimum_size = Vector2(620, 130)
@@ -238,7 +245,7 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 0
 
-[node name="AllyHBoxContainer" type="HBoxContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2" unique_id=2070774145]
+[node name="AllyHBoxContainer" type="HBoxContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2" unique_id=2070774145]
 unique_name_in_owner = true
 z_index = 500
 custom_minimum_size = Vector2(600, 200)
@@ -246,14 +253,14 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_constants/separation = 10
 
-[node name="MarginContainer" type="MarginContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer" unique_id=1482057883]
+[node name="MarginContainer" type="MarginContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer" unique_id=1482057883]
 z_index = 500
 custom_minimum_size = Vector2(110, 0)
 custom_maximum_size = Vector2(110, -1)
 layout_mode = 2
 theme_override_constants/margin_right = 10
 
-[node name="Portrait" type="TextureRect" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/MarginContainer" unique_id=1296701223]
+[node name="Portrait" type="TextureRect" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/MarginContainer" unique_id=1296701223]
 z_index = 500
 custom_minimum_size = Vector2(100, 0)
 custom_maximum_size = Vector2(100, -1)
@@ -263,7 +270,7 @@ size_flags_horizontal = 4
 expand_mode = 2
 stretch_mode = 4
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer" unique_id=524661382]
+[node name="VBoxContainer2" type="VBoxContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer" unique_id=524661382]
 z_index = 500
 custom_minimum_size = Vector2(500, 0)
 custom_maximum_size = Vector2(500, -1)
@@ -272,7 +279,7 @@ size_flags_horizontal = 5
 size_flags_vertical = 0
 theme_override_constants/separation = 5
 
-[node name="Name" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2" unique_id=1490465892]
+[node name="Name" type="Label" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2" unique_id=1490465892]
 z_index = 500
 custom_minimum_size = Vector2(500, 20)
 custom_maximum_size = Vector2(500, 20)
@@ -284,14 +291,14 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 vertical_alignment = 1
 
-[node name="Health" type="TextureProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2" unique_id=229845254]
+[node name="Health" type="TextureProgressBar" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2" unique_id=229845254]
 z_index = 500
 custom_minimum_size = Vector2(400, 20)
 custom_maximum_size = Vector2(400, 20)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2/Health" unique_id=1620966921]
+[node name="Label" type="Label" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2/Health" unique_id=1620966921]
 z_index = 500
 custom_minimum_size = Vector2(200, 10)
 layout_mode = 0
@@ -302,14 +309,14 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
-[node name="Mana" type="TextureProgressBar" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2" unique_id=1243333531]
+[node name="Mana" type="TextureProgressBar" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2" unique_id=1243333531]
 z_index = 500
 custom_minimum_size = Vector2(400, 20)
 custom_maximum_size = Vector2(400, 20)
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Label" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2/Mana" unique_id=1325584956]
+[node name="Label" type="Label" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2/Mana" unique_id=1325584956]
 z_index = 500
 custom_minimum_size = Vector2(200, 10)
 layout_mode = 0
@@ -320,35 +327,43 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 horizontal_alignment = 1
 
-[node name="VBoxContainer3" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=1734861415]
+[node name="AllyStates" type="HBoxContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer1/MarginContainer2/AllyHBoxContainer/VBoxContainer2" unique_id=599373761]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 30)
+custom_maximum_size = Vector2(200, -1)
+layout_mode = 2
+size_flags_vertical = 4
+alignment = 1
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="HUD/MarginContainer/HBoxContainer" unique_id=1734861415]
 z_index = 100
 custom_minimum_size = Vector2(640, 1080)
 custom_maximum_size = Vector2(640, 1080)
 layout_mode = 2
 
-[node name="MarginContainer3" type="MarginContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer3" unique_id=991586688]
+[node name="MarginContainer3" type="MarginContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer3" unique_id=991586688]
 custom_minimum_size = Vector2(600, 130)
 layout_mode = 2
 theme_override_constants/margin_top = 20
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer/VBoxContainer3/MarginContainer3" unique_id=1136516630]
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer3/MarginContainer3" unique_id=1136516630]
 layout_mode = 2
 
-[node name="Niveau" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer3/MarginContainer3/VBoxContainer" unique_id=634352515]
+[node name="Niveau" type="Label" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer3/MarginContainer3/VBoxContainer" unique_id=634352515]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 
-[node name="Score" type="Label" parent="Control/MarginContainer/HBoxContainer/VBoxContainer3/MarginContainer3/VBoxContainer" unique_id=1685337035]
+[node name="Score" type="Label" parent="HUD/MarginContainer/HBoxContainer/VBoxContainer3/MarginContainer3/VBoxContainer" unique_id=1685337035]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 horizontal_alignment = 1
 
-[node name="VBoxContainer4" type="VBoxContainer" parent="Control/MarginContainer/HBoxContainer" unique_id=965143895]
+[node name="VBoxContainer4" type="VBoxContainer" parent="HUD/MarginContainer/HBoxContainer" unique_id=965143895]
 unique_name_in_owner = true
 z_index = 1000
 custom_minimum_size = Vector2(640, 1080)
@@ -356,7 +371,7 @@ custom_maximum_size = Vector2(640, 1080)
 layout_mode = 2
 size_flags_vertical = 0
 
-[node name="MainContainer" type="VBoxContainer" parent="Control" unique_id=1092798952]
+[node name="MainContainer" type="VBoxContainer" parent="HUD" unique_id=1092798952]
 custom_minimum_size = Vector2(430, 0)
 custom_maximum_size = Vector2(430, -1)
 layout_mode = 0
@@ -366,7 +381,7 @@ offset_right = 1202.0
 offset_bottom = 903.0
 alignment = 1
 
-[node name="LinesContainer" type="VBoxContainer" parent="Control/MainContainer" unique_id=1506471150]
+[node name="LinesContainer" type="VBoxContainer" parent="HUD/MainContainer" unique_id=1506471150]
 unique_name_in_owner = true
 z_index = 1000
 custom_minimum_size = Vector2(430, 0)

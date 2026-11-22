@@ -20,9 +20,16 @@ func recover_mana() -> void:
 
 func trigger_power(mobs: Array[Character], current_target: int= -1, allies: Array = []) -> bool:
 	var is_done = super.trigger_power(mobs, current_target, allies)
+	
+	set_state(states_enabled.healed, true)
+	set_state(states_enabled.normal, false)
+	get_ally().set_state(states_enabled.healed, true)
+	get_ally().set_state(states_enabled.normal, false)
+	
 	if is_done and is_ally_invocated() and get_mana() == MANA_MAX:
 		set_pos(Vector2(-70, 0))
 		get_ally().set_health(clamp(get_health() + get_stats()[features.CON]/2.0,0,get_ally().HEALTHMAX))
+			
 	return is_done
 
 func reborn() -> void:

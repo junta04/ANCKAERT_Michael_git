@@ -12,6 +12,17 @@ var nb_hits:  int
 var last_position: Vector2
 var target: Competitor
 
+var is_already_dead: bool
+var is_already_burned: bool
+var is_already_freezed: bool
+var is_already_electrocuted: bool
+var is_already_weakened: bool
+var is_already_healed: bool
+var is_already_protected: bool
+var is_done: bool
+
+var timer_counter:float
+
 func launch_projectile(p_source: Competitor, p_target: Competitor, p_anim_sprite: AnimatedSprite2D, p_is_shot_power: bool) -> void:
 	var projectile = Projectile.new()
 

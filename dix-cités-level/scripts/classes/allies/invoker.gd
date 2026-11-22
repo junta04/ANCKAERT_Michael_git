@@ -13,7 +13,8 @@ func trigger_power(mobs, current_target: int = -1, allies: Array = []) -> bool:
 	for mob in mobs:
 		mob.set_state(states_enabled.burned, true)
 		mob.set_state(states_enabled.normal, false)
-	
+		mob.set_health(clamp(mob.get_health()-get_damage(), 0, mob.HEALTH_MAX))
+
 	return is_done
 
 func recover_mana() -> void:

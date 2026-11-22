@@ -19,10 +19,18 @@ func fight(targets: Array[Character], current_target: int, allies: Array = []) -
 func fight_all(targets: Array[Character], allies: Array = []) -> bool:
 	allies[0].set_health(clamp(0, allies[0].get_health() + int(allies[0].HEALTH_MAX/2.5), allies[0].HEALTH_MAX))
 	allies[0].set_mana(clamp(0, allies[0].get_mana() + int(allies[0].MANA_MAX/5.0), allies[0].MANA_MAX))
+		
 	for mob in targets:
 		mob.set_mana(clamp(0, mob.get_mana() - int(mob.MANA_MAX/2.0), mob.MANA_MAX))
 	return super.fight_all(targets,  allies)
 	
+func trigger_power(mobs: Array, current_traget: int = -1, _allies: Array = []) -> bool:
+	var is_done = super.trigger_power(mobs, current_traget, _allies)
+	set_state(states_enabled.healed, true)
+	set_state(states_enabled.normal, false)
+	_allies[0].set_state(states_enabled.healed, true)
+	_allies[0].set_state(states_enabled.normal, false)
+	return is_done
 	
 func reborn() -> void:
 	super.reborn()
