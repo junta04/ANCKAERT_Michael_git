@@ -8,9 +8,14 @@ var speed: float = 150.0
 var nb_projectiles: int
 var velocity: Vector2
 var timer_projectile: Timer
+var timer_sound: Timer
 var nb_hits:  int
 var last_position: Vector2
 var target: Competitor
+
+var	screen_size
+var anim_sprite: AnimatedSprite2D
+var timer_animation: Timer
 
 var is_already_dead: bool
 var is_already_burned: bool
@@ -107,30 +112,28 @@ func preload_animation(p_character, p_anim_sprite, is_projectile: bool = false) 
 			_:
 				print("Classe inconnue.")
 	
-
-func initialize_animation_auto(p_animatedSprite2D: AnimatedSprite2D, animation: String, character: String, orientation: String, p_nb: int) -> void:
+func initialize_animation_auto(p_animatedSprite2D: AnimatedSprite2D, p_animation: String, p_character: String, p_orientation: String, p_nb: int) -> void:
 	p_animatedSprite2D.scale = Vector2(0.311, 0.325)
 	
 	# S'assurer que l'animation existe dans le SpriteFrames
-	if not p_animatedSprite2D.sprite_frames.has_animation(animation):
-		p_animatedSprite2D.sprite_frames.add_animation(animation)
+	if not p_animatedSprite2D.sprite_frames.has_animation(p_animation):
+		p_animatedSprite2D.sprite_frames.add_animation(p_animation)
 	for k in range(p_nb):
-		var path = "res://assets/images/characters/" + character + "_" + orientation + "_" + str(k+1) + ".png"
+		var path = "res://assets/images/characters/" + p_character + "_" + p_orientation + "_" + str(k+1) + ".png"
 		var texture = load(path)
 		
 		if texture:
 			# On récupère le nombre actuel de frames pour cette animation
-			var current_frame_count = p_animatedSprite2D.sprite_frames.get_frame_count(animation)
+			var current_frame_count = p_animatedSprite2D.sprite_frames.get_frame_count(p_animation)
 			
 			# On vérifie si la frame existe déjà à cet index
 			if k >= current_frame_count:
 				# Si elle n'existe pas encore, on l'ajoute
-				p_animatedSprite2D.sprite_frames.add_frame(animation, texture)
+				p_animatedSprite2D.sprite_frames.add_frame(p_animation, texture)
 			else:
 				# Si elle existe déjà, on la met simplement à jour
-				p_animatedSprite2D.sprite_frames.set_frame(animation, k, texture)
+				p_animatedSprite2D.sprite_frames.set_frame(p_animation, k, texture)
 
-		
 func choice_animation(p_anim_sprite: AnimatedSprite2D, p_current_action, p_target: Competitor) -> void:
 	p_anim_sprite.pause()
 
@@ -149,9 +152,15 @@ func choice_animation(p_anim_sprite: AnimatedSprite2D, p_current_action, p_targe
 		actions.fight:
 			p_anim_sprite.animation = "fightR" if not p_target or p_target.global_position.x <= global_position.x else "fightL"
 			p_anim_sprite.flip_h = p_target.global_position.x <= global_position.x if p_target else false
+			if not GameManager.sfx_sound.playing:
+				GameManager.sfx_sound.stream = preload("res://assets/sounds/fight.mp3")
+				GameManager.sfx_sound.play()
 		actions.power:
 			p_anim_sprite.animation = "power"
 			p_anim_sprite.flip_h = p_target.global_position.x <= global_position.x if p_target else false
+			if not GameManager.sfx_sound.playing:
+				GameManager.sfx_sound.stream = preload("res://assets/sounds/aura.mp3")
+				GameManager.sfx_sound.play()
 		actions.dead:
 			p_anim_sprite.animation = "dead"
 			p_anim_sprite.flip_h = p_target.last_position.x <= global_position.x if p_target else false
@@ -160,7 +169,6 @@ func choice_animation(p_anim_sprite: AnimatedSprite2D, p_current_action, p_targe
 		actions.shotPower:
 			p_anim_sprite.animation = "shotPower"
 	p_anim_sprite.play()
-
 
 func _on_timer_animation_timeout(p_anim_sprite) -> void:
 	p_anim_sprite.play()

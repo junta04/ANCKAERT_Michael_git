@@ -3,8 +3,6 @@ class_name Friend
 extends PNJ
 
 var type:Ally
-var anim_sprite: AnimatedSprite2D
-var timer_animation: Timer
 var current_action: int
 var target_class: Monster
 

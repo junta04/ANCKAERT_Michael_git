@@ -389,6 +389,9 @@ custom_maximum_size = Vector2(430, -1)
 layout_mode = 2
 alignment = 1
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1934301473]
+max_polyphony = 8
+
 [node name="Player" type="Area2D" parent="." unique_id=657062186 groups=["Game"]]
 z_index = 2
 script = ExtResource("2_kvpfn")

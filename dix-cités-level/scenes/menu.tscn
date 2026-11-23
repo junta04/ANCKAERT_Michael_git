@@ -1115,5 +1115,7 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_6cdou")
 icon_alignment = 1
 expand_icon = true
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=454231675]
+
 [connection signal="text_changed" from="Name" to="." method="_on_line_edit_text_changed"]
 [connection signal="theme_changed" from="CenterContainer/HBoxContainer/MarginContainer1/CharacterSlot1/Button" to="." method="_on_button_theme_changed"]

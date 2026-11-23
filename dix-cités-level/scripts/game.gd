@@ -4,6 +4,7 @@ extends Node
 @onready var game_node = get_tree().get_first_node_in_group("Game")
 @onready var infos_ally = %MarginContainer2
 @onready var lines_container: VBoxContainer = %LinesContainer
+@onready var sfx_sound: AudioStreamPlayer = $AudioStreamPlayer
 
 const WIDTHMAX: int = 1920
 const HEIGHTMAX: int = 1080
@@ -258,6 +259,9 @@ func create_color() -> void:
 	white.resize(width, height)
 
 func launch_new_level() -> void:
+	sfx_sound.stream = preload("res://assets/sounds/new_level.mp3")
+	sfx_sound.play()
+	
 	GameManager.current_level += 1
 	
 	GameManager.player.type.set_health(GameManager.selected_character.get_health() + 10 * GameManager.current_level + 1)
@@ -400,6 +404,7 @@ func _ready():
 	
 	is_scores_already_saved = false
 	GameManager.end_game = false
+	GameManager.sfx_sound = sfx_sound
 
 func _process(_delta):
 	# Mise à jour des barres du héros

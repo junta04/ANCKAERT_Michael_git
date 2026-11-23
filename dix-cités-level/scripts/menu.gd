@@ -1,5 +1,7 @@
 extends Control
 
+@onready var sfx_sound: AudioStreamPlayer = $AudioStreamPlayer
+
 # Liste des 5 ressources de personnages
 var characters: Array[Character] = []
 
@@ -50,3 +52,5 @@ func _ready() -> void:
 	# Générer dynamiquement les boutons en fonction des 5 ressources
 	initialise_characters()
 	setup_character_buttons()
+	sfx_sound.stream = preload("res://assets/sounds/choice.mp3")
+	sfx_sound.play()

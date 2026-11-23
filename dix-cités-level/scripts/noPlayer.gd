@@ -3,7 +3,6 @@ class_name PNJ
 extends Competitor
 
 var pos: float
-var	screen_size
 var source
 var timer_fight: Timer
 var timer_power: Timer

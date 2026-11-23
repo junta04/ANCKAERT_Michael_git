@@ -2,15 +2,12 @@ class_name Player
 
 extends Competitor
 
-const MonScriptLibre = preload("res://scripts/projectile.gd")
+const MON_SCRIPT_LIBRE = preload("res://scripts/projectile.gd")
 
-var screen_size
-var anim_sprite: AnimatedSprite2D
 var collision: CollisionShape2D
-var timer_animation: Timer
 var timer_mana: Timer
 var current_action: int
-var type
+var type: Character
 var stop_distance: float
 var distance: float
 
@@ -138,11 +135,10 @@ func check_protected(p_state: bool, p_delta)  -> void:
 			timer_counter = 3.0
 			is_already_freezed = true	
 
-
-func _on_area_entered(area: Area2D) -> void:
-	if area is Potion:
-		var value = area.potion.get_value()
-		match area.potion.get_type():
+func _on_area_entered(p_area: Area2D) -> void:
+	if p_area is Potion:
+		var value = p_area.potion.get_value()
+		match p_area.potion.get_type():
 			Gift.type_enabled.health:
 				self.type.set_health(clamp(self.type.get_health() + value, 0, self.type.HEALTH_MAX))
 				self.get_child(0).modulate = Color.LIME_GREEN
@@ -153,7 +149,7 @@ func _on_area_entered(area: Area2D) -> void:
 				self.get_child(0).modulate = Color.CORNFLOWER_BLUE
 				await get_tree().create_timer(0.3).timeout
 				self.get_child(0).modulate = Color.WHITE
-		area.queue_free()
+		p_area.queue_free()
 
 func _on_timer_mana_timeout() -> void:
 	if not GameManager.all_mobs_dead():
@@ -173,9 +169,9 @@ func _init() -> void:
 	type=GameManager.selected_character
 	speed= 200.0
 
-func _ready():
+func _ready() -> void:
 	screen_size = get_viewport_rect().size
-	global_position = Vector2(50.0,350.0)
+	global_position = Vector2(50.0,screen_size.y/2.0)
 	
 	speed *= type.get_stats()[type.features.DEX]/10.0
 	speed += 10 * GameManager.current_level
@@ -195,7 +191,7 @@ func _ready():
 	# On lance le timer pour la récupération de la mana
 	timer_mana = create_timer(self, type.character_name + " timer_mana")
 	load_timer(timer_mana,1.0,false,_on_timer_mana_timeout)
-			
+				
 	nb_projectiles = 1
 	nb_hits = 1
 	
@@ -208,7 +204,7 @@ func _ready():
 	GameManager.generated_no_mobs.append(self)
 	self.tree_exited.connect(func(): GameManager.generated_no_mobs.erase(self))
 		
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	if not GameManager.end_game:
 		velocity = Vector2.ZERO
 		GameManager.player = self

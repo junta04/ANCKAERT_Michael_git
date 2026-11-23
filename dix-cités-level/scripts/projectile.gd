@@ -2,10 +2,8 @@ class_name Projectile
 
 extends PNJ
 
-var anim_sprite: AnimatedSprite2D
 var target_collision: CollisionShape2D
 var character: Character
-var timer_animation: Timer
 var sprite_source: AnimatedSprite2D
 var direction: Vector2
 var distance: float

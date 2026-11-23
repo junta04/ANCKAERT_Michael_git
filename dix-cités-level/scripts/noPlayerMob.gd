@@ -3,8 +3,6 @@ class_name Mob
 extends PNJ
 
 var type: Monster
-var anim_sprite: AnimatedSprite2D
-var timer_animation: Timer
 var timer_burned: Timer
 var timer_freezed: Timer
 var timer_electrocuted: Timer
@@ -86,7 +84,7 @@ func check_weakened(p_state: bool, p_delta)  -> void:
 			is_already_weakened= true
 
 func _on_timer_fight_timeout() -> void:
-	if not target.type.states_enabled.protected:
+	if not is_already_protected:
 		var current_mana = self.type.get_mana()
 		super._on_timer_fight_timeout()
 		if is_done and not self.type.is_cac():
@@ -213,6 +211,8 @@ func _physics_process(delta: float) -> void:
 			target = who_killed_me
 			last_position = target.global_position
 			if not is_already_dead:
+				GameManager.sfx_sound.stream = preload("res://assets/sounds/death.mp3")
+				GameManager.sfx_sound.play()
 				find_child(type.character_name+" Collision", true, false).position.y += 75
 				create_objects()
 				is_already_dead=true

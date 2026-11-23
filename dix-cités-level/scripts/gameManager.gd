@@ -1,6 +1,7 @@
 extends Node2D
 
 # Cette variable globale survivra au changement de scène
+var sfx_sound: AudioStreamPlayer
 var player_name: String
 var selected_character: Character
 var player
