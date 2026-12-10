@@ -4,7 +4,9 @@ extends Node
 @onready var game_node = get_tree().get_first_node_in_group("Game")
 @onready var infos_ally = %MarginContainer2
 @onready var lines_container: VBoxContainer = %LinesContainer
-@onready var sfx_sound: AudioStreamPlayer = $AudioStreamPlayer
+@onready var sfx_sound: AudioStreamPlayer = %AudioStreamPlayer
+@onready var help: CanvasItem = %Help
+@onready var party: Node = %Party
 
 const WIDTHMAX: int = 1920
 const HEIGHTMAX: int = 1080
@@ -20,6 +22,7 @@ var yellow: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 var white: Image = Image.create(1, 1, false, Image.FORMAT_RGBA8)
 
 var is_scores_already_saved: bool = false
+var is_help_showed: bool = false
 var is_reloading: bool = false
 var current_states
 var states_enabled
@@ -181,7 +184,7 @@ func generated_mobs() -> void:
 		GameManager.type_monster.MANA_MAX += 15 * GameManager.current_level + 1
 		GameManager.all_monsters.append(GameManager.type_monster)
 		new_mob.type = GameManager.type_monster
-		add_child(new_mob)
+		get_node_or_null("Party").add_child(new_mob)
 		GameManager.i += 1
 	GameManager.player.target = GameManager.generated_mobs[0]
 
@@ -192,7 +195,7 @@ func generated_friend() -> void:
 	GameManager.friend.type.set_damage(GameManager.friend.type.get_damage() * GameManager.current_level)
 	GameManager.friend.type.HEALTH_MAX += 10 * GameManager.current_level
 	GameManager.friend.type.MANA_MAX += 10 * GameManager.current_level
-	add_child(GameManager.friend)
+	get_node_or_null("Party").add_child(GameManager.friend)
 		
 func update_bar(p_bar: TextureProgressBar, p_value: int, p_valueMAX: int, p_limite: bool) -> void:
 	if p_bar.value >= 0:
@@ -396,7 +399,33 @@ func create_label(p_text: String, p_width: int, p_alignement: HorizontalAlignmen
 
 	return lbl
 
+func set_party_paused(party_node: Node, paused: bool) -> void:
+	if paused:
+		party_node.process_mode = Node.PROCESS_MODE_DISABLED
+	else:
+		party_node.process_mode = Node.PROCESS_MODE_INHERIT
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("quit", false):
+		GameManager.player.timer_mana.stop()
+		GameManager.generated_mobs.clear()
+		GameManager.all_monsters.clear()
+		GameManager.all_allies.clear()
+		GameManager.generated_no_mobs.clear()
+		GameManager.current_level = -1
+		GameManager.current_score = 0
+		get_viewport().set_input_as_handled()
+		get_tree().change_scene_to_file("res://scenes/menu.tscn")
+
+	elif event.is_action_pressed("f1", false):
+		is_help_showed = not is_help_showed
+		help.visible = is_help_showed
+		set_party_paused(party, is_help_showed)
+		get_viewport().set_input_as_handled()
+
 func _ready():
+	help.process_mode = Node.PROCESS_MODE_ALWAYS
+	
 	# On crée une image de 1x1 pixel remplie de blanc
 	create_color()
 	
@@ -407,6 +436,7 @@ func _ready():
 	GameManager.sfx_sound = sfx_sound
 
 func _process(_delta):
+	
 	# Mise à jour des barres du héros
 	update_Infos(GameManager.selected_character, %HeroHBoxContainer/VBoxContainer2/Name)
 	var health_hero: TextureProgressBar = %HeroHBoxContainer/VBoxContainer2/Health
@@ -432,14 +462,14 @@ func _process(_delta):
 	# Mise à jour des barres des Mobs
 	var bar: TextureProgressBar
 	for i in range(GameManager.generated_mobs.size()):
-		var label = game_node.get_node_or_null("HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Label")
+		var label = game_node.get_node_or_null("Party/HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Label")
 		update_Infos(GameManager.generated_mobs[i].type, label)
-		bar = game_node.get_node_or_null("HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Health")
+		bar = game_node.get_node_or_null("Party/HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Health")
 		update_bar(bar, GameManager.generated_mobs[i].type.get_health(), GameManager.generated_mobs[i].type.HEALTH_MAX, true)
-		bar = game_node.get_node_or_null("HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Mana")
+		bar = game_node.get_node_or_null("Party/HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/Mana")
 		update_bar(bar, GameManager.generated_mobs[i].type.get_mana(), GameManager.generated_mobs[i].type.MANA_MAX, false)
 		
-		state = game_node.get_node_or_null("HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/States")
+		state = game_node.get_node_or_null("Party/HUD/MarginContainer/HBoxContainer/VBoxContainer4/Container Mob" + str(i+1) + "/Mob" + str(i+1) + "/Identity/Bar/States")
 		update_states(state, GameManager.generated_mobs[i].type)
 		
 	# Vérifier l'affichage de l'allié
@@ -450,18 +480,7 @@ func _process(_delta):
 		infos_ally.hide()
 		GameManager.friend.hide()
 		GameManager.friend.reset()
-
-	# Fermeture sur ESC
-	if Input.is_action_just_pressed("quit"):
-		GameManager.player.timer_mana.stop()
-		GameManager.generated_mobs.clear()
-		GameManager.all_monsters.clear()
-		GameManager.all_allies.clear()
-		GameManager.generated_no_mobs.clear()
-		GameManager.current_level = -1
-		GameManager.current_score = 0
-		get_tree().change_scene_to_file("res://scenes/menu.tscn")
-		
+	
 	# Relancer une partie
 	if GameManager.all_mobs_dead() and GameManager.generated_mobs.size() > 0 and not is_reloading:
 			await get_tree().create_timer(3.0).timeout

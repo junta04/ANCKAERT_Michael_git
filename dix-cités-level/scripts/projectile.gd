@@ -11,22 +11,6 @@ var current_action: int
 var name_target: String
 var is_shot_power: bool
 
-
-func manage_speed(p_velocity: Vector2, p_delta: float) -> void:
-	position += (p_velocity * p_delta).round()
-	position = position.clamp(Vector2.ZERO, screen_size)
-
-
-func setUp(p_source: Competitor, p_target: Competitor, p_animation: AnimatedSprite2D, p_is_shot_power: bool) -> void:
-	source = p_source
-	sprite_source = p_animation
-	global_position = p_source.global_position
-	name_target = p_target.type.character_name
-	target_collision = p_target.find_child(p_target.type.character_name + " Collision", true, false)
-	character = p_source.type
-	target = p_target
-	is_shot_power = p_is_shot_power
-
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
@@ -78,3 +62,17 @@ func _physics_process(delta: float) -> void:
 			queue_free()
 	else:
 		print(source.type.character_name)
+
+func manage_speed(p_velocity: Vector2, p_delta: float) -> void:
+	position += (p_velocity * p_delta).round()
+	position = position.clamp(Vector2.ZERO, screen_size)
+
+func setUp(p_source: Competitor, p_target: Competitor, p_animation: AnimatedSprite2D, p_is_shot_power: bool) -> void:
+	source = p_source
+	sprite_source = p_animation
+	global_position = p_source.global_position
+	name_target = p_target.type.character_name
+	target_collision = p_target.find_child(p_target.type.character_name + " Collision", true, false)
+	character = p_source.type
+	target = p_target
+	is_shot_power = p_is_shot_power
