@@ -102,7 +102,7 @@ func _physics_process(delta: float) -> void:
 	target = search_near_target(target, GameManager.generated_mobs)
 	target_class = target.type
 	
-	if not type.is_alive():
+	if not type.is_alive() or !GameManager.selected_character.is_ally_invocated():
 		GameManager.selected_character.invocate_ally(false)	
 		current_action = actions.wait
 	else:
