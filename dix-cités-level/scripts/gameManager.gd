@@ -22,15 +22,7 @@ var i: int
 var current_score: int = 0
 var current_level: int = -1
 
-
-func alert(message: String) -> void:
-	var dialogue = AcceptDialog.new()
-	dialogue.title = "Alerte !"
-	dialogue.dialog_text = message
-	get_tree().current_scene.add_child(dialogue)
-	dialogue.popup_centered()
-	dialogue.confirmed.connect(func(): dialogue.queue_free())
-
+# Méthode qui vérifie si tous les mobs sont morts
 func all_mobs_dead() -> bool:
 	var all_die: bool = true
 	for mob in GameManager.generated_mobs:
@@ -38,7 +30,7 @@ func all_mobs_dead() -> bool:
 			all_die = false
 	return all_die
 
-
+# Méthode qui crée une collision et l'ajoute à un noeud déterminé
 func create_collision(p_node: Node,  p_name: String) -> void:
 	# Créer le nœud CollisionShape2D
 	var collision_node = CollisionShape2D.new()
@@ -54,6 +46,7 @@ func create_collision(p_node: Node,  p_name: String) -> void:
 	
 	p_node.add_child(collision_node)
 
+# Méthode qui (ré)initialise le GameManager
 func _ready() -> void:
 	type_name = GameManager.mob_type.keys() # Récupère les clés du dictionnaire sous forme de tableau
 	selected_character = null

@@ -30,6 +30,7 @@ var states: Array = ["Normal", "Gelé", "Brûlé", "Electrocuté", "Protégé", 
 var state
 var path_logos
 
+# Méthode qui crée une barre de progression
 func create_progressBar(p_bar: TextureProgressBar, p_color: Image, p_value: int, p_valueMax: int) -> void:
 	p_bar.min_value = 0
 	p_bar.value = p_value/float(p_valueMax)
@@ -49,6 +50,7 @@ func create_progressBar(p_bar: TextureProgressBar, p_color: Image, p_value: int,
 	p_bar.texture_under = ImageTexture.create_from_image(black)
 	p_bar.texture_progress = ImageTexture.create_from_image(p_color)
 
+# Méthode qui ajoute les infos d'un personnage dans la HUD
 func add_Infos(p_character: Character, p_path_portrait: TextureRect, p_path_nameP, p_path_health, p_path_mana) -> void:
 	var portrait: TextureRect = p_path_portrait
 	portrait.texture=p_character.get_portrait()
@@ -62,7 +64,7 @@ func add_Infos(p_character: Character, p_path_portrait: TextureRect, p_path_name
 	var mana: TextureProgressBar = p_path_mana
 	create_progressBar(mana, blue, p_character.get_mana(), p_character.MANA_MAX)
 	
-
+# Méthode qui gère le panneau principal
 func managed_panel() -> void:
 	add_Infos(GameManager.selected_character, %HeroHBoxContainer/MarginContainer/Portrait, %HeroHBoxContainer/VBoxContainer2/Name, %HeroHBoxContainer/VBoxContainer2/Health, %HeroHBoxContainer/VBoxContainer2/Mana) 
 	add_Infos(GameManager.selected_character.get_ally(), %AllyHBoxContainer/MarginContainer/Portrait, %AllyHBoxContainer/VBoxContainer2/Name, %AllyHBoxContainer/VBoxContainer2/Health, %AllyHBoxContainer/VBoxContainer2/Mana)
@@ -163,7 +165,8 @@ func managed_panel() -> void:
 		
 		var background = %ColorRect
 		background.texture = load("res://assets/images/background/background_game" + str(randi_range(1, 4)) + ".png")
-		
+
+# Méthode qui génère les mobs à afficher par niveau
 func generated_mobs() -> void:	
 	GameManager.generated_mobs.clear()
 	GameManager.all_monsters.clear()
@@ -188,6 +191,7 @@ func generated_mobs() -> void:
 		GameManager.i += 1
 	GameManager.player.target = GameManager.generated_mobs[0]
 
+# Méthode qui permet de générer l'allié du personnage
 func generated_friend() -> void:
 	GameManager.friend = Friend.new()
 	GameManager.friend.name = "NoPlayer" + str(GameManager.i)
@@ -196,7 +200,8 @@ func generated_friend() -> void:
 	GameManager.friend.type.HEALTH_MAX += 10 * GameManager.current_level
 	GameManager.friend.type.MANA_MAX += 10 * GameManager.current_level
 	get_node_or_null("Party").add_child(GameManager.friend)
-		
+	
+# Méthode qui met à jour une barre de progression
 func update_bar(p_bar: TextureProgressBar, p_value: int, p_valueMAX: int, p_limite: bool) -> void:
 	if p_bar.value >= 0:
 		p_bar.value = p_value/float(p_valueMAX)*100
@@ -207,10 +212,12 @@ func update_bar(p_bar: TextureProgressBar, p_value: int, p_valueMAX: int, p_limi
 			p_bar.texture_progress = ImageTexture.create_from_image(blue if p_bar.value < 100  else white)
 			p_bar.get_node_or_null("Label").add_theme_color_override("font_color", Color("#ff0000") if p_value == p_valueMAX else Color.WHITE)
 
+# Méthode qui met à jour les infos d'un personnage
 func update_Infos(p_character: Character, p_path_nameP) -> void:
 	var nameP: Label = p_path_nameP
 	nameP.text = p_character.get_character_name() + " - " + p_character.get_description()		
 
+# Méthode qui met à jour les états d'un personnage
 func update_states(p_h_states, p_character) -> void:
 	current_states = p_character.get_states()
 	states_enabled = p_character.states_enabled
@@ -236,7 +243,7 @@ func update_states(p_h_states, p_character) -> void:
 		else:
 			p_h_states.add_child(create_logo(path_logos + "dead.png", "Dead"))
 
-
+# Méthode qui crée un portrait de personnage
 func create_logo(_path, p_name) -> TextureRect:
 	var logo = TextureRect.new()
 	logo.name = p_name
@@ -247,6 +254,7 @@ func create_logo(_path, p_name) -> TextureRect:
 	logo.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	return logo
 
+# Méthode qui paramètre les couleurs
 func create_color() -> void:
 	red.fill(Color.RED)
 	green.fill(Color.LIME_GREEN)
@@ -261,6 +269,7 @@ func create_color() -> void:
 	black.resize(width, height)
 	white.resize(width, height)
 
+# Méthode qui permet de lancer un nouveau niveau
 func launch_new_level() -> void:
 	sfx_sound.stream = preload("res://assets/sounds/new_level.mp3")
 	sfx_sound.play()
@@ -284,8 +293,7 @@ func launch_new_level() -> void:
 	# Gestion du panneau des métadonnés
 	managed_panel()
 	
-	#print_tree_pretty()
-
+# Méthode qui permet de calculer les XP d'un niveau
 func calculate_xp():
 	# XP pour les monstres tués
 	for monster in GameManager.all_monsters:
@@ -299,7 +307,7 @@ func calculate_xp():
 	GameManager.current_score += int(150 * (GameManager.current_level + 1) * GameManager.player.type.get_health()/GameManager.player.type.HEALTH_MAX)
 	GameManager.current_score += int(150 * (GameManager.current_level + 1) * GameManager.player.type.get_mana()/GameManager.player.type.MANA_MAX)
 
-
+# Méthode qui permet de convertir le fichier en un tableau exploitable
 func parser_text_in_scores(content_text: String) -> Array:
 	var list_scores = []
 	
@@ -332,6 +340,7 @@ func parser_text_in_scores(content_text: String) -> Array:
 			
 	return list_scores
 
+# Méthode qui permet de définir les 10 meilleurs scores
 func get_top_10_scores(list_scores: Array) -> Array:
 	# 1. Trier le tableau du score le plus élevé au plus faible
 	list_scores.sort_custom(func(a, b): return a["score"] > b["score"])
@@ -342,6 +351,7 @@ func get_top_10_scores(list_scores: Array) -> Array:
 		
 	return list_scores
 
+# Méthode qui permet d'afficher les 10 meilleurs scores
 func show_top_10(top_scores: Array) -> void:
 	# 1. Nettoyer les anciennes lignes affichées
 	for child in lines_container.get_children():
@@ -373,6 +383,7 @@ func show_top_10(top_scores: Array) -> void:
 		
 		lines_container.add_child(panel_line)
 
+# Méthode qui crée un panneau
 func create_panel() -> PanelContainer:
 	# Création d'un conteneur avec panneau pour gérer l'arrière-plan
 	var panel_line = PanelContainer.new()
@@ -390,6 +401,7 @@ func create_panel() -> PanelContainer:
 	
 	return panel_line
 
+# Méthode qui crée une étiquette
 func create_label(p_text: String, p_width: int, p_alignement: HorizontalAlignment) -> Label:
 	var lbl = Label.new()
 	lbl.text = p_text
@@ -399,12 +411,14 @@ func create_label(p_text: String, p_width: int, p_alignement: HorizontalAlignmen
 
 	return lbl
 
+# Méthode qui gère la mise en pause de la partie
 func set_party_paused(party_node: Node, paused: bool) -> void:
 	if paused:
 		party_node.process_mode = Node.PROCESS_MODE_DISABLED
 	else:
 		party_node.process_mode = Node.PROCESS_MODE_INHERIT
 
+# Méthode qui gère les actions avec mise en pause éventuelle
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("quit", false):
 		GameManager.player.timer_mana.stop()
@@ -423,6 +437,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		set_party_paused(party, is_help_showed)
 		get_viewport().set_input_as_handled()
 
+# Méthode qui déclare le comportement initial
 func _ready():
 	help.process_mode = Node.PROCESS_MODE_ALWAYS
 	
@@ -435,6 +450,7 @@ func _ready():
 	GameManager.end_game = false
 	GameManager.sfx_sound = sfx_sound
 
+# Méthode qui délare le traitement exécuté à chaque trame
 func _process(_delta):
 	
 	# Mise à jour des barres du héros

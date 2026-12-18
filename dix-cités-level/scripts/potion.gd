@@ -5,6 +5,7 @@ extends Area2D
 var potion: Gift
 var monster_global_position: Vector2
 
+# Constructeur 
 func _init(p_global_position: Vector2) -> void:
 	potion = Gift.new(GameManager.current_level + 1, randi_range(0, 1))
 	monster_global_position = p_global_position

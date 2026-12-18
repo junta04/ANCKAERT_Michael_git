@@ -11,19 +11,24 @@ var type: Character
 var stop_distance: float
 var distance: float
 
+# Méthode qui permet d'adapter les actions du joueur
 func adapt_action(p_velocity: Vector2) -> Vector2:
+	# Action move right
 	if Input.is_action_pressed("move_right"):
 		p_velocity.x += 1
 		current_action = actions.walk
 
+	# Action move left
 	if Input.is_action_pressed("move_left"):
 		p_velocity.x -= 1
 		current_action = actions.walk
-		
+
+	# Action move down
 	if Input.is_action_pressed("move_down"):
 		p_velocity.y += 1
 		current_action = actions.down
 
+	# Action move up
 	if Input.is_action_pressed("move_up"):
 		p_velocity.y -= 1
 		current_action = actions.up
@@ -65,11 +70,13 @@ func adapt_action(p_velocity: Vector2) -> Vector2:
 							current_action = actions.power
 							
 	return p_velocity.normalized()
-			
+
+# Méthode qui gère la vitesse du personnage
 func manage_speed(p_velocity: Vector2, p_delta: float) -> void:
 	position += (p_velocity * p_delta).round()
 	position = position.clamp(Vector2.ZERO, screen_size)
-	
+
+# Méthode qui analyse la distance de la cible à attaquer
 func analyze_targets() -> Array[Mob]:
 	var targets: Array[Mob]=[]
 	var the_character= GameManager.selected_character
@@ -97,6 +104,7 @@ func analyze_targets() -> Array[Mob]:
 			targets.append(mob)
 	return targets
 
+# Méthode qui recherche la cible la plus proche
 func search_near_target() -> PNJ:
 	var near_target=GameManager.player.target
 	var min_distance = global_position.distance_to(Vector2(0, 0))
@@ -106,6 +114,7 @@ func search_near_target() -> PNJ:
 			near_target=mob
 	return near_target
 	
+# Méthode qui vérifie si le personnage est soigné
 func check_healed(p_state: bool, p_delta) -> void:
 	if p_state:
 		if is_already_healed:
@@ -122,7 +131,8 @@ func check_healed(p_state: bool, p_delta) -> void:
 		else:
 			timer_counter = 3.0
 			is_already_healed = true	
-	
+
+# Méthode qui vérifie si le personnage est protégé
 func check_protected(p_state: bool, p_delta)  -> void:
 	if p_state:
 		if is_already_freezed:
@@ -135,6 +145,7 @@ func check_protected(p_state: bool, p_delta)  -> void:
 			timer_counter = 3.0
 			is_already_freezed = true	
 
+# Méthode qui gère le signal d'entrée pour la récupération des compétences
 func _on_area_entered(p_area: Area2D) -> void:
 	if p_area is Potion:
 		var value = p_area.potion.get_value()
@@ -151,24 +162,29 @@ func _on_area_entered(p_area: Area2D) -> void:
 				self.get_child(0).modulate = Color.WHITE
 		p_area.queue_free()
 
+# Méthode qui traite le timer de la récupération de la mana
 func _on_timer_mana_timeout() -> void:
 	if not GameManager.all_mobs_dead():
 		GameManager.selected_character.recover_mana()
 
+# Méthode qui traite le timer du soin
 func _on_timer_healed_timeout() -> void:
 	self.type.set_state(self.type.states_enabled.normal, true)
 	self.type.set_state(self.type.states_enabled.healed, false)
 	self.type.get_ally().set_state(self.type.get_ally().states_enabled.normal, true)
 	self.type.get_ally().set_state(self.type.get_ally().states_enabled.healed, false)
-	
+
+# Méthode qui traite le timer de la protection
 func _on_timer_protected_timeout() -> void:
 	self.type.set_state(self.type.states_enabled.normal, true)
 	self.type.set_state(self.type.states_enabled.protected, false)
 
+# Méthode qui initialise les paramètres du personnage
 func _init() -> void:
 	type=GameManager.selected_character
 	speed= 200.0
 
+# Méthode qui prépare l'entrée du personnage dans la scène
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	global_position = Vector2(50.0,screen_size.y/2.0)
@@ -203,7 +219,8 @@ func _ready() -> void:
 	GameManager.player = self
 	GameManager.generated_no_mobs.append(self)
 	self.tree_exited.connect(func(): GameManager.generated_no_mobs.erase(self))
-		
+
+# Méthode qui gère la dynamique du joueur
 func _physics_process(delta) -> void:
 	if not GameManager.end_game:
 		velocity = Vector2.ZERO

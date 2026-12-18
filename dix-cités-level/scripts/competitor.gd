@@ -28,6 +28,7 @@ var is_done: bool
 
 var timer_counter:float
 
+# Méthode qui crée un projectile et l'ajoute à la scène
 func launch_projectile(p_source: Competitor, p_target: Competitor, p_anim_sprite: AnimatedSprite2D, p_is_shot_power: bool) -> void:
 	var projectile = Projectile.new()
 
@@ -37,18 +38,21 @@ func launch_projectile(p_source: Competitor, p_target: Competitor, p_anim_sprite
 	get_parent().add_child(projectile)
 	nb_projectiles = nb_projectiles + 1
 
+# Méthode qui gère le mouvement du projectile
 func move(p_velocity: Vector2) -> Vector2:
 	if p_velocity.length() > 0:
 		p_velocity = p_velocity.normalized() * speed
 	return p_velocity
 	
+# Méthode qui crée un timer défini
 func create_timer(p_node: Node,  p_name: String) -> Timer:
 	var p_timer = Timer.new()
 	p_timer.name = p_name
 	p_node.add_child(p_timer)
 	p_timer.start()
 	return p_timer
-	
+
+# Méthode qui lance un timer défini
 func load_timer(p_timer: Timer, p_duration: float, p_one_shot: bool, p_function: Callable) -> void:
 	# On définit sa durée en secondes 
 	p_timer.wait_time = p_duration
@@ -60,12 +64,14 @@ func load_timer(p_timer: Timer, p_duration: float, p_one_shot: bool, p_function:
 	if not p_timer.timeout.is_connected(p_function):
 		p_timer.timeout.connect(p_function)	
 		
+# Méthode qui crée et ajoute l'animation au noeud passé en paramètre
 func create_animated_sprite(p_node: Node,  p_name: String) -> AnimatedSprite2D:
 	var p_animated_sprite = AnimatedSprite2D.new()
 	p_animated_sprite.name = p_name
 	p_node.add_child(p_animated_sprite)
 	return p_animated_sprite
 
+# Méthode qui précharge les animations
 func preload_animation(p_character, p_anim_sprite, is_projectile: bool = false) -> void:
 	# Création dynamique de l'animateSprite
 	p_anim_sprite.sprite_frames = SpriteFrames.new() # On lui donne un nouveau SpriteFrames vide et unique
@@ -111,7 +117,8 @@ func preload_animation(p_character, p_anim_sprite, is_projectile: bool = false) 
 					initialize_animation_auto(p_anim_sprite, "shotPower", "Diamant" , "S", 1)
 			_:
 				print("Classe inconnue.")
-	
+
+# Méthode qui initialise une animation déterminée
 func initialize_animation_auto(p_animatedSprite2D: AnimatedSprite2D, p_animation: String, p_character: String, p_orientation: String, p_nb: int) -> void:
 	p_animatedSprite2D.scale = Vector2(0.311, 0.325)
 	
@@ -134,6 +141,7 @@ func initialize_animation_auto(p_animatedSprite2D: AnimatedSprite2D, p_animation
 				# Si elle existe déjà, on la met simplement à jour
 				p_animatedSprite2D.sprite_frames.set_frame(p_animation, k, texture)
 
+# Méthode qui permet de choisir l'animation à jouer
 func choice_animation(p_anim_sprite: AnimatedSprite2D, p_current_action, p_target: Competitor) -> void:
 	p_anim_sprite.pause()
 
@@ -170,9 +178,11 @@ func choice_animation(p_anim_sprite: AnimatedSprite2D, p_current_action, p_targe
 			p_anim_sprite.animation = "shotPower"
 	p_anim_sprite.play()
 
+# Traitement associé au timer d'animation
 func _on_timer_animation_timeout(p_anim_sprite) -> void:
 	p_anim_sprite.play()
-		
+	
+# Traitement associé au timer du projectile
 func _on_timer_projectile_timeout(p_anim_sprite) -> void:
 	p_anim_sprite.stop()
 	queue_free()

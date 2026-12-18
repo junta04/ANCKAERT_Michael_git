@@ -6,6 +6,7 @@ var type:Ally
 var current_action: int
 var target_class: Monster
 
+# Méthode qui réinitilise l'allié du personnage
 func reset() -> void:
 	screen_size = get_viewport_rect().size
 	global_position = Vector2(850, pos)
@@ -14,11 +15,13 @@ func reset() -> void:
 	type.reborn()
 	z_index=1
 
+# Méthode qui crée l'allié du personnage
 func initialize_ally(p_portrait, p_name, p_description) -> void:
 	type.set_portrait(load(p_portrait))
 	type.set_character_name(p_name)
 	type.set_description(p_description)
 
+# Méthode qui gère le traitement du timer fight
 func _on_timer_fight_timeout() -> void:
 	if GameManager.selected_character.is_ally_invocated():
 		var current_mana = self.type.get_mana()
@@ -29,10 +32,12 @@ func _on_timer_fight_timeout() -> void:
 			else:
 				launch_projectile(self, target, anim_sprite, false)
 
+# Méthode qui initilise l'allié du personnage
 func _init() -> void:
 	type = GameManager.selected_character.get_ally()
 	pos=200.0
 
+# Méthode qui prépare le personnage
 func _ready() ->void:
 	screen_size = get_viewport_rect().size
 	global_position = Vector2(50, pos)
@@ -85,7 +90,8 @@ func _ready() ->void:
 	GameManager.generated_no_mobs.append(self)
 	self.tree_exited.connect(func(): GameManager.generated_no_mobs.erase(self))
 	source = self
-	
+
+# Méthode qui gère les actions de l'allié du personnage
 func _physics_process(delta: float) -> void:
 	velocity = Vector2.ZERO
 		

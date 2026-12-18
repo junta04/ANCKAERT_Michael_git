@@ -5,10 +5,12 @@ extends Character
 var ally: Ally
 var ally_invocated: bool
 
+# Constructeur 
 func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int]= [10, 10, 10, 10, 10]) -> void:
-	super._init(p_name, p_portrait, p_description, p_stats)
-	reborn()
+	super._init(p_name, p_portrait, p_description, p_stats) # Appel du cinstructeur de la classe mère
+	reborn() # Réinitialisation du personnage
 
+# Méthodes accesseurs
 func invocate_ally(p_invocated: bool) -> void:
 	ally_invocated=p_invocated
 	
@@ -20,7 +22,8 @@ func set_ally(p_ally: Ally):
 	
 func get_ally() -> Ally:
 	return ally
-	
+
+# Déclaration de la méthode du déclenchement du personnage
 func trigger_power(mobs, current_target: int = -1, allies: Array = []) -> bool:
 	var current_mana = get_mana()
 	var is_done = super.trigger_power(mobs, current_target, allies)
@@ -45,7 +48,7 @@ func trigger_power(mobs, current_target: int = -1, allies: Array = []) -> bool:
 				set_mana(clamp(get_mana()-int(MANA_MAX/2.0), 0, MANA_MAX))
 	return is_done and mobs.size() > 0	
 
-
+# Déclaration de la méthode de réinitialisation
 func reborn() -> void:
 	super.reborn()
 	invocate_ally(false) 

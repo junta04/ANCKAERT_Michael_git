@@ -133,6 +133,7 @@ func set_state(p_indice, p_state: bool) -> void:
 func set_pos(p_pos: Vector2) -> void:
 	pos = p_pos
 
+# Déclaration de la méthode de combat simple
 func fight(targets: Array, current_target: int, _allies: Array = []) -> bool:
 	var current_mana = get_mana()
 	if current_mana  >= get_damage() and targets.size() > 0:
@@ -140,7 +141,8 @@ func fight(targets: Array, current_target: int, _allies: Array = []) -> bool:
 			set_mana(clamp(current_mana - get_damage(), 0, MANA_MAX))
 			targets[current_target].set_health(clamp(targets[current_target].get_health()-randi_range(5, get_damage()), 0, targets[current_target].HEALTH_MAX))
 	return true if current_mana  >= get_damage() and targets.size() > 0 else false
-	
+
+# Déclaration de la méthode de combat spécial
 func fight_all(targets: Array, _allies: Array =[]) -> bool:
 	var current_mana = get_mana()
 	if current_mana >= get_damage() and targets.size() > 0:
@@ -150,6 +152,7 @@ func fight_all(targets: Array, _allies: Array =[]) -> bool:
 				target.set_health(clamp(target.get_health()-randi_range(3, get_damage()), 0, target.HEALTH_MAX))
 	return true if current_mana  >= get_damage() and targets.size() > 0 else false
 
+# Déclaration de la méthode du déclenchement du personnage
 func trigger_power(targets: Array, current_target: int, allies: Array =[]) -> bool:
 	var current_mana = get_mana()
 	var is_done
@@ -161,9 +164,11 @@ func trigger_power(targets: Array, current_target: int, allies: Array =[]) -> bo
 		targets[current_target].set_damage(clamp(targets[current_target].get_damage()-(5*targets.size()), 0, get_stats()[features.FOR]))
 	set_mana(0)
 	return is_done and current_mana >= int(MANA_MAX/2.0)
-	
+
+# Déclaration de la méthode de récupération de la mana
 func recover_mana() -> void:
 	set_mana(clamp(get_mana() + get_stats()[features.INT]/1.5, 0, MANA_MAX))
 
+# Déclaration de la méthode de réinitialisation
 func reborn() -> void:
 	pass

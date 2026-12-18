@@ -8,6 +8,7 @@ var timer_fight: Timer
 var timer_power: Timer
 var timer_mana: Timer
 
+# Méthode qui gpermet de chercher la cible la plus proche
 func search_near_target(p_source_target: Competitor, _people: Array) -> Competitor:
 	var near_target = p_source_target
 	var distance = global_position.distance_to(p_source_target.global_position)
@@ -18,6 +19,7 @@ func search_near_target(p_source_target: Competitor, _people: Array) -> Competit
 				near_target=character
 	return near_target
 
+# Méthode qui gère le traitement du timer fight
 func _on_timer_fight_timeout() -> void:
 	if self.type.is_alive():
 		var targets: Array = []
@@ -39,7 +41,8 @@ func _on_timer_fight_timeout() -> void:
 			else:
 				if GameManager.selected_character.is_ally_invocated():
 					is_done = self.type.fight(targets, current_target, allies)
-			
+
+# Méthode qui gère le traitement du timer mana
 func _on_timer_mana_timeout() -> void:
 	if self.type.is_alive():
 		self.type.recover_mana()

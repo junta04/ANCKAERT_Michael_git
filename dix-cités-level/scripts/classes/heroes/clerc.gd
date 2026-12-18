@@ -2,11 +2,13 @@ class_name  Clerc
 
 extends Hero
 
+# Constructeur 
 func _init(p_name: String = "", p_portrait: Texture2D = null, p_description: String = "", p_stats: Array[int]= [8, 16, 9, 11, 20, 15]) -> void:
-	super._init(p_name, p_portrait, p_description, p_stats)
-	set_stats(p_stats)
-	reborn()
-	
+	super._init(p_name, p_portrait, p_description, p_stats) # Appel du cinstructeur de la classe mère
+	set_stats(p_stats) # Application des stats personnelles
+	reborn() # Réinitialisation du personnage
+
+# Déclaration de la méthode de combat simple
 func fight(mobs: Array[Character], current_target: int, allies: Array = []) -> bool:
 	var is_done = super.fight(mobs, current_target, allies)
 	if is_done:
@@ -15,9 +17,11 @@ func fight(mobs: Array[Character], current_target: int, allies: Array = []) -> b
 		set_pos(super.get_pos())
 	return is_done
 
+# Déclaration de la méthode de récupération de la mana
 func recover_mana() -> void:
 	set_mana(clamp(get_mana() + get_stats()[features.SAG]/2.0, 0, MANA_MAX))
 
+# Déclaration de la méthode du déclenchement du personnage
 func trigger_power(mobs: Array[Character], current_target: int= -1, allies: Array = []) -> bool:
 	var is_done = super.trigger_power(mobs, current_target, allies)
 	
@@ -32,6 +36,7 @@ func trigger_power(mobs: Array[Character], current_target: int= -1, allies: Arra
 			
 	return is_done
 
+# Déclaration de la méthode de réinitialisation
 func reborn() -> void:
 	super.reborn()
 	set_health(HEALTH_MAX)

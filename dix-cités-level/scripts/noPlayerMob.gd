@@ -13,7 +13,7 @@ var target_class = Character
 var count: int
 var gifts: Array[Potion]
 
-
+# Méthode qui initialise les récompenses que portent les mobs
 func create_objects() -> void:
 	var potion 
 	
@@ -23,6 +23,7 @@ func create_objects() -> void:
 		gifts.append(potion)
 		get_parent().add_child(potion)
 
+# Méthode qui vérifie si le mob est éléctrocuté
 func check_electrocuted(p_state: bool, p_delta) -> void:
 	if p_state:
 		if is_already_electrocuted:
@@ -38,7 +39,8 @@ func check_electrocuted(p_state: bool, p_delta) -> void:
 		else:
 			timer_counter = 5.0
 			is_already_electrocuted = true
-			
+
+# Méthode qui vérifie si le mob est brûlé
 func check_burned(p_state: bool, p_delta) -> void:
 	if p_state:
 		if is_already_burned:
@@ -54,7 +56,8 @@ func check_burned(p_state: bool, p_delta) -> void:
 		else:
 			timer_counter = 3.0
 			is_already_burned = true	
-	
+
+# Méthode qui vérifie si le mob est eelé
 func check_freezed(p_state: bool, p_delta)  -> void:
 	if p_state:
 		if is_already_freezed:
@@ -66,7 +69,8 @@ func check_freezed(p_state: bool, p_delta)  -> void:
 		else:
 			timer_counter = 3.0
 			is_already_freezed = true
-			
+
+# Méthode qui vérifie si le mob est affaibli
 func check_weakened(p_state: bool, p_delta)  -> void:
 	if p_state:
 		if is_already_weakened:
@@ -83,6 +87,7 @@ func check_weakened(p_state: bool, p_delta)  -> void:
 			timer_counter = 3.0
 			is_already_weakened= true
 
+# Méthode qui traite les actions liées au timer fight
 func _on_timer_fight_timeout() -> void:
 	if not is_already_protected:
 		var current_mana = self.type.get_mana()
@@ -93,25 +98,31 @@ func _on_timer_fight_timeout() -> void:
 			else:
 				launch_projectile(self, target, anim_sprite, false)
 
+# Méthode qui traite les actions liées au timer burned
 func _on_timer_burned_timeout() -> void:
 	self.type.set_state(self.type.states_enabled.normal, true)
 	self.type.set_state(self.type.states_enabled.burned, false)
 
+# Méthode qui traite les actions liées au timer freezed
 func _on_timer_freezed_timeout() -> void:
 	self.type.set_state(self.type.states_enabled.normal, true)
 	self.type.set_state(self.type.states_enabled.freezed, false)
 
+# Méthode qui traite les actions liées au timer electrocuted
 func _on_timer_electrocuted_timeout() -> void:
 	self.type.set_state(self.type.states_enabled.normal, true)
 	self.type.set_state(self.type.states_enabled.electrocuted, false)
-	
+
+# Méthode qui traite les actions liées au timer weakened
 func _on_timer_weakened_timeout() -> void:
 	self.type.set_state(self.type.states_enabled.normal, true)
 	self.type.set_state(self.type.states_enabled.weakened, false)
 
+# Méthode qui initilaise les paramètres du mob
 func _init() -> void:
 	pos=200.0 + ((GameManager.i-1) * 100.0)
 
+# Méthode qui prépare le mob pour son entrée dans la scène
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	global_position = Vector2(1400, pos)
@@ -154,7 +165,8 @@ func _ready() -> void:
 	z_index=1
 	
 	source = self
-	
+
+# Méthode qui gère les actions du mob
 func _physics_process(delta: float) -> void:
 	velocity = Vector2.ZERO
 		
